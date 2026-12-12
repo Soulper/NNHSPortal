@@ -19,6 +19,13 @@ password **`password123`**:
 | `maria.garcia@school.com` | Student |
 | `alex.johnson@school.com` | Student |
 
+A further **54 teacher logins** (`teacher001@school.com` … `teacher054@school.com`,
+employee numbers `TCH-002`…`TCH-055`) and **96 student logins**
+(`student001@school.com` … `student096@school.com`, student numbers
+`STU-004`…`STU-099`) are seeded alongside them with the same password. The roster is
+added idempotently on every request, so it also backfills databases created before it
+existed. These accounts are login/profile fixtures only — they are not enrolled in classes.
+
 That is fine locally. **It is not fine on a public URL.** Immediately after deploying, run:
 
 ```bash
@@ -88,13 +95,14 @@ address. The PC must stay awake.
 
 ## Tests
 
-Four self-contained suites. Each restores any data it touches, so they are safe to re-run.
+Five self-contained suites. Each restores any data it touches, so they are safe to re-run.
 
 ```bash
 php tests/engine_test.php        # 61  transmutation table, IG/TG, descriptors
 php tests/submission_test.php    # 13  assignment submission policy, upload limits
 php tests/gradebook_test.php     # 49  live gradebook write path + validation
 php tests/policies_test.php      # 27  DO 015 policy catalogue, tracks, weights
+php tests/admin_users_test.php   # 25  demo roster, idempotency, single-student creation
 ```
 
 ## Configuration (optional)
@@ -163,8 +171,10 @@ submission policy, submissions grading, attendance, and settings.
 **Student** — grade report with per-component PS/WS breakdown, a target-grade calculator for
 the upcoming term, attendance, notifications, and assignment submission with a receipt.
 
-**Admin** — users and roles, academic years and terms, grading policies (weights, exam
-split, transmutation table, descriptors), school calendar, announcements, audit log, settings.
+**Admin** — create teachers and students individually or by CSV (with one-time credential
+display and section auto-enrollment), approve pending accounts, manage users and roles,
+academic years and terms, grading policies (weights, exam split, transmutation table,
+descriptors), school calendar, announcements, audit log, settings.
 
 **Security** — prepared statements, bcrypt password hashing, CSRF tokens on every POST
 (including an `X-CSRF-Token` header on the JSON gradebook endpoint), per-IP and per-email

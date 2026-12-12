@@ -88,7 +88,7 @@ function validate_student_row($db, $row, $active_year_id, $seen_numbers, $seen_e
 
     // Check section has classes in active academic year
     if ($section && $active_year_id) {
-        $cls = (int)$db->prepare("SELECT COUNT(*) FROM classes WHERE section=? AND academic_year_id=? AND status='active'");
+        $cls = $db->prepare("SELECT COUNT(*) FROM classes WHERE section=? AND academic_year_id=? AND status='active'");
         $cls->execute([$section, $active_year_id]);
         if ($cls->fetchColumn() === 0) {
             $errors[] = "Section '$section' has no active classes in the current academic year";
@@ -134,14 +134,20 @@ function create_student_account($db, $student_number, $full_name, $email, $secti
     $hashed = password_hash($pwd, PASSWORD_DEFAULT);
     $status = setting($db, 'registration_mode', 'open') === 'approval' ? 'pending' : 'active';
 
+    // users.email is NOT NULL UNIQUE, but the CSV template allows a blank
+    // email. Derive a stable login from the (already checked unique) number.
+    if (!$email) {
+        $email = strtolower(preg_replace('/[^A-Za-z0-9]/', '', $student_number)) . '@school.local';
+    }
+
     $db->prepare("INSERT INTO users (role, email, password, status) VALUES ('student', ?, ?, ?)")
-        ->execute([$email ?: null, $hashed, $status]);
+        ->execute([$email, $hashed, $status]);
     $user_id = (int)$db->lastInsertId();
 
     $db->prepare("INSERT INTO students (user_id, student_number, full_name, section) VALUES (?, ?, ?, ?)")
         ->execute([$user_id, $student_number, $full_name, $section]);
 
-    return ['user_id' => $user_id, 'password' => $pwd, 'status' => $status];
+    return ['user_id' => $user_id, 'password' => $pwd, 'status' => $status, 'email' => $email];
 }
 
 // Create teacher account (user + teacher profile)

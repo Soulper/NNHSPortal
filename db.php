@@ -670,6 +670,74 @@ function migrate_grading_policies($db) {
 }
 
 // ---------------------------------------------------------------
+// DEMO ROSTER — 54 teachers + 96 students
+// ---------------------------------------------------------------
+// Deterministic synthetic accounts for local demos. Called on every
+// request, but inserts only rows where BOTH the email and the number
+// are unused, so it is safe on fresh and already-populated databases.
+// Numbers start past the original demo records (TCH-001, STU-001..003).
+function demo_roster_spec() {
+    $first = ['Juan', 'Maria', 'Ana', 'Jose', 'Rosa', 'Pedro', 'Liza', 'Carlo', 'Elena', 'Miguel', 'Sara', 'Paolo'];
+    $last = ['Reyes', 'Santos', 'Garcia', 'Cruz', 'Martinez', 'Lopez', 'Fernandez', 'Perez', 'Torres', 'Ramirez', 'Flores', 'Navarro', 'Ocampo'];
+    $depts = ['Mathematics', 'Science', 'English', 'Filipino', 'History', 'Arts'];
+    $sections = ['G11-STEM-A26', 'G11-STEM-B26', 'G11-HUMMS-A26', 'G12-STEM-A26', 'G12-HUMMS-A26', 'G12-TVP-A26'];
+
+    $teachers = [];
+    for ($i = 1; $i <= 54; $i++) {
+        $teachers[] = [
+            'email' => sprintf('teacher%03d@school.com', $i),
+            'number' => sprintf('TCH-%03d', $i + 1),
+            'name' => $first[($i - 1) % count($first)] . ' ' . $last[(($i - 1) * 5) % count($last)],
+            'department' => $depts[($i - 1) % count($depts)],
+        ];
+    }
+    $students = [];
+    for ($i = 1; $i <= 96; $i++) {
+        $students[] = [
+            'email' => sprintf('student%03d@school.com', $i),
+            'number' => sprintf('STU-%03d', $i + 3),
+            'name' => $first[($i - 1) % count($first)] . ' ' . $last[(($i - 1) * 5) % count($last)],
+            'section' => $sections[($i - 1) % count($sections)],
+        ];
+    }
+    return [$teachers, $students];
+}
+
+function seed_demo_roster($db) {
+    list($teachers, $students) = demo_roster_spec();
+
+    // One pass to build lookup sets; only missing rows are written, so the
+    // common case (already seeded) is three SELECTs and zero INSERTs.
+    $emails = array_flip($db->query("SELECT email FROM users")->fetchAll(PDO::FETCH_COLUMN));
+    $tnums = array_flip($db->query("SELECT employee_number FROM teachers")->fetchAll(PDO::FETCH_COLUMN));
+    $snums = array_flip($db->query("SELECT student_number FROM students")->fetchAll(PDO::FETCH_COLUMN));
+
+    $hash = null; // bcrypt is expensive; compute only when an insert is needed
+    $iu = $db->prepare("INSERT INTO users (role, email, password, status) VALUES (?, ?, ?, 'active')");
+    $it = $db->prepare("INSERT INTO teachers (user_id, employee_number, full_name, department, contact_email) VALUES (?, ?, ?, ?, ?)");
+    $is = $db->prepare("INSERT INTO students (user_id, student_number, full_name, section) VALUES (?, ?, ?, ?)");
+
+    foreach ($teachers as $t) {
+        if (isset($emails[$t['email']]) || isset($tnums[$t['number']])) continue;
+        if ($hash === null) $hash = password_hash('password123', PASSWORD_DEFAULT);
+        $iu->execute(['teacher', $t['email'], $hash]);
+        $uid = (int)$db->lastInsertId();
+        $it->execute([$uid, $t['number'], $t['name'], $t['department'], $t['email']]);
+        $emails[$t['email']] = true;
+        $tnums[$t['number']] = true;
+    }
+    foreach ($students as $s) {
+        if (isset($emails[$s['email']]) || isset($snums[$s['number']])) continue;
+        if ($hash === null) $hash = password_hash('password123', PASSWORD_DEFAULT);
+        $iu->execute(['student', $s['email'], $hash]);
+        $uid = (int)$db->lastInsertId();
+        $is->execute([$uid, $s['number'], $s['name'], $s['section']]);
+        $emails[$s['email']] = true;
+        $snums[$s['number']] = true;
+    }
+}
+
+// ---------------------------------------------------------------
 // SEEDING (runs once)
 // ---------------------------------------------------------------
 function seed_once($db) {
@@ -839,4 +907,9 @@ seed_once($db);
 // early-returns when data already exists, so this is what actually applies
 // new policies / components / descriptors to an established database.
 migrate_grading_policies($db);
+
+// Runs on every request, inserts only what is missing. seed_once() above
+// early-returns on an existing database, so this is what backfills the
+// demo roster on installs created before the roster existed.
+seed_demo_roster($db);
 ?>

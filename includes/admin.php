@@ -282,8 +282,63 @@ function handle_admin_post($db) {
             require_once __DIR__ . '/enrollment_helpers.php';
             $result = create_teacher_account($db, $employee_number, $full_name, $email, $department, $password);
             audit($db, 'create_teacher', 'users', $result['user_id'], null, $full_name);
-            $pwd_display = $password ?: $result['password'];
-            flash("Teacher created: $email / Password: <code>$pwd_display</code> (save this — shown once)", 'success');
+            $_SESSION['new_credentials'] = [
+                ['email' => $email, 'password' => $password ?: $result['password']],
+            ];
+            flash("Teacher created: $email", 'success');
+        }
+        header('Location: admin.php?page=users');
+        exit;
+    }
+
+    // ---- CREATE STUDENT (single) ----
+    if ($action == 'user_create_student') {
+        require_once __DIR__ . '/enrollment_helpers.php';
+        $full_name = trim($_POST['full_name'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $student_number = trim($_POST['student_number'] ?? '');
+        $section = trim($_POST['section'] ?? '');
+        $password = trim($_POST['password'] ?? '');
+
+        // Same rules as the CSV path — one source of truth for validation.
+        $row = [
+            'student_number' => $student_number,
+            'full_name' => $full_name,
+            'email' => $email,
+            'section' => $section,
+            'password' => $password,
+        ];
+        $active_year_id = get_active_year_id($db);
+        $errs = validate_student_row($db, $row, $active_year_id, [], []);
+        if ($errs) {
+            flash(implode('; ', $errs), 'danger');
+        } else {
+            $result = create_student_account($db, $student_number, $full_name, $email ?: null, $section, $password);
+            $enrolled = $active_year_id ? enroll_student_in_section($db, $result['user_id'], $section, $active_year_id) : 0;
+            audit($db, 'create_student', 'users', $result['user_id'], null, $full_name);
+            $_SESSION['new_credentials'] = [
+                ['email' => $result['email'], 'password' => $result['password']],
+            ];
+            $msg = "Student created: $full_name ($student_number). Enrolled in $enrolled class seat(s).";
+            flash($msg . ($active_year_id ? '' : ' No active academic year — enrollment skipped.'), 'success');
+        }
+        header('Location: admin.php?page=users');
+        exit;
+    }
+
+    // ---- APPROVE A PENDING ACCOUNT ----
+    if ($action == 'user_approve') {
+        $uid = (int)($_POST['user_id'] ?? 0);
+        $q = $db->prepare("SELECT status FROM users WHERE id=?");
+        $q->execute([$uid]);
+        $cur = $q->fetchColumn();
+        if ($cur !== 'pending') {
+            flash('Only pending accounts can be approved.', 'warning');
+        } else {
+            $db->prepare("UPDATE users SET status='active' WHERE id=?")->execute([$uid]);
+            audit($db, 'approve_user', 'users', $uid, 'pending', 'active');
+            notify($db, $uid, 'Your account has been approved. You can now sign in.', 'dashboard.php');
+            flash('Account approved.');
         }
         header('Location: admin.php?page=users');
         exit;
@@ -321,12 +376,13 @@ function handle_admin_post($db) {
             $result = create_student_account($db, $row['student_number'], $row['full_name'], $row['email'] ?: null, $row['section'], $row['password'] ?? '');
             $created++;
             if ($active_year_id) $enrolled_total += enroll_student_in_section($db, $result['user_id'], $row['section'], $active_year_id);
-            $passwords[] = $row['email'] . ' / ' . $result['password'];
+            $passwords[] = ['email' => $result['email'], 'password' => $result['password']];
         }
 
         audit($db, 'bulk_create_students', 'users', null, null, "$created students");
+        $_SESSION['new_credentials'] = array_slice($passwords, 0, 20);
         $msg = "Created $created students, enrolled in $enrolled_total class seats.";
-        if ($passwords) $msg .= ' Passwords (shown once):<br><code>' . implode('</code><br><code>', array_slice($passwords, 0, 20)) . ($created > 20 ? '</code><br><code>... and ' . ($created - 20) . ' more' : '') . '</code>';
+        if ($created > 20) $msg .= ' Credentials shown for the first 20 only.';
         flash($msg, 'success');
         header('Location: admin.php?page=users');
         exit;
@@ -362,12 +418,13 @@ function handle_admin_post($db) {
         foreach ($valid_rows as $row) {
             $result = create_teacher_account($db, $row['employee_number'], $row['full_name'], $row['email'], $row['department'] ?? '', $row['password'] ?? '');
             $created++;
-            $passwords[] = $row['email'] . ' / ' . $result['password'];
+            $passwords[] = ['email' => $row['email'], 'password' => $result['password']];
         }
 
         audit($db, 'bulk_create_teachers', 'users', null, null, "$created teachers");
+        $_SESSION['new_credentials'] = array_slice($passwords, 0, 20);
         $msg = "Created $created teachers.";
-        if ($passwords) $msg .= ' Passwords (shown once):<br><code>' . implode('</code><br><code>', array_slice($passwords, 0, 20)) . ($created > 20 ? '</code><br><code>... and ' . ($created - 20) . ' more' : '') . '</code>';
+        if ($created > 20) $msg .= ' Credentials shown for the first 20 only.';
         flash($msg, 'success');
         header('Location: admin.php?page=users');
         exit;
@@ -407,12 +464,13 @@ function handle_admin_post($db) {
             $result = create_student_account($db, $row['student_number'], $row['full_name'], $row['email'] ?: null, $row['section'], $row['password'] ?? '');
             $created++;
             $enrolled_total += enroll_student_in_section($db, $result['user_id'], $row['section'], $active_year_id);
-            if ($result['status'] === 'active') $passwords[] = $row['email'] . ' / ' . $result['password'];
+            if ($result['status'] === 'active') $passwords[] = ['email' => $result['email'], 'password' => $result['password']];
         }
 
         audit($db, 'enroll_csv', 'class_members', null, null, "$created students, $enrolled_total enrollments");
+        $_SESSION['new_credentials'] = array_slice($passwords, 0, 20);
         $msg = "Created $created students, enrolled in $enrolled_total class seats.";
-        if ($passwords) $msg .= ' Passwords (shown once):<br><code>' . implode('</code><br><code>', array_slice($passwords, 0, 20)) . ($created > 20 ? '</code><br><code>... and ' . ($created - 20) . ' more' : '') . '</code>';
+        if ($created > 20) $msg .= ' Credentials shown for the first 20 only.';
         flash($msg, 'success');
         header('Location: admin.php?page=enrollments');
         exit;
@@ -651,7 +709,21 @@ function admin_overview() {
 function admin_users() {
     global $db;
     $role_filter = $_GET['role'] ?? 'all';
+
+    // Credentials from the last create action are shown once, then dropped.
+    $new_credentials = $_SESSION['new_credentials'] ?? [];
+    unset($_SESSION['new_credentials']);
     ?>
+    <?php if ($new_credentials): ?>
+        <div class="alert alert-success">
+            <div class="fw-semibold mb-2">New account credentials — shown once. Copy them now.</div>
+            <div class="table-responsive"><table class="table table-sm mb-0"><tbody>
+            <?php foreach ($new_credentials as $c): ?>
+                <tr><td class="text-nowrap"><code><?= htmlspecialchars($c['email']) ?></code></td><td class="text-nowrap"><code><?= htmlspecialchars($c['password']) ?></code></td></tr>
+            <?php endforeach; ?>
+            </tbody></table></div>
+        </div>
+    <?php endif; ?>
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h4 class="page-title mb-0">User Management</h4>
         <div class="d-flex gap-2 flex-wrap">
@@ -665,6 +737,9 @@ function admin_users() {
             </form>
             <button type="button" class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#createTeacherModal">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Create Teacher
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#createStudentModal">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Create Student
             </button>
             <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bulkCreateStudentsModal">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Bulk Students (CSV)
@@ -693,11 +768,15 @@ function admin_users() {
                     <td><span class="badge bg-<?= $status_color ?>"><?= htmlspecialchars($u['status']) ?></span></td>
                     <td><?= $u['is_admin'] ? '<span class="badge bg-dark">Admin</span>' : '<span class="text-muted">-</span>' ?></td>
                     <td class="text-nowrap">
-                        <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_admin"><input type="hidden" name="user_id" value="<?= $u['id'] ?>"><button type="submit" class="btn btn-sm btn-outline-dark"><?= $u['is_admin'] ? 'Revoke Admin' : 'Make Admin' ?></button></form>
-                        <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_status"><input type="hidden" name="user_id" value="<?= $u['id'] ?>"><button type="submit" class="btn btn-sm btn-outline-warning"><?= $u['status'] == 'active' ? 'Disable' : 'Enable' ?></button></form>
+                        <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_admin"><input type="hidden" name="user_id" value="<?= $u['id'] ?>"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>"><button type="submit" class="btn btn-sm btn-outline-dark"><?= $u['is_admin'] ? 'Revoke Admin' : 'Make Admin' ?></button></form>
+                        <?php if ($u['status'] === 'pending'): ?>
+                            <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_approve"><input type="hidden" name="user_id" value="<?= $u['id'] ?>"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>"><button type="submit" class="btn btn-sm btn-outline-success">Approve</button></form>
+                        <?php else: ?>
+                            <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_status"><input type="hidden" name="user_id" value="<?= $u['id'] ?>"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>"><button type="submit" class="btn btn-sm btn-outline-warning"><?= $u['status'] == 'active' ? 'Disable' : 'Enable' ?></button></form>
+                        <?php endif; ?>
                         <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#resetModal<?= $u['id'] ?>">Reset Pass</button>
                         <div class="modal fade" id="resetModal<?= $u['id'] ?>"><div class="modal-dialog"><form method="POST" class="modal-content">
-                            <input type="hidden" name="action" value="user_reset_password"><input type="hidden" name="user_id" value="<?= $u['id'] ?>">
+                            <input type="hidden" name="action" value="user_reset_password"><input type="hidden" name="user_id" value="<?= $u['id'] ?>"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
                             <div class="modal-header"><h5 class="modal-title">Reset Password for <?= htmlspecialchars($u['email']) ?></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
                             <div class="modal-body"><label class="small fw-semibold">New Password (min 8 chars)</label><input type="text" name="new_password" class="form-control" required></div>
                             <div class="modal-footer"><button type="submit" class="btn btn-sm btn-brand">Reset</button></div>
@@ -724,6 +803,25 @@ function admin_users() {
                     <div class="mb-2"><label class="small fw-semibold">Password (optional)</label><input type="text" name="password" class="form-control" placeholder="Leave blank to auto-generate"><div class="form-text">Auto-generates a secure 12-char password if left empty.</div></div>
                 </div>
                 <div class="modal-footer"><button type="submit" class="btn btn-sm btn-brand">Create Teacher</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CREATE STUDENT MODAL -->
+    <div class="modal fade" id="createStudentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" class="modal-content">
+                <input type="hidden" name="action" value="user_create_student">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
+                <div class="modal-header"><h5 class="modal-title">Create Student</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-2"><label class="small fw-semibold">Full Name</label><input type="text" name="full_name" class="form-control" placeholder="Juan Dela Cruz" required></div>
+                    <div class="mb-2"><label class="small fw-semibold">Email</label><input type="email" name="email" class="form-control" placeholder="juan.dc@school.edu"><div class="form-text">Optional — leave blank to use the student number as the login.</div></div>
+                    <div class="mb-2"><label class="small fw-semibold">Student Number</label><input type="text" name="student_number" class="form-control" placeholder="2027-00001" required></div>
+                    <div class="mb-2"><label class="small fw-semibold">Section</label><input type="text" name="section" class="form-control" placeholder="G11-A" required><div class="form-text">Must match a section with active classes in the current academic year for auto-enrollment.</div></div>
+                    <div class="mb-2"><label class="small fw-semibold">Password (optional)</label><input type="text" name="password" class="form-control" placeholder="Leave blank to auto-generate"><div class="form-text">Auto-generates a secure 12-char password if left empty.</div></div>
+                </div>
+                <div class="modal-footer"><button type="submit" class="btn btn-sm btn-brand">Create Student</button></div>
             </form>
         </div>
     </div>
