@@ -398,7 +398,7 @@ const EXTRA_COLUMNS = [
 // Bump BOOT_VERSION whenever the schema/seed logic changes: established
 // databases then re-run the full path exactly once.
 // ================================================================
-const BOOT_VERSION = '4';
+const BOOT_VERSION = '6';
 
 // Tables from the pre-"direct grading" era; dropped once descriptor_rows
 // lost its policy_id column (the SCHEMA_SQL above is the direct-grading
@@ -539,7 +539,8 @@ async function boot() {
         mkclass('Science', '12-Organic', '2025-2026', 0, 'Organic Chemistry - SY 2025-2026', '12ORGANIC');
         mkclass('Mathematics', 'G11-MATH-A26', '2025-2026', 0, 'Mathematics - SY 2025-2026', 'G11MATH26');
         for (const code of ['FILO11A26', 'G11MATH27', '12ORGANIC', 'G11MATH26']) {
-            add("INSERT OR IGNORE INTO class_members (class_id, student_id) SELECT c.id, u.id FROM classes c JOIN users u ON u.role = 'student' WHERE c.join_code = ?", [code]);
+            // Roster students are login fixtures, not demo class members.
+            add("INSERT OR IGNORE INTO class_members (class_id, student_id) SELECT c.id, u.id FROM classes c JOIN users u ON u.role = 'student' WHERE c.join_code = ? AND u.email NOT GLOB 'student[0-9][0-9][0-9]@school.com'", [code]);
         }
 
         // ---- demo term grades ----
@@ -565,6 +566,34 @@ async function boot() {
         tg('G11MATH27', 1, 'student4@school.com', 86);
         // Term 1 of Filipino and General Mathematics is released to students.
         add("INSERT OR IGNORE INTO class_term_status (class_id, term_id) SELECT c.id, t.id FROM classes c JOIN terms t ON t.academic_year_id = c.academic_year_id AND t.number = 1 WHERE c.join_code IN ('FILO11A26', 'G11MATH27')");
+
+        // ---- demo roster: 54 teachers + 96 students ----
+        // Added AFTER the demo-class membership inserts so these accounts are
+        // login/profile fixtures only and do not flood the seeded gradebooks.
+        // One bcrypt call (`pass`) covers every account. Numbering starts past
+        // the original fixtures: TCH-001 and STU-001..004 are already taken.
+        const rosterFirst = ['Juan', 'Maria', 'Ana', 'Jose', 'Rosa', 'Pedro', 'Liza', 'Carlo', 'Elena', 'Miguel', 'Sara', 'Paolo'];
+        const rosterLast = ['Reyes', 'Santos', 'Garcia', 'Cruz', 'Martinez', 'Lopez', 'Fernandez', 'Perez', 'Torres', 'Ramirez', 'Flores', 'Navarro', 'Ocampo'];
+        const rosterDepts = ['Mathematics', 'Science', 'English', 'Filipino', 'History', 'Arts'];
+        const rosterSections = ['G11-FILO-A26', 'G11-MATH-A26', 'G11-STEM-A26', 'G12-STEM-A26'];
+        const rosterName = (i) => rosterFirst[(i - 1) % rosterFirst.length] + ' ' + rosterLast[((i - 1) * 5) % rosterLast.length];
+        const pad3 = (n) => String(n).padStart(3, '0');
+        for (let i = 1; i <= 54; i++) {
+            const email = `teacher${pad3(i)}@school.com`;
+            const number = `TCH-${pad3(i + 1)}`;
+            add('INSERT INTO users (role, email, password, is_admin) SELECT ?, ?, ?, 0 WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = ?) AND NOT EXISTS (SELECT 1 FROM teachers WHERE employee_number = ?)',
+                ['teacher', email, pass, email, number]);
+            add('INSERT INTO teachers (user_id, employee_number, full_name, department, contact_email) SELECT u.id, ?, ?, ?, ? FROM users u WHERE u.email = ? AND NOT EXISTS (SELECT 1 FROM teachers WHERE employee_number = ?)',
+                [number, rosterName(i), rosterDepts[(i - 1) % rosterDepts.length], email, email, number]);
+        }
+        for (let i = 1; i <= 96; i++) {
+            const email = `student${pad3(i)}@school.com`;
+            const number = `STU-${pad3(i + 4)}`; // STU-004 belongs to the original student4 fixture
+            add('INSERT INTO users (role, email, password, is_admin) SELECT ?, ?, ?, 0 WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = ?) AND NOT EXISTS (SELECT 1 FROM students WHERE student_number = ?)',
+                ['student', email, pass, email, number]);
+            add('INSERT INTO students (user_id, student_number, full_name, section) SELECT u.id, ?, ?, ? FROM users u WHERE u.email = ? AND NOT EXISTS (SELECT 1 FROM students WHERE student_number = ?)',
+                [number, rosterName(i), rosterSections[(i - 1) % rosterSections.length], email, number]);
+        }
 
         // ---- calendar events (DO 009 s.2026 key dates) ----
         const ev = (title, date, type, termNum, desc) => add(
