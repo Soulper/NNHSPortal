@@ -33,9 +33,9 @@
                 <tr>
                     <td><%= u.full_name ?? '' %> <small class="text-muted">(<%= u.number ?? '-' %>)</small></td>
                     <td><%= u.email %></td>
-                    <td><span class="badge bg-info"><%= u.role %></span></td>
+                    <td><span class="badge bg-<%= u.role == 'teacher' ? 'warning text-dark' : 'info' %>"><%= u.role %></span></td>
                     <td><span class="badge bg-<%= status_color %>"><%= u.status %></span></td>
-                    <td><%- Number(u.is_admin) ? '<span class="badge bg-dark">Admin</span>' : '<span class="text-muted">-</span>' %></td>
+                    <td><%- Number(u.is_admin) ? '<span class="badge bg-danger">Admin</span>' : '<span class="text-muted">-</span>' %></td>
                     <td class="text-nowrap">
                         <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_admin"><input type="hidden" name="user_id" value="<%= u.id %>"><button type="submit" class="btn btn-sm btn-outline-dark"><%= Number(u.is_admin) ? 'Revoke Admin' : 'Make Admin' %></button></form>
                         <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_status"><input type="hidden" name="user_id" value="<%= u.id %>"><button type="submit" class="btn btn-sm btn-outline-warning"><%= u.status == 'active' ? 'Disable' : 'Enable' %></button></form>

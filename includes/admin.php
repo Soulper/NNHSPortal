@@ -764,9 +764,9 @@ function admin_users() {
                 <tr>
                     <td><?= htmlspecialchars($u['full_name'] ?? '') ?> <small class="text-muted">(<?= htmlspecialchars($u['number'] ?? '-') ?>)</small></td>
                     <td><?= htmlspecialchars($u['email']) ?></td>
-                    <td><span class="badge bg-info"><?= htmlspecialchars($u['role']) ?></span></td>
+                    <td><span class="badge bg-<?= $u['role'] === 'teacher' ? 'warning text-dark' : 'info' ?>"><?= htmlspecialchars($u['role']) ?></span></td>
                     <td><span class="badge bg-<?= $status_color ?>"><?= htmlspecialchars($u['status']) ?></span></td>
-                    <td><?= $u['is_admin'] ? '<span class="badge bg-dark">Admin</span>' : '<span class="text-muted">-</span>' ?></td>
+                    <td><?= $u['is_admin'] ? '<span class="badge bg-danger">Admin</span>' : '<span class="text-muted">-</span>' ?></td>
                     <td class="text-nowrap">
                         <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_admin"><input type="hidden" name="user_id" value="<?= $u['id'] ?>"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>"><button type="submit" class="btn btn-sm btn-outline-dark"><?= $u['is_admin'] ? 'Revoke Admin' : 'Make Admin' ?></button></form>
                         <?php if ($u['status'] === 'pending'): ?>
