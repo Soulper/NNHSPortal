@@ -16,75 +16,75 @@ module.exports = {
   sections = __locals.sections,
   year_label = __locals.year_label,
   csrf_field = __locals.csrf_field;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('../partials/admin_navbar') )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <h4 class=\"page-title mb-1\">Advisers</h4>\n    <p class=\"page-subtitle\">Designate the advisory class per section. Its teacher is the section adviser - the only one who can print the students' SF9.</p>\n    ")
+    ; __append("\r\n\r\n    <h4 class=\"page-title mb-1\">Advisers</h4>\r\n    <p class=\"page-subtitle\">Designate the advisory class per section. Its teacher is the section adviser - the only one who can print the students' SF9.</p>\r\n    ")
     ;  if (!years.length) { 
-    ; __append("\n        <div class=\"alert alert-info\">No academic years yet.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-info\">No academic years yet.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <form method=\"GET\" class=\"mb-2\">\n        <input type=\"hidden\" name=\"page\" value=\"advisers\">\n        <select name=\"year\" class=\"form-select form-select-sm\" style=\"width:auto;\" onchange=\"this.form.submit()\">\n            ")
+    ; __append("\r\n    <form method=\"GET\" class=\"mb-2\">\r\n        <input type=\"hidden\" name=\"page\" value=\"advisers\">\r\n        <select name=\"year\" class=\"form-select form-select-sm\" style=\"width:auto;\" onchange=\"this.form.submit()\">\r\n            ")
     ;  for (const y of years) { 
-    ; __append("\n                <option value=\"")
+    ; __append("\r\n                <option value=\"")
     ; __append(escapeFn( y.id ))
     ; __append("\" ")
     ; __append(escapeFn( Number(y.id) === Number(year_id) ? 'selected' : '' ))
     ; __append(">SY ")
     ; __append(escapeFn( y.label ))
-    ; __append("</option>\n            ")
+    ; __append("</option>\r\n            ")
     ;  } 
-    ; __append("\n        </select>\n    </form>\n    ")
+    ; __append("\r\n        </select>\r\n    </form>\r\n    ")
     ;  if (!sections.length) { 
-    ; __append("\n        <div class=\"alert alert-info\">No classes for SY ")
+    ; __append("\r\n        <div class=\"alert alert-info\">No classes for SY ")
     ; __append(escapeFn( year_label ))
-    ; __append(" yet.</div>\n    ")
+    ; __append(" yet.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"row g-3\">\n        ")
+    ; __append("\r\n    <div class=\"row g-3\">\r\n        ")
     ;  for (const sec of sections) { 
-    ; __append("\n            <div class=\"col-md-6 col-xl-4\">\n                <div class=\"card shadow-sm h-100\">\n                    <div class=\"card-header d-flex justify-content-between align-items-center\">\n                        <strong>")
+    ; __append("\r\n            <div class=\"col-md-6 col-xl-4\">\r\n                <div class=\"card shadow-sm h-100\">\r\n                    <div class=\"card-header d-flex justify-content-between align-items-center\">\r\n                        <strong>")
     ; __append(escapeFn( sec.section ))
-    ; __append("</strong>\n                        ")
+    ; __append("</strong>\r\n                        ")
     ;  if (sec.has_adviser) { 
-    ; __append("\n                            <span class=\"badge bg-success\">Adviser set</span>\n                        ")
+    ; __append("\r\n                            <span class=\"badge bg-success\">Adviser set</span>\r\n                        ")
     ;  } else { 
-    ; __append("\n                            <span class=\"badge bg-secondary\">No adviser</span>\n                        ")
+    ; __append("\r\n                            <span class=\"badge bg-secondary\">No adviser</span>\r\n                        ")
     ;  } 
-    ; __append("\n                    </div>\n                    <ul class=\"list-group list-group-flush\">\n                        ")
+    ; __append("\r\n                    </div>\r\n                    <ul class=\"list-group list-group-flush\">\r\n                        ")
     ;  for (const r of sec.classes) { 
-    ; __append("\n                            <li class=\"list-group-item d-flex justify-content-between align-items-center\">\n                                <div>\n                                    <div class=\"fw-semibold small\">")
+    ; __append("\r\n                            <li class=\"list-group-item d-flex justify-content-between align-items-center\">\r\n                                <div>\r\n                                    <div class=\"fw-semibold small\">")
     ; __append(escapeFn( r.subject ))
-    ; __append("</div>\n                                    <small class=\"text-muted\">")
+    ; __append("</div>\r\n                                    <small class=\"text-muted\">")
     ; __append(escapeFn( r.teacher !== '' ? r.teacher : 'Teacher TBA' ))
     ; __append(" &middot; ")
     ; __append(escapeFn( Number(r.students) ))
-    ; __append(" students</small>\n                                </div>\n                                <form method=\"POST\">\n                                    ")
+    ; __append(" students</small>\r\n                                </div>\r\n                                <form method=\"POST\">\r\n                                    ")
     ; __append( csrf_field )
-    ; __append("\n                                    <input type=\"hidden\" name=\"action\" value=\"toggle_advisory\">\n                                    <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n                                    <input type=\"hidden\" name=\"action\" value=\"toggle_advisory\">\r\n                                    <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( r.id ))
-    ; __append("\">\n                                    <button type=\"submit\" class=\"btn btn-sm ")
+    ; __append("\">\r\n                                    <button type=\"submit\" class=\"btn btn-sm ")
     ; __append(escapeFn( Number(r.is_advisory) ? 'btn-outline-danger' : 'btn-brand' ))
-    ; __append("\">\n                                        ")
+    ; __append("\">\r\n                                        ")
     ; __append(escapeFn( Number(r.is_advisory) ? 'Remove adviser' : 'Set as advisory' ))
-    ; __append("\n                                    </button>\n                                </form>\n                            </li>\n                        ")
+    ; __append("\r\n                                    </button>\r\n                                </form>\r\n                            </li>\r\n                        ")
     ;  } 
-    ; __append("\n                    </ul>\n                </div>\n            </div>\n        ")
+    ; __append("\r\n                    </ul>\r\n                </div>\r\n            </div>\r\n        ")
     ;  } 
-    ; __append("\n    </div>\n    ")
+    ; __append("\r\n    </div>\r\n    ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/admin_footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -99,43 +99,43 @@ module.exports = {
   h = __locals.h,
   n = __locals.n,
   g = __locals.g;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('../partials/admin_navbar') )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <h4 class=\"page-title mb-1\">School Announcements</h4>\n    <div class=\"row g-3\">\n        <div class=\"col-md-4\">\n            <div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Post Announcement</div><div class=\"card-body\">\n                <form method=\"POST\">\n                    <input type=\"hidden\" name=\"action\" value=\"add_school_ann\">\n                    <div class=\"mb-2\"><input type=\"text\" name=\"title\" class=\"form-control\" placeholder=\"Title\" required></div>\n                    <div class=\"mb-2\"><textarea name=\"content\" class=\"form-control\" rows=\"4\" placeholder=\"Content\" required></textarea></div>\n                    <div class=\"mb-2\">\n                        <select name=\"audience\" class=\"form-select\">\n                            <option value=\"all\">Everyone</option>\n                            <option value=\"students\">Students only</option>\n                            <option value=\"teachers\">Teachers only</option>\n                        </select>\n                    </div>\n                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Post</button>\n                </form>\n            </div></div>\n        </div>\n        <div class=\"col-md-8\">\n            ")
+    ; __append("\r\n\r\n    <h4 class=\"page-title mb-1\">School Announcements</h4>\r\n    <div class=\"row g-3\">\r\n        <div class=\"col-md-4\">\r\n            <div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Post Announcement</div><div class=\"card-body\">\r\n                <form method=\"POST\">\r\n                    <input type=\"hidden\" name=\"action\" value=\"add_school_ann\">\r\n                    <div class=\"mb-2\"><input type=\"text\" name=\"title\" class=\"form-control\" placeholder=\"Title\" required></div>\r\n                    <div class=\"mb-2\"><textarea name=\"content\" class=\"form-control\" rows=\"4\" placeholder=\"Content\" required></textarea></div>\r\n                    <div class=\"mb-2\">\r\n                        <select name=\"audience\" class=\"form-select\">\r\n                            <option value=\"all\">Everyone</option>\r\n                            <option value=\"students\">Students only</option>\r\n                            <option value=\"teachers\">Teachers only</option>\r\n                        </select>\r\n                    </div>\r\n                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Post</button>\r\n                </form>\r\n            </div></div>\r\n        </div>\r\n        <div class=\"col-md-8\">\r\n            ")
     ;  if (!list.length) { 
-    ; __append("\n                <div class=\"alert alert-info\">No announcements yet.</div>\n            ")
+    ; __append("\r\n                <div class=\"alert alert-info\">No announcements yet.</div>\r\n            ")
     ;  } else { 
-    ; __append("\n                <div class=\"list-group\">\n                ")
+    ; __append("\r\n                <div class=\"list-group\">\r\n                ")
     ;  for (const a of list) { 
-    ; __append("\n                    <div class=\"list-group-item\"><div class=\"d-flex justify-content-between\"><div><div class=\"fw-semibold\">")
+    ; __append("\r\n                    <div class=\"list-group-item\"><div class=\"d-flex justify-content-between\"><div><div class=\"fw-semibold\">")
     ; __append(escapeFn( a.title ))
     ; __append(" <span class=\"badge bg-secondary\">")
     ; __append(escapeFn( a.audience ))
-    ; __append("</span></div>\n                    <small>")
+    ; __append("</span></div>\r\n                    <small>")
     ; __append( h.esc(a.content).replace(/\n/g, '<br />\n') )
     ; __append("</small><br><small class=\"text-muted\">")
     ; __append(escapeFn( a.email ?? 'system' ))
     ; __append(" | ")
     ; __append(escapeFn( a.posted_at ))
-    ; __append("</small></div>\n                    <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"delete_school_ann\"><input type=\"hidden\" name=\"ann_id\" value=\"")
+    ; __append("</small></div>\r\n                    <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"delete_school_ann\"><input type=\"hidden\" name=\"ann_id\" value=\"")
     ; __append(escapeFn( a.id ))
-    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-danger\">&times;</button></form></div></div>\n                ")
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-danger\">&times;</button></form></div></div>\r\n                ")
     ;  } 
-    ; __append("\n                </div>\n            ")
+    ; __append("\r\n                </div>\r\n            ")
     ;  } 
-    ; __append("\n        </div>\n    </div>\n\n</div>\n\n")
+    ; __append("\r\n        </div>\r\n    </div>\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/admin_footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -147,49 +147,49 @@ module.exports = {
   flash = __locals.flash,
   flash_type = __locals.flash_type,
   rows = __locals.rows;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('../partials/admin_navbar') )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <h4 class=\"page-title mb-1\">Audit Log</h4>\n    ")
+    ; __append("\r\n\r\n    <h4 class=\"page-title mb-1\">Audit Log</h4>\r\n    ")
     ;  if (!rows.length) { 
-    ; __append("\n        <div class=\"alert alert-info\">No audit records yet.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-info\">No audit records yet.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"table-responsive\">\n        <table class=\"table table-sm table-striped\">\n            <thead><tr><th>#</th><th>Time</th><th>User</th><th>Action</th><th>Target</th><th>Old → New</th><th>IP</th></tr></thead>\n            <tbody>\n            ")
+    ; __append("\r\n    <div class=\"table-responsive\">\r\n        <table class=\"table table-sm table-striped\">\r\n            <thead><tr><th>#</th><th>Time</th><th>User</th><th>Action</th><th>Target</th><th>Old → New</th><th>IP</th></tr></thead>\r\n            <tbody>\r\n            ")
     ;  for (const r of rows) { 
-    ; __append("\n                <tr>\n                    <td>")
+    ; __append("\r\n                <tr>\r\n                    <td>")
     ; __append(escapeFn( r.id ))
-    ; __append("</td>\n                    <td><small>")
+    ; __append("</td>\r\n                    <td><small>")
     ; __append(escapeFn( r.created_at ))
-    ; __append("</small></td>\n                    <td><small>")
+    ; __append("</small></td>\r\n                    <td><small>")
     ; __append(escapeFn( r.email ?? 'system' ))
-    ; __append("</small></td>\n                    <td><code>")
+    ; __append("</small></td>\r\n                    <td><code>")
     ; __append(escapeFn( r.action ))
-    ; __append("</code></td>\n                    <td><small>")
+    ; __append("</code></td>\r\n                    <td><small>")
     ; __append(escapeFn( r.target_type ?? '' ))
     ; __append(" ")
     ; __append(escapeFn( r.target_id ? '#' + r.target_id : '' ))
-    ; __append("</small></td>\n                    <td><small>")
+    ; __append("</small></td>\r\n                    <td><small>")
     ; __append(escapeFn( r.old_value ?? '' ))
     ; __append(escapeFn( (r.old_value !== null && r.new_value !== null) ? ' → ' : '' ))
     ; __append(escapeFn( r.new_value ?? '' ))
-    ; __append("</small></td>\n                    <td><small>")
+    ; __append("</small></td>\r\n                    <td><small>")
     ; __append(escapeFn( r.ip ?? '' ))
-    ; __append("</small></td>\n                </tr>\n            ")
+    ; __append("</small></td>\r\n                </tr>\r\n            ")
     ;  } 
-    ; __append("\n            </tbody>\n        </table>\n    </div>\n    ")
+    ; __append("\r\n            </tbody>\r\n        </table>\r\n    </div>\r\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/admin_footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -203,19 +203,19 @@ module.exports = {
   terms = __locals.terms,
   month = __locals.month,
   evs = __locals.evs;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('../partials/admin_navbar') )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <h4 class=\"page-title mb-1\">School Calendar</h4>\n    <div class=\"row g-3\">\n        <div class=\"col-md-4\">\n            <div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Add Event</div><div class=\"card-body\">\n                <form method=\"POST\">\n                    <input type=\"hidden\" name=\"action\" value=\"add_event\">\n                    <div class=\"mb-2\"><label class=\"small fw-semibold\">Title</label><input type=\"text\" name=\"title\" class=\"form-control\" required></div>\n                    <div class=\"row g-2 mb-2\">\n                        <div class=\"col\"><label class=\"small fw-semibold\">Date</label><input type=\"date\" name=\"event_date\" class=\"form-control\" required></div>\n                        <div class=\"col\"><label class=\"small fw-semibold\">End (optional)</label><input type=\"date\" name=\"end_date\" class=\"form-control\"></div>\n                    </div>\n                    <div class=\"mb-2\">\n                        <label class=\"small fw-semibold\">Type</label>\n                        <select name=\"event_type\" class=\"form-select\">\n                            <option value=\"event\">Event</option>\n                            <option value=\"holiday\">Holiday</option>\n                            <option value=\"exam\">Exam</option>\n                            <option value=\"deadline\">Deadline</option>\n                            <option value=\"term_start\">Term Start</option>\n                            <option value=\"term_end\">Term End</option>\n                            <option value=\"suspension\">Suspension</option>\n                        </select>\n                    </div>\n                    <div class=\"mb-2\">\n                        <label class=\"small fw-semibold\">Term (optional)</label>\n                        <select name=\"term_id\" class=\"form-select\">\n                            <option value=\"\">None</option>\n                            ")
+    ; __append("\r\n\r\n    <h4 class=\"page-title mb-1\">School Calendar</h4>\r\n    <div class=\"row g-3\">\r\n        <div class=\"col-md-4\">\r\n            <div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Add Event</div><div class=\"card-body\">\r\n                <form method=\"POST\">\r\n                    <input type=\"hidden\" name=\"action\" value=\"add_event\">\r\n                    <div class=\"mb-2\"><label class=\"small fw-semibold\">Title</label><input type=\"text\" name=\"title\" class=\"form-control\" required></div>\r\n                    <div class=\"row g-2 mb-2\">\r\n                        <div class=\"col\"><label class=\"small fw-semibold\">Date</label><input type=\"date\" name=\"event_date\" class=\"form-control\" required></div>\r\n                        <div class=\"col\"><label class=\"small fw-semibold\">End (optional)</label><input type=\"date\" name=\"end_date\" class=\"form-control\"></div>\r\n                    </div>\r\n                    <div class=\"mb-2\">\r\n                        <label class=\"small fw-semibold\">Type</label>\r\n                        <select name=\"event_type\" class=\"form-select\">\r\n                            <option value=\"event\">Event</option>\r\n                            <option value=\"holiday\">Holiday</option>\r\n                            <option value=\"exam\">Exam</option>\r\n                            <option value=\"deadline\">Deadline</option>\r\n                            <option value=\"term_start\">Term Start</option>\r\n                            <option value=\"term_end\">Term End</option>\r\n                            <option value=\"suspension\">Suspension</option>\r\n                        </select>\r\n                    </div>\r\n                    <div class=\"mb-2\">\r\n                        <label class=\"small fw-semibold\">Term (optional)</label>\r\n                        <select name=\"term_id\" class=\"form-select\">\r\n                            <option value=\"\">None</option>\r\n                            ")
     ;  for (const t of terms) { 
     ; __append("<option value=\"")
     ; __append(escapeFn( t.id ))
@@ -225,15 +225,15 @@ module.exports = {
     ; __append(escapeFn( t.label ))
     ; __append("</option>")
     ;  } 
-    ; __append("\n                        </select>\n                    </div>\n                    <div class=\"mb-2\"><label class=\"small fw-semibold\">Description</label><textarea name=\"description\" class=\"form-control\" rows=\"2\"></textarea></div>\n                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Add Event</button>\n                </form>\n            </div></div>\n        </div>\n        <div class=\"col-md-8\">\n            <div class=\"card shadow-sm\"><div class=\"card-header d-flex justify-content-between align-items-center\">\n                <form method=\"GET\" class=\"d-flex gap-1\">\n                    <input type=\"hidden\" name=\"page\" value=\"calendar\">\n                    <input type=\"month\" name=\"month\" class=\"form-control form-control-sm\" value=\"")
+    ; __append("\r\n                        </select>\r\n                    </div>\r\n                    <div class=\"mb-2\"><label class=\"small fw-semibold\">Description</label><textarea name=\"description\" class=\"form-control\" rows=\"2\"></textarea></div>\r\n                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Add Event</button>\r\n                </form>\r\n            </div></div>\r\n        </div>\r\n        <div class=\"col-md-8\">\r\n            <div class=\"card shadow-sm\"><div class=\"card-header d-flex justify-content-between align-items-center\">\r\n                <form method=\"GET\" class=\"d-flex gap-1\">\r\n                    <input type=\"hidden\" name=\"page\" value=\"calendar\">\r\n                    <input type=\"month\" name=\"month\" class=\"form-control form-control-sm\" value=\"")
     ; __append(escapeFn( month ))
-    ; __append("\">\n                    <button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Go</button>\n                </form>\n            </div><div class=\"card-body p-0\">\n            ")
+    ; __append("\">\r\n                    <button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Go</button>\r\n                </form>\r\n            </div><div class=\"card-body p-0\">\r\n            ")
     ;  if (!evs.length) { 
-    ; __append("\n                <p class=\"text-muted small p-3 mb-0\">No events this month.</p>\n            ")
+    ; __append("\r\n                <p class=\"text-muted small p-3 mb-0\">No events this month.</p>\r\n            ")
     ;  } else { 
-    ; __append("\n                <ul class=\"list-group list-group-flush\">\n                ")
+    ; __append("\r\n                <ul class=\"list-group list-group-flush\">\r\n                ")
     ;  for (const e of evs) { 
-    ; __append("\n                    <li class=\"list-group-item d-flex justify-content-between align-items-center\"><span><span class=\"badge bg-")
+    ; __append("\r\n                    <li class=\"list-group-item d-flex justify-content-between align-items-center\"><span><span class=\"badge bg-")
     ; __append(escapeFn( e.event_type == 'holiday' ? 'danger' : (e.event_type == 'exam' ? 'warning' : 'info') ))
     ; __append("\">")
     ; __append(escapeFn( e.event_type ))
@@ -242,15 +242,220 @@ module.exports = {
     ; __append("</strong> <small class=\"text-muted\">")
     ; __append(escapeFn( e.event_date ))
     ; __append(escapeFn( e.end_date ? ' → ' + e.end_date : '' ))
-    ; __append("</small></span>\n                    <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"delete_event\"><input type=\"hidden\" name=\"event_id\" value=\"")
+    ; __append("</small></span>\r\n                    <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"delete_event\"><input type=\"hidden\" name=\"event_id\" value=\"")
     ; __append(escapeFn( e.id ))
-    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-danger\">&times;</button></form></li>\n                ")
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-danger\">&times;</button></form></li>\r\n                ")
     ;  } 
-    ; __append("\n                </ul>\n            ")
+    ; __append("\r\n                </ul>\r\n            ")
     ;  } 
-    ; __append("\n            </div></div>\n        </div>\n    </div>\n\n</div>\n\n")
+    ; __append("\r\n            </div></div>\r\n        </div>\r\n    </div>\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/admin_footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
+
+  return __output;
+},
+  "admin/classes.ejs": function (locals, escapeFn, include, rethrow) {
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+  var __locals = (locals || {}),
+  title = __locals.title,
+  admin_page = __locals.admin_page,
+  chip_name = __locals.chip_name,
+  chip_ini = __locals.chip_ini,
+  school_name = __locals.school_name,
+  flash = __locals.flash,
+  flash_type = __locals.flash_type,
+  active_year_id = __locals.active_year_id,
+  active_year = __locals.active_year,
+  csrf = __locals.csrf,
+  teachers = __locals.teachers,
+  policies = __locals.policies,
+  existing = __locals.existing;
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
+    ; __append( include('../partials/app_head', { title: title }) )
+    ; __append("\r\n</head>\r\n<body>\r\n")
+    ; __append( include('../partials/admin_navbar', { admin_page: admin_page, chip_name: chip_name, chip_ini: chip_ini, school_name: school_name }) )
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
+    ;  if (flash) { 
+    ; __append("\r\n        <div class=\"alert alert-")
+    ; __append(escapeFn( flash_type ))
+    ; __append(" alert-dismissible fade show\" role=\"alert\">")
+    ; __append(escapeFn( flash ))
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
+    ;  } 
+    ; __append("\r\n\r\n    ")
+    ;  if (!active_year_id) { 
+    ; __append("\r\n        <div class=\"alert alert-warning\">No active academic year set. Go to <a href=\"admin.php?page=years\">Years & Terms</a> to set one.</div>\r\n    ")
+    ;  } else { 
+    ; __append("\r\n        <div class=\"page-header\">\r\n            <div>\r\n                <h4 class=\"page-title\">Classes</h4>\r\n                <p class=\"page-subtitle\">Bulk create classes and assign teachers</p>\r\n            </div>\r\n            <div class=\"d-flex gap-2 flex-wrap\">\r\n                <a href=\"admin.php?download=class_template\" class=\"btn btn-sm btn-outline-secondary\">\r\n                    <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" class=\"me-1\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg> Download Template\r\n                </a>\r\n            </div>\r\n        </div>\r\n\r\n        <!-- CLASS BUILDER GRID -->\r\n        <div class=\"card shadow-sm mb-3\">\r\n            <div class=\"card-header fw-semibold\">Class Builder — Active Year: ")
+    ; __append(escapeFn( active_year ))
+    ; __append("</div>\r\n            <div class=\"card-body\">\r\n                <form method=\"POST\" id=\"classBuilderForm\">\r\n                    <input type=\"hidden\" name=\"action\" value=\"classes_builder\">\r\n                    <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\r\n                    <input type=\"hidden\" name=\"builder_rows\" id=\"builderRowsInput\">\r\n\r\n                    <div class=\"table-responsive mb-3\">\r\n                        <table class=\"table table-sm table-bordered\" id=\"builderTable\">\r\n                            <thead class=\"table-light\">\r\n                                <tr>\r\n                                    <th style=\"width:40px;\">#</th>\r\n                                    <th>Subject</th>\r\n                                    <th>Sections (comma-separated)</th>\r\n                                    <th>Teacher</th>\r\n                                    <th>Grading Policy</th>\r\n                                    <th style=\"width:50px;\"></th>\r\n                                </tr>\r\n                            </thead>\r\n                            <tbody>\r\n                                <tr class=\"builder-row\">\r\n                                    <td class=\"text-center fw-bold\">1</td>\r\n                                    <td><input type=\"text\" name=\"subject[]\" class=\"form-control form-control-sm\" placeholder=\"e.g. General Mathematics\" required></td>\r\n                                    <td><input type=\"text\" name=\"sections[]\" class=\"form-control form-control-sm\" placeholder=\"G11-A,G11-B\" required></td>\r\n                                    <td>\r\n                                        <select name=\"teacher_email[]\" class=\"form-select form-select-sm\" required>\r\n                                            <option value=\"\">Select teacher...</option>\r\n                                            ")
+    ;  for (const t of teachers) { 
+    ; __append("\r\n                                                <option value=\"")
+    ; __append(escapeFn( t.email ))
+    ; __append("\">")
+    ; __append(escapeFn( t.full_name ))
+    ; __append(" (")
+    ; __append(escapeFn( t.department ?? '' ))
+    ; __append(")</option>\r\n                                            ")
+    ;  } 
+    ; __append("\r\n                                        </select>\r\n                                    </td>\r\n                                    <td>\r\n                                        <select name=\"policy_name[]\" class=\"form-select form-select-sm\">\r\n                                            <option value=\"\">(Auto from policy)</option>\r\n                                            ")
+    ;  for (const p of policies) { 
+    ; __append("\r\n                                                <option value=\"")
+    ; __append(escapeFn( p.name ))
+    ; __append("\">")
+    ; __append(escapeFn( p.name ))
+    ; __append("</option>\r\n                                            ")
+    ;  } 
+    ; __append("\r\n                                        </select>\r\n                                    </td>\r\n                                    <td class=\"text-center\"><button type=\"button\" class=\"btn btn-sm btn-outline-danger remove-row\" title=\"Remove\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg></button></td>\r\n                                </tr>\r\n                            </tbody>\r\n                        </table>\r\n                    </div>\r\n                    <div class=\"d-flex gap-2\">\r\n                        <button type=\"button\" id=\"addBuilderRow\" class=\"btn btn-sm btn-outline-primary\">+ Add Row</button>\r\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand ms-auto\">Create Classes</button>\r\n                    </div>\r\n                    <div class=\"form-text mt-2\">Creates one class per section. Auto-creates grade categories from policy. Auto-enrolls all students in that section.</div>\r\n                </form>\r\n            </div>\r\n        </div>\r\n\r\n        <!-- CSV UPLOAD -->\r\n        <div class=\"card shadow-sm mb-3\">\r\n            <div class=\"card-header fw-semibold\">Bulk Upload (CSV)</div>\r\n            <div class=\"card-body\">\r\n                <form method=\"POST\" enctype=\"multipart/form-data\">\r\n                    <input type=\"hidden\" name=\"action\" value=\"classes_csv\">\r\n                    <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\r\n                    <div class=\"row g-2 align-items-end\">\r\n                        <div class=\"col\"><label class=\"small fw-semibold\">CSV File</label><input type=\"file\" name=\"csv_file\" accept=\".csv\" class=\"form-control form-control-sm\" required></div>\r\n                        <div class=\"col-auto\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Upload & Create</button></div>\r\n                    </div>\r\n                    <div class=\"form-text\">Columns: <code>subject,sections,teacher_email,policy_name</code> — sections comma-separated (e.g. \"G11-A,G11-B\"). Policy name must match exactly.</div>\r\n                </form>\r\n            </div>\r\n        </div>\r\n\r\n        <!-- EXISTING CLASSES -->\r\n        <div class=\"card shadow-sm\">\r\n            <div class=\"card-header fw-semibold\">Existing Classes (Active Year: ")
+    ; __append(escapeFn( active_year ))
+    ; __append(")</div>\r\n            <div class=\"card-body p-0\">\r\n                ")
+    ;  if (!existing.length) { 
+    ; __append("\r\n                    <p class=\"text-muted small p-3 mb-0\">No classes yet.</p>\r\n                ")
+    ;  } else { 
+    ; __append("\r\n                    <div class=\"table-responsive\">\r\n                        <table class=\"table table-sm table-hover mb-0\">\r\n                            <thead><tr><th>Subject</th><th>Section</th><th>Teacher</th><th>Policy</th><th>Join Code</th><th>Students</th><th></th></tr></thead>\r\n                            <tbody>\r\n                            ")
+    ;  for (const c of existing) { 
+    ; __append("\r\n                                <tr>\r\n                                    <td>")
+    ; __append(escapeFn( c.subject ))
+    ; __append("</td>\r\n                                    <td>")
+    ; __append(escapeFn( c.section ))
+    ; __append("</td>\r\n                                    <td>")
+    ; __append(escapeFn( c.teacher_name ?? '—' ))
+    ; __append("</td>\r\n                                    <td>")
+    ; __append(escapeFn( c.policy_name ?? 'Standard' ))
+    ; __append("</td>\r\n                                    <td><code>")
+    ; __append(escapeFn( c.join_code ?? '-' ))
+    ; __append("</code></td>\r\n                                    <td>")
+    ; __append(escapeFn( c.student_count ?? 0 ))
+    ; __append("</td>\r\n                                    <td class=\"text-nowrap\">\r\n                                        <a href=\"dashboard.php?page=settings&id=")
+    ; __append(escapeFn( c.id ))
+    ; __append("\" class=\"btn btn-sm btn-outline-secondary\" target=\"_blank\">Settings</a>\r\n                                        <a href=\"dashboard.php?page=grades&id=")
+    ; __append(escapeFn( c.id ))
+    ; __append("\" class=\"btn btn-sm btn-outline-primary\" target=\"_blank\">Grades</a>\r\n                                    </td>\r\n                                </tr>\r\n                            ")
+    ;  } 
+    ; __append("\r\n                            </tbody>\r\n                        </table>\r\n                    </div>\r\n                ")
+    ;  } 
+    ; __append("\r\n            </div>\r\n        </div>\r\n    ")
+    ;  } 
+    ; __append("\r\n</div>\r\n\r\n")
+    ; __append( include('../partials/admin_footer') )
+    ; __append("\r\n</body>\r\n</html>")
+
+  return __output;
+},
+  "admin/enrollments.ejs": function (locals, escapeFn, include, rethrow) {
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+  var __locals = (locals || {}),
+  title = __locals.title,
+  admin_page = __locals.admin_page,
+  chip_name = __locals.chip_name,
+  chip_ini = __locals.chip_ini,
+  school_name = __locals.school_name,
+  flash = __locals.flash,
+  flash_type = __locals.flash_type,
+  active_year_id = __locals.active_year_id,
+  active_year = __locals.active_year,
+  sections = __locals.sections,
+  csrf = __locals.csrf,
+  classes = __locals.classes,
+  all_students = __locals.all_students,
+  recent = __locals.recent;
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
+    ; __append( include('../partials/app_head', { title: title }) )
+    ; __append("\r\n</head>\r\n<body>\r\n")
+    ; __append( include('../partials/admin_navbar', { admin_page: admin_page, chip_name: chip_name, chip_ini: chip_ini, school_name: school_name }) )
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
+    ;  if (flash) { 
+    ; __append("\r\n        <div class=\"alert alert-")
+    ; __append(escapeFn( flash_type ))
+    ; __append(" alert-dismissible fade show\" role=\"alert\">")
+    ; __append(escapeFn( flash ))
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
+    ;  } 
+    ; __append("\r\n\r\n    ")
+    ;  if (!active_year_id) { 
+    ; __append("\r\n        <div class=\"alert alert-warning\">No active academic year set. Go to <a href=\"admin.php?page=years\">Years & Terms</a> to set one.</div>\r\n    ")
+    ;  } else { 
+    ; __append("\r\n        <div class=\"page-header\">\r\n            <div>\r\n                <h4 class=\"page-title\">Enrollments</h4>\r\n                <p class=\"page-subtitle\">Manage student enrollment by section</p>\r\n            </div>\r\n            <div class=\"d-flex gap-2 flex-wrap\">\r\n                <a href=\"admin.php?download=student_template\" class=\"btn btn-sm btn-outline-secondary\">\r\n                    <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" class=\"me-1\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg> Download Template\r\n                </a>\r\n            </div>\r\n        </div>\r\n\r\n        <div class=\"row g-3\">\r\n            <!-- LEFT: Section Overview + CSV Upload -->\r\n            <div class=\"col-lg-7\">\r\n                <div class=\"card shadow-sm mb-3\">\r\n                    <div class=\"card-header fw-semibold d-flex justify-content-between align-items-center\">\r\n                        <span>Upload Students (CSV) — Active Year: ")
+    ; __append(escapeFn( active_year ))
+    ; __append("</span>\r\n                        <span class=\"badge bg-primary\">")
+    ; __append(escapeFn( sections.length ))
+    ; __append(" Sections</span>\r\n                    </div>\r\n                    <div class=\"card-body\">\r\n                        <form method=\"POST\" enctype=\"multipart/form-data\" class=\"mb-3\">\r\n                            <input type=\"hidden\" name=\"action\" value=\"enroll_csv\">\r\n                            <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\r\n                            <div class=\"row g-2 align-items-end\">\r\n                                <div class=\"col\"><label class=\"small fw-semibold\">CSV File</label><input type=\"file\" name=\"csv_file\" accept=\".csv\" class=\"form-control form-control-sm\" required></div>\r\n                                <div class=\"col-auto\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Upload & Enroll</button></div>\r\n                            </div>\r\n                            <div class=\"form-text\">Columns: <code>student_number,full_name,email,section,password</code> — creates accounts + auto-enrolls in ALL classes of that section for the active year.</div>\r\n                        </form>\r\n\r\n                        <hr>\r\n                        <h6 class=\"fw-semibold\">Section Overview (Active Year: ")
+    ; __append(escapeFn( active_year ))
+    ; __append(")</h6>\r\n                        ")
+    ;  if (!sections.length) { 
+    ; __append("\r\n                            <div class=\"text-muted small p-3\">No students with sections found.</div>\r\n                        ")
+    ;  } else { 
+    ; __append("\r\n                            <div class=\"table-responsive\">\r\n                                <table class=\"table table-sm table-hover\">\r\n                                    <thead><tr><th>Section</th><th>Students</th><th>Classes</th><th class=\"text-end\">Action</th></tr></thead>\r\n                                    <tbody>\r\n                                    ")
+    ;  for (const sec of sections) { 
+    ; __append("\r\n                                        <tr>\r\n                                            <td><strong>")
+    ; __append(escapeFn( sec.section ))
+    ; __append("</strong></td>\r\n                                            <td>")
+    ; __append(escapeFn( sec.student_count ))
+    ; __append("</td>\r\n                                            <td>")
+    ; __append(escapeFn( sec.class_count ))
+    ; __append("</td>\r\n                                            <td class=\"text-end\">\r\n                                                <form method=\"POST\" class=\"d-inline\" onsubmit=\"return confirm('Enroll all missing students in section ")
+    ; __append(escapeFn( sec.section ))
+    ; __append("?')\">\r\n                                                    <input type=\"hidden\" name=\"action\" value=\"enroll_section_missing\">\r\n                                                    <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\r\n                                                    <input type=\"hidden\" name=\"section\" value=\"")
+    ; __append(escapeFn( sec.section ))
+    ; __append("\">\r\n                                                    <button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Enroll Missing</button>\r\n                                                </form>\r\n                                            </td>\r\n                                        </tr>\r\n                                    ")
+    ;  } 
+    ; __append("\r\n                                    </tbody>\r\n                                </table>\r\n                            </div>\r\n                        ")
+    ;  } 
+    ; __append("\r\n                    </div>\r\n                </div>\r\n            </div>\r\n\r\n            <!-- RIGHT: Manual Enroll -->\r\n            <div class=\"col-lg-5\">\r\n                <div class=\"card shadow-sm mb-3\">\r\n                    <div class=\"card-header fw-semibold\">Manual Enroll</div>\r\n                    <div class=\"card-body\">\r\n                        <form method=\"POST\">\r\n                            <input type=\"hidden\" name=\"action\" value=\"enroll_manual\">\r\n                            <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\r\n                            <div class=\"mb-2\"><label class=\"small fw-semibold\">Class</label>\r\n                                <select name=\"class_id\" class=\"form-select form-select-sm\" required>\r\n                                    <option value=\"\">Select class...</option>\r\n                                    ")
+    ;  for (const c of classes) { 
+    ; __append("\r\n                                        <option value=\"")
+    ; __append(escapeFn( c.id ))
+    ; __append("\">")
+    ; __append(escapeFn( c.subject ))
+    ; __append(" — ")
+    ; __append(escapeFn( c.section ))
+    ; __append("</option>\r\n                                    ")
+    ;  } 
+    ; __append("\r\n                                </select>\r\n                            </div>\r\n                            <div class=\"mb-2\"><label class=\"small fw-semibold\">Student</label>\r\n                                <select name=\"student_id\" class=\"form-select form-select-sm\" required>\r\n                                    <option value=\"\">Select student...</option>\r\n                                    ")
+    ;  for (const s of all_students) { 
+    ; __append("\r\n                                        <option value=\"")
+    ; __append(escapeFn( s.id ))
+    ; __append("\">")
+    ; __append(escapeFn( s.full_name ))
+    ; __append(" (")
+    ; __append(escapeFn( s.student_number ))
+    ; __append(") — ")
+    ; __append(escapeFn( s.section ))
+    ; __append("</option>\r\n                                    ")
+    ;  } 
+    ; __append("\r\n                                </select>\r\n                            </div>\r\n                            <button type=\"submit\" class=\"btn btn-sm btn-brand w-100\">Enroll Student</button>\r\n                        </form>\r\n                    </div>\r\n                </div>\r\n\r\n                <!-- Recent Enrollments (Audit) -->\r\n                <div class=\"card shadow-sm\">\r\n                    <div class=\"card-header fw-semibold\">Recent Enrollments</div>\r\n                    <div class=\"card-body p-0\">\r\n                        ")
+    ;  if (!recent.length) { 
+    ; __append("\r\n                            <p class=\"text-muted small p-3 mb-0\">No recent enrollments.</p>\r\n                        ")
+    ;  } else { 
+    ; __append("\r\n                            <ul class=\"list-group list-group-flush\">\r\n                            ")
+    ;  for (const r of recent) { 
+    ; __append("\r\n                                <li class=\"list-group-item d-flex justify-content-between\"><span><small>")
+    ; __append(escapeFn( r.action ))
+    ; __append("</small> <span class=\"text-muted\">")
+    ; __append(escapeFn( r.email ?? 'system' ))
+    ; __append("</span></span><small class=\"text-muted\">")
+    ; __append(escapeFn( r.created_at ))
+    ; __append("</small></li>\r\n                            ")
+    ;  } 
+    ; __append("\r\n                            </ul>\r\n                        ")
+    ;  } 
+    ; __append("\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    ")
+    ;  } 
+    ; __append("\r\n</div>\r\n\r\n")
+    ; __append( include('../partials/admin_footer') )
+    ; __append("\r\n</body>\r\n</html>")
 
   return __output;
 },
@@ -269,73 +474,73 @@ module.exports = {
   evs = __locals.evs,
   logs = __locals.logs,
   unverified = __locals.unverified;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('../partials/admin_navbar') )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"page-header\">\n        <div>\n            <h4 class=\"page-title\">Admin Overview</h4>\n            <p class=\"page-subtitle\">School-wide snapshot</p>\n        </div>\n    </div>\n    <div class=\"row g-3\">\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("\r\n\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <h4 class=\"page-title\">Admin Overview</h4>\r\n            <p class=\"page-subtitle\">School-wide snapshot</p>\r\n        </div>\r\n    </div>\r\n    <div class=\"row g-3\">\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('book', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( teachers ))
-    ; __append("</p><span class=\"stat-label\">Active Teachers</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Active Teachers</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('users', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( students ))
-    ; __append("</p><span class=\"stat-label\">Active Students</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Active Students</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('school', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( classes ))
-    ; __append("</p><span class=\"stat-label\">Active Classes</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Active Classes</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('award', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( graded ))
-    ; __append("</p><span class=\"stat-label\">Term Grades Recorded</span></div></div>\n    </div>\n    <div class=\"row g-3 mt-1\">\n        <div class=\"col-md-6\"><div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Upcoming Events (next 30 days)</div><div class=\"card-body p-0\">\n            ")
+    ; __append("</p><span class=\"stat-label\">Term Grades Recorded</span></div></div>\r\n    </div>\r\n    <div class=\"row g-3 mt-1\">\r\n        <div class=\"col-md-6\"><div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Upcoming Events (next 30 days)</div><div class=\"card-body p-0\">\r\n            ")
     ;  if (!evs.length) { 
-    ; __append("\n                <p class=\"text-muted small p-3 mb-0\">No upcoming events.</p>\n            ")
+    ; __append("\r\n                <p class=\"text-muted small p-3 mb-0\">No upcoming events.</p>\r\n            ")
     ;  } else { 
-    ; __append("\n                <ul class=\"list-group list-group-flush\">\n                ")
+    ; __append("\r\n                <ul class=\"list-group list-group-flush\">\r\n                ")
     ;  for (const e of evs) { 
-    ; __append("\n                    <li class=\"list-group-item d-flex justify-content-between\"><span>")
+    ; __append("\r\n                    <li class=\"list-group-item d-flex justify-content-between\"><span>")
     ; __append(escapeFn( e.title ))
     ; __append("</span><small class=\"text-muted\">")
     ; __append(escapeFn( e.event_date ))
-    ; __append("</small></li>\n                ")
+    ; __append("</small></li>\r\n                ")
     ;  } 
-    ; __append("\n                </ul>\n            ")
+    ; __append("\r\n                </ul>\r\n            ")
     ;  } 
-    ; __append("\n        </div></div></div>\n        <div class=\"col-md-6\"><div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Latest Audit Activity</div><div class=\"card-body p-0\">\n            ")
+    ; __append("\r\n        </div></div></div>\r\n        <div class=\"col-md-6\"><div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Latest Audit Activity</div><div class=\"card-body p-0\">\r\n            ")
     ;  if (!logs.length) { 
-    ; __append("\n                <p class=\"text-muted small p-3 mb-0\">No activity yet.</p>\n            ")
+    ; __append("\r\n                <p class=\"text-muted small p-3 mb-0\">No activity yet.</p>\r\n            ")
     ;  } else { 
-    ; __append("\n                <ul class=\"list-group list-group-flush\">\n                ")
+    ; __append("\r\n                <ul class=\"list-group list-group-flush\">\r\n                ")
     ;  for (const r of logs) { 
-    ; __append("\n                    <li class=\"list-group-item d-flex justify-content-between\"><span><small>")
+    ; __append("\r\n                    <li class=\"list-group-item d-flex justify-content-between\"><span><small>")
     ; __append(escapeFn( r.action ))
     ; __append("</small> <span class=\"text-muted\">")
     ; __append(escapeFn( r.email ?? 'system' ))
     ; __append("</span></span><small class=\"text-muted\">")
     ; __append(escapeFn( r.created_at ))
-    ; __append("</small></li>\n                ")
+    ; __append("</small></li>\r\n                ")
     ;  } 
-    ; __append("\n                </ul>\n            ")
+    ; __append("\r\n                </ul>\r\n            ")
     ;  } 
-    ; __append("\n        </div></div></div>\n    </div>\n    ")
+    ; __append("\r\n        </div></div></div>\r\n    </div>\r\n    ")
     ;  if (unverified > 0) { 
-    ; __append("\n        <div class=\"alert alert-warning mt-3\">")
+    ; __append("\r\n        <div class=\"alert alert-warning mt-3\">")
     ; __append(escapeFn( unverified ))
-    ; __append(" pending account(s) await approval.</div>\n    ")
+    ; __append(" pending account(s) await approval.</div>\r\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/admin_footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -353,57 +558,57 @@ module.exports = {
   overlaps = __locals.overlaps,
   rows = __locals.rows,
   h = __locals.h;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('../partials/admin_navbar') )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"page-header\">\n        <div>\n            <h4 class=\"page-title\">Grading Scale</h4>\n            <p class=\"page-subtitle\">The descriptor bands used to label every Term Grade.</p>\n        </div>\n    </div>\n\n    <div class=\"card shadow-sm mb-3\">\n        <div class=\"card-body\">\n            <h6 class=\"fw-bold\">How grading works</h6>\n            <p class=\"small text-muted mb-0\">\n                Teachers enter one <strong>Term Grade</strong> per student per term &mdash; between\n                ")
+    ; __append("\r\n\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <h4 class=\"page-title\">Grading Scale</h4>\r\n            <p class=\"page-subtitle\">The descriptor bands used to label every Term Grade.</p>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"card shadow-sm mb-3\">\r\n        <div class=\"card-body\">\r\n            <h6 class=\"fw-bold\">How grading works</h6>\r\n            <p class=\"small text-muted mb-0\">\r\n                Teachers enter one <strong>Term Grade</strong> per student per term &mdash; between\r\n                ")
     ; __append(escapeFn( tg_min ))
     ; __append(" and ")
     ; __append(escapeFn( tg_max ))
-    ; __append(". There are no categories,\n                activities or weights. The number a teacher types <em>is</em> the Term Grade, and the\n                bands below turn it into a descriptor word. The passing mark is\n                <strong>")
+    ; __append(". There are no categories,\r\n                activities or weights. The number a teacher types <em>is</em> the Term Grade, and the\r\n                bands below turn it into a descriptor word. The passing mark is\r\n                <strong>")
     ; __append(escapeFn( passing ))
-    ; __append("</strong>.\n            </p>\n        </div>\n    </div>\n\n    ")
+    ; __append("</strong>.\r\n            </p>\r\n        </div>\r\n    </div>\r\n\r\n    ")
     ;  if (chk > 0) { 
-    ; __append("\n        <div class=\"alert alert-danger\">\n            A band ends below where it starts. Fix the ranges below &mdash; until then every\n            grade in that band will be labelled &ldquo;Invalid&rdquo;.\n        </div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-danger\">\r\n            A band ends below where it starts. Fix the ranges below &mdash; until then every\r\n            grade in that band will be labelled &ldquo;Invalid&rdquo;.\r\n        </div>\r\n    ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  if (overlaps > 0) { 
-    ; __append("\n        <div class=\"alert alert-warning\">\n            ")
+    ; __append("\r\n        <div class=\"alert alert-warning\">\r\n            ")
     ; __append(escapeFn( overlaps ))
-    ; __append(" band(s) overlap. descriptor_for() returns the first match, so an\n            overlapping range silently shadows the one below it.\n        </div>\n    ")
+    ; __append(" band(s) overlap. descriptor_for() returns the first match, so an\r\n            overlapping range silently shadows the one below it.\r\n        </div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"card shadow-sm\">\n        <div class=\"card-header fw-semibold card-header-soft\">DO 015, s. 2026 reporting scale</div>\n        <div class=\"card-body\">\n            <form method=\"POST\">\n                <input type=\"hidden\" name=\"action\" value=\"descriptor_save\">\n                <div class=\"table-responsive\">\n                    <table class=\"table table-sm align-middle mb-3\">\n                        <thead>\n                            <tr>\n                                <th style=\"width:110px;\">From</th>\n                                <th style=\"width:110px;\">To</th>\n                                <th>Descriptor (EN)</th>\n                                <th>Descriptor (FIL)</th>\n                            </tr>\n                        </thead>\n                        <tbody>\n                        ")
+    ; __append("\r\n\r\n    <div class=\"card shadow-sm\">\r\n        <div class=\"card-header fw-semibold card-header-soft\">DO 015, s. 2026 reporting scale</div>\r\n        <div class=\"card-body\">\r\n            <form method=\"POST\">\r\n                <input type=\"hidden\" name=\"action\" value=\"descriptor_save\">\r\n                <div class=\"table-responsive\">\r\n                    <table class=\"table table-sm align-middle mb-3\">\r\n                        <thead>\r\n                            <tr>\r\n                                <th style=\"width:110px;\">From</th>\r\n                                <th style=\"width:110px;\">To</th>\r\n                                <th>Descriptor (EN)</th>\r\n                                <th>Descriptor (FIL)</th>\r\n                            </tr>\r\n                        </thead>\r\n                        <tbody>\r\n                        ")
     ;  for (const b of rows) { 
-    ; __append("\n                            <tr>\n                                <td><input type=\"number\" step=\"0.01\" class=\"form-control form-control-sm\"\n                                           name=\"desc[")
+    ; __append("\r\n                            <tr>\r\n                                <td><input type=\"number\" step=\"0.01\" class=\"form-control form-control-sm\"\r\n                                           name=\"desc[")
     ; __append(escapeFn( b.id ))
     ; __append("][min]\" value=\"")
     ; __append(escapeFn( h.trim_num(b.min_grade) ))
-    ; __append("\"></td>\n                                <td><input type=\"number\" step=\"0.01\" class=\"form-control form-control-sm\"\n                                           name=\"desc[")
+    ; __append("\"></td>\r\n                                <td><input type=\"number\" step=\"0.01\" class=\"form-control form-control-sm\"\r\n                                           name=\"desc[")
     ; __append(escapeFn( b.id ))
     ; __append("][max]\" value=\"")
     ; __append(escapeFn( h.trim_num(b.max_grade) ))
-    ; __append("\"></td>\n                                <td><input type=\"text\" class=\"form-control form-control-sm\"\n                                           name=\"desc[")
+    ; __append("\"></td>\r\n                                <td><input type=\"text\" class=\"form-control form-control-sm\"\r\n                                           name=\"desc[")
     ; __append(escapeFn( b.id ))
     ; __append("][label_en]\" value=\"")
     ; __append(escapeFn( b.label_en ))
-    ; __append("\"></td>\n                                <td><input type=\"text\" class=\"form-control form-control-sm\"\n                                           name=\"desc[")
+    ; __append("\"></td>\r\n                                <td><input type=\"text\" class=\"form-control form-control-sm\"\r\n                                           name=\"desc[")
     ; __append(escapeFn( b.id ))
     ; __append("][label_fil]\" value=\"")
     ; __append(escapeFn( b.label_fil ?? '' ))
-    ; __append("\"></td>\n                            </tr>\n                        ")
+    ; __append("\"></td>\r\n                            </tr>\r\n                        ")
     ;  } 
-    ; __append("\n                        </tbody>\n                    </table>\n                </div>\n                <button type=\"submit\" class=\"btn btn-sm btn-brand\">Save Scale</button>\n            </form>\n        </div>\n    </div>\n\n</div>\n\n")
+    ; __append("\r\n                        </tbody>\r\n                    </table>\r\n                </div>\r\n                <button type=\"submit\" class=\"btn btn-sm btn-brand\">Save Scale</button>\r\n            </form>\r\n        </div>\r\n    </div>\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/admin_footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -416,27 +621,27 @@ module.exports = {
   flash_type = __locals.flash_type,
   school_name = __locals.school_name,
   registration_mode = __locals.registration_mode;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('../partials/admin_navbar') )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <h4 class=\"page-title mb-1\">System Settings</h4>\n    <div class=\"row justify-content-center\">\n        <div class=\"col-md-6\">\n            <div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">General</div><div class=\"card-body\">\n                <form method=\"POST\">\n                    <input type=\"hidden\" name=\"action\" value=\"save_settings\">\n                    <div class=\"mb-2\"><label class=\"small fw-semibold\">School Name</label><input type=\"text\" name=\"school_name\" class=\"form-control\" value=\"")
+    ; __append("\r\n\r\n    <h4 class=\"page-title mb-1\">System Settings</h4>\r\n    <div class=\"row justify-content-center\">\r\n        <div class=\"col-md-6\">\r\n            <div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">General</div><div class=\"card-body\">\r\n                <form method=\"POST\">\r\n                    <input type=\"hidden\" name=\"action\" value=\"save_settings\">\r\n                    <div class=\"mb-2\"><label class=\"small fw-semibold\">School Name</label><input type=\"text\" name=\"school_name\" class=\"form-control\" value=\"")
     ; __append(escapeFn( school_name ))
-    ; __append("\"></div>\n                    <div class=\"mb-3\">\n                        <label class=\"small fw-semibold\">Registration Mode</label>\n                        <select name=\"registration_mode\" class=\"form-select\">\n                            <option value=\"open\" ")
+    ; __append("\"></div>\r\n                    <div class=\"mb-3\">\r\n                        <label class=\"small fw-semibold\">Registration Mode</label>\r\n                        <select name=\"registration_mode\" class=\"form-select\">\r\n                            <option value=\"open\" ")
     ; __append(escapeFn( registration_mode == 'open' ? 'selected' : '' ))
-    ; __append(">Open (anyone can sign up)</option>\n                            <option value=\"approval\" ")
+    ; __append(">Open (anyone can sign up)</option>\r\n                            <option value=\"approval\" ")
     ; __append(escapeFn( registration_mode == 'approval' ? 'selected' : '' ))
-    ; __append(">Approval required (admin enables account)</option>\n                        </select>\n                    </div>\n                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Save Settings</button>\n                </form>\n            </div></div>\n        </div>\n    </div>\n\n</div>\n\n")
+    ; __append(">Approval required (admin enables account)</option>\r\n                        </select>\r\n                    </div>\r\n                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Save Settings</button>\r\n                </form>\r\n            </div></div>\r\n        </div>\r\n    </div>\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/admin_footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -447,8 +652,10 @@ module.exports = {
   title = __locals.title,
   flash = __locals.flash,
   flash_type = __locals.flash_type,
+  new_credentials = __locals.new_credentials,
   role_filter = __locals.role_filter,
-  list = __locals.list;
+  list = __locals.list,
+  csrf = __locals.csrf;
     ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
     ; __append("\n</head>\n<body>\n")
@@ -461,13 +668,25 @@ module.exports = {
     ; __append(escapeFn( flash ))
     ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"d-flex justify-content-between align-items-center mb-3\">\n        <h4 class=\"page-title\">User Management</h4>\n        <form method=\"GET\" class=\"d-flex gap-1\">\n            <input type=\"hidden\" name=\"page\" value=\"users\">\n            <select name=\"role\" class=\"form-select form-select-sm\" onchange=\"this.form.submit()\">\n                <option value=\"all\" ")
+    ; __append("\n\n    ")
+    ;  if (new_credentials && new_credentials.length) { 
+    ; __append("\n        <div class=\"alert alert-success\">\n            <div class=\"fw-semibold mb-2\">New account credentials — shown once. Copy them now.</div>\n            <div class=\"table-responsive\"><table class=\"table table-sm mb-0\"><tbody>\n            ")
+    ;  for (const c of new_credentials) { 
+    ; __append("\n                <tr><td class=\"text-nowrap\"><code>")
+    ; __append(escapeFn( c.email ))
+    ; __append("</code></td><td class=\"text-nowrap\"><code>")
+    ; __append(escapeFn( c.password ))
+    ; __append("</code></td></tr>\n            ")
+    ;  } 
+    ; __append("\n            </tbody></table></div>\n        </div>\n    ")
+    ;  } 
+    ; __append("\n\n    <div class=\"d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2\">\n        <h4 class=\"page-title mb-0\">User Management</h4>\n        <div class=\"d-flex gap-2 flex-wrap\">\n            <form method=\"GET\" class=\"d-flex gap-1\">\n                <input type=\"hidden\" name=\"page\" value=\"users\">\n                <select name=\"role\" class=\"form-select form-select-sm\" onchange=\"this.form.submit()\">\n                    <option value=\"all\" ")
     ; __append(escapeFn( role_filter=='all'?'selected':'' ))
-    ; __append(">All roles</option>\n                <option value=\"teacher\" ")
+    ; __append(">All roles</option>\n                    <option value=\"teacher\" ")
     ; __append(escapeFn( role_filter=='teacher'?'selected':'' ))
-    ; __append(">Teachers</option>\n                <option value=\"student\" ")
+    ; __append(">Teachers</option>\n                    <option value=\"student\" ")
     ; __append(escapeFn( role_filter=='student'?'selected':'' ))
-    ; __append(">Students</option>\n            </select>\n        </form>\n    </div>\n    ")
+    ; __append(">Students</option>\n                </select>\n            </form>\n            <button type=\"button\" class=\"btn btn-sm btn-brand\" data-bs-toggle=\"modal\" data-bs-target=\"#createTeacherModal\">Create Teacher</button>\n            <button type=\"button\" class=\"btn btn-sm btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#createStudentModal\">Create Student</button>\n            <button type=\"button\" class=\"btn btn-sm btn-outline-primary\" data-bs-toggle=\"modal\" data-bs-target=\"#bulkStudentsModal\">Bulk Students (CSV)</button>\n            <button type=\"button\" class=\"btn btn-sm btn-outline-info\" data-bs-toggle=\"modal\" data-bs-target=\"#bulkTeachersModal\">Bulk Teachers (CSV)</button>\n        </div>\n    </div>\n\n    ")
     ;  if (!list.length) { 
     ; __append("\n        <div class=\"alert alert-info\">No users found.</div>\n    ")
     ;  } else { 
@@ -491,25 +710,49 @@ module.exports = {
     ; __append( Number(u.is_admin) ? '<span class="badge bg-danger">Admin</span>' : '<span class="text-muted">-</span>' )
     ; __append("</td>\n                    <td class=\"text-nowrap\">\n                        <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"user_toggle_admin\"><input type=\"hidden\" name=\"user_id\" value=\"")
     ; __append(escapeFn( u.id ))
+    ; __append("\"><input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
     ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-dark\">")
     ; __append(escapeFn( Number(u.is_admin) ? 'Revoke Admin' : 'Make Admin' ))
-    ; __append("</button></form>\n                        <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"user_toggle_status\"><input type=\"hidden\" name=\"user_id\" value=\"")
+    ; __append("</button></form>\n                        ")
+    ;  if (u.status === 'pending') { 
+    ; __append("\n                            <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"user_approve\"><input type=\"hidden\" name=\"user_id\" value=\"")
     ; __append(escapeFn( u.id ))
+    ; __append("\"><input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-success\">Approve</button></form>\n                        ")
+    ;  } else { 
+    ; __append("\n                            <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"user_toggle_status\"><input type=\"hidden\" name=\"user_id\" value=\"")
+    ; __append(escapeFn( u.id ))
+    ; __append("\"><input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
     ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-warning\">")
     ; __append(escapeFn( u.status == 'active' ? 'Disable' : 'Enable' ))
-    ; __append("</button></form>\n                        <button type=\"button\" class=\"btn btn-sm btn-outline-danger\" data-bs-toggle=\"modal\" data-bs-target=\"#resetModal")
+    ; __append("</button></form>\n                        ")
+    ;  } 
+    ; __append("\n                        <button type=\"button\" class=\"btn btn-sm btn-outline-danger\" data-bs-toggle=\"modal\" data-bs-target=\"#resetModal")
     ; __append(escapeFn( u.id ))
     ; __append("\">Reset Pass</button>\n                        <div class=\"modal fade\" id=\"resetModal")
     ; __append(escapeFn( u.id ))
     ; __append("\"><div class=\"modal-dialog\"><form method=\"POST\" class=\"modal-content\">\n                            <input type=\"hidden\" name=\"action\" value=\"user_reset_password\"><input type=\"hidden\" name=\"user_id\" value=\"")
     ; __append(escapeFn( u.id ))
+    ; __append("\"><input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
     ; __append("\">\n                            <div class=\"modal-header\"><h5 class=\"modal-title\">Reset Password for ")
     ; __append(escapeFn( u.email ))
     ; __append("</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n                            <div class=\"modal-body\"><label class=\"small fw-semibold\">New Password (min 8 chars)</label><input type=\"text\" name=\"new_password\" class=\"form-control\" required></div>\n                            <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Reset</button></div>\n                        </form></div></div>\n                    </td>\n                </tr>\n            ")
     ;  } 
     ; __append("\n            </tbody>\n        </table>\n    </div>\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\n\n    <!-- CREATE TEACHER MODAL -->\n    <div class=\"modal fade\" id=\"createTeacherModal\" tabindex=\"-1\">\n        <div class=\"modal-dialog modal-dialog-centered\"><form method=\"POST\" class=\"modal-content\">\n            <input type=\"hidden\" name=\"action\" value=\"user_create_teacher\"><input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\n            <div class=\"modal-header\"><h5 class=\"modal-title\">Create Teacher</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n            <div class=\"modal-body\">\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Full Name</label><input type=\"text\" name=\"full_name\" class=\"form-control\" placeholder=\"Ana Reyes\" required></div>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Email</label><input type=\"email\" name=\"email\" class=\"form-control\" placeholder=\"ana.reyes@school.edu\" required></div>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Employee Number</label><input type=\"text\" name=\"employee_number\" class=\"form-control\" placeholder=\"TCH-056\" required></div>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Department</label><input type=\"text\" name=\"department\" class=\"form-control\" placeholder=\"Mathematics\"></div>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Password (optional)</label><input type=\"text\" name=\"password\" class=\"form-control\" placeholder=\"Leave blank to auto-generate\"><div class=\"form-text\">Auto-generates a secure 12-char password if left empty.</div></div>\n            </div>\n            <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Create Teacher</button></div>\n        </form></div>\n    </div>\n\n    <!-- CREATE STUDENT MODAL -->\n    <div class=\"modal fade\" id=\"createStudentModal\" tabindex=\"-1\">\n        <div class=\"modal-dialog modal-dialog-centered\"><form method=\"POST\" class=\"modal-content\">\n            <input type=\"hidden\" name=\"action\" value=\"user_create_student\"><input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\n            <div class=\"modal-header\"><h5 class=\"modal-title\">Create Student</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n            <div class=\"modal-body\">\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Full Name</label><input type=\"text\" name=\"full_name\" class=\"form-control\" placeholder=\"Juan Dela Cruz\" required></div>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Email</label><input type=\"email\" name=\"email\" class=\"form-control\" placeholder=\"juan.dc@school.edu\"><div class=\"form-text\">Optional — leave blank to use the student number as the login.</div></div>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Student Number</label><input type=\"text\" name=\"student_number\" class=\"form-control\" placeholder=\"2027-00001\" required></div>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Section</label><input type=\"text\" name=\"section\" class=\"form-control\" placeholder=\"G11-MATH-A26\" required><div class=\"form-text\">Must match a section with active classes in the current academic year for auto-enrollment.</div></div>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Password (optional)</label><input type=\"text\" name=\"password\" class=\"form-control\" placeholder=\"Leave blank to auto-generate\"><div class=\"form-text\">Auto-generates a secure 12-char password if left empty.</div></div>\n            </div>\n            <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Create Student</button></div>\n        </form></div>\n    </div>\n\n    <!-- BULK CREATE STUDENTS MODAL -->\n    <div class=\"modal fade\" id=\"bulkStudentsModal\" tabindex=\"-1\">\n        <div class=\"modal-dialog\"><form method=\"POST\" enctype=\"multipart/form-data\" class=\"modal-content\">\n            <input type=\"hidden\" name=\"action\" value=\"user_bulk_create_students\"><input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\n            <div class=\"modal-header\"><h5 class=\"modal-title\">Bulk Create Students (CSV)</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n            <div class=\"modal-body\">\n                <p class=\"small text-muted mb-2\">CSV columns: <code>student_number,full_name,email,section,password</code> (password optional)</p>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Upload CSV</label><input type=\"file\" name=\"csv_file\" accept=\".csv\" class=\"form-control\" required></div>\n                <div class=\"alert alert-info small\">Creates accounts and auto-enrolls them in all active classes of their section for the current year.</div>\n            </div>\n            <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Create Students</button></div>\n        </form></div>\n    </div>\n\n    <!-- BULK CREATE TEACHERS MODAL -->\n    <div class=\"modal fade\" id=\"bulkTeachersModal\" tabindex=\"-1\">\n        <div class=\"modal-dialog\"><form method=\"POST\" enctype=\"multipart/form-data\" class=\"modal-content\">\n            <input type=\"hidden\" name=\"action\" value=\"user_bulk_create_teachers\"><input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append(escapeFn( csrf ))
+    ; __append("\">\n            <div class=\"modal-header\"><h5 class=\"modal-title\">Bulk Create Teachers (CSV)</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n            <div class=\"modal-body\">\n                <p class=\"small text-muted mb-2\">CSV columns: <code>employee_number,full_name,email,department,password</code> (password optional)</p>\n                <div class=\"mb-2\"><label class=\"small fw-semibold\">Upload CSV</label><input type=\"file\" name=\"csv_file\" accept=\".csv\" class=\"form-control\" required></div>\n                <div class=\"alert alert-info small\">Creates teacher accounts only; teachers are assigned to classes separately.</div>\n            </div>\n            <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Create Teachers</button></div>\n        </form></div>\n    </div>\n\n</div>\n\n")
     ; __append( include('../partials/admin_footer') )
     ; __append("\n</body>\n</html>\n")
 
@@ -523,61 +766,61 @@ module.exports = {
   flash = __locals.flash,
   flash_type = __locals.flash_type,
   years = __locals.years;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('../partials/admin_navbar') )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <h4 class=\"page-title mb-1\">Academic Years &amp; Terms</h4>\n    <div class=\"row g-3\">\n        <div class=\"col-md-4\">\n            <div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Add Academic Year</div><div class=\"card-body\">\n                <form method=\"POST\">\n                    <input type=\"hidden\" name=\"action\" value=\"add_year\">\n                    <div class=\"mb-2\"><label class=\"small fw-semibold\">Label</label><input type=\"text\" name=\"label\" class=\"form-control\" placeholder=\"e.g. 2027-2028\" required></div>\n                    <div class=\"row g-2 mb-2\">\n                        <div class=\"col\"><label class=\"small fw-semibold\">Start</label><input type=\"date\" name=\"start_date\" class=\"form-control\"></div>\n                        <div class=\"col\"><label class=\"small fw-semibold\">End</label><input type=\"date\" name=\"end_date\" class=\"form-control\"></div>\n                    </div>\n                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Add Year</button>\n                </form>\n            </div></div>\n        </div>\n        <div class=\"col-md-8\">\n            ")
+    ; __append("\r\n\r\n    <h4 class=\"page-title mb-1\">Academic Years &amp; Terms</h4>\r\n    <div class=\"row g-3\">\r\n        <div class=\"col-md-4\">\r\n            <div class=\"card shadow-sm\"><div class=\"card-header fw-semibold\">Add Academic Year</div><div class=\"card-body\">\r\n                <form method=\"POST\">\r\n                    <input type=\"hidden\" name=\"action\" value=\"add_year\">\r\n                    <div class=\"mb-2\"><label class=\"small fw-semibold\">Label</label><input type=\"text\" name=\"label\" class=\"form-control\" placeholder=\"e.g. 2027-2028\" required></div>\r\n                    <div class=\"row g-2 mb-2\">\r\n                        <div class=\"col\"><label class=\"small fw-semibold\">Start</label><input type=\"date\" name=\"start_date\" class=\"form-control\"></div>\r\n                        <div class=\"col\"><label class=\"small fw-semibold\">End</label><input type=\"date\" name=\"end_date\" class=\"form-control\"></div>\r\n                    </div>\r\n                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Add Year</button>\r\n                </form>\r\n            </div></div>\r\n        </div>\r\n        <div class=\"col-md-8\">\r\n            ")
     ;  for (const y of years) { 
-    ; __append("\n                <div class=\"card shadow-sm mb-3\"><div class=\"card-header d-flex justify-content-between align-items-center card-header-soft\">\n                    <span class=\"fw-bold\">")
+    ; __append("\r\n                <div class=\"card shadow-sm mb-3\"><div class=\"card-header d-flex justify-content-between align-items-center card-header-soft\">\r\n                    <span class=\"fw-bold\">")
     ; __append(escapeFn( y.label ))
     ; __append(" ")
     ; __append( Number(y.is_active) ? '<span class="badge bg-success">current</span>' : '' )
-    ; __append("</span>\n                    ")
+    ; __append("</span>\r\n                    ")
     ;  if (!Number(y.is_active)) { 
-    ; __append("\n                        <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"set_active_year\"><input type=\"hidden\" name=\"year_id\" value=\"")
+    ; __append("\r\n                        <form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"set_active_year\"><input type=\"hidden\" name=\"year_id\" value=\"")
     ; __append(escapeFn( y.id ))
-    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-success\">Set Active</button></form>\n                    ")
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-success\">Set Active</button></form>\r\n                    ")
     ;  } 
-    ; __append("\n                </div><div class=\"card-body\">\n                    ")
+    ; __append("\r\n                </div><div class=\"card-body\">\r\n                    ")
     ;  if (y.terms.length) { 
-    ; __append("\n                        <table class=\"table table-sm mb-3\"><thead><tr><th>Term</th><th>Dates</th><th>Weight</th><th>Status</th><th></th></tr></thead><tbody>\n                        ")
+    ; __append("\r\n                        <table class=\"table table-sm mb-3\"><thead><tr><th>Term</th><th>Dates</th><th>Weight</th><th>Status</th><th></th></tr></thead><tbody>\r\n                        ")
     ;  for (const t of y.terms) { 
-    ; __append("\n                            <tr><td>")
+    ; __append("\r\n                            <tr><td>")
     ; __append(escapeFn( t.label ))
     ; __append("</td><td><small>")
     ; __append(escapeFn( t.start_date ?? '-' ))
     ; __append(" to ")
     ; __append(escapeFn( t.end_date ?? '-' ))
-    ; __append("</small></td>\n                            <td>")
+    ; __append("</small></td>\r\n                            <td>")
     ; __append(escapeFn( t.weight ))
     ; __append("</td><td><span class=\"badge bg-")
     ; __append(escapeFn( t.status == 'open' ? 'success' : 'secondary' ))
     ; __append("\">")
     ; __append(escapeFn( t.status ))
-    ; __append("</span></td>\n                            <td><form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"toggle_term_status\"><input type=\"hidden\" name=\"term_id\" value=\"")
+    ; __append("</span></td>\r\n                            <td><form method=\"POST\" class=\"d-inline\"><input type=\"hidden\" name=\"action\" value=\"toggle_term_status\"><input type=\"hidden\" name=\"term_id\" value=\"")
     ; __append(escapeFn( t.id ))
     ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-secondary\">")
     ; __append(escapeFn( t.status == 'open' ? 'Close' : 'Open' ))
-    ; __append("</button></form></td></tr>\n                        ")
+    ; __append("</button></form></td></tr>\r\n                        ")
     ;  } 
-    ; __append("\n                        </tbody></table>\n                    ")
+    ; __append("\r\n                        </tbody></table>\r\n                    ")
     ;  } 
-    ; __append("\n                    <form method=\"POST\" class=\"row g-2 align-items-end\">\n                        <input type=\"hidden\" name=\"action\" value=\"add_term\"><input type=\"hidden\" name=\"year_id\" value=\"")
+    ; __append("\r\n                    <form method=\"POST\" class=\"row g-2 align-items-end\">\r\n                        <input type=\"hidden\" name=\"action\" value=\"add_term\"><input type=\"hidden\" name=\"year_id\" value=\"")
     ; __append(escapeFn( y.id ))
-    ; __append("\">\n                        <div class=\"col-auto\"><label class=\"small fw-semibold\">New Term</label><input type=\"text\" name=\"label\" class=\"form-control form-control-sm\" placeholder=\"e.g. Term 4\" required></div>\n                        <div class=\"col-auto\"><label class=\"small fw-semibold\">Start</label><input type=\"date\" name=\"start_date\" class=\"form-control form-control-sm\"></div>\n                        <div class=\"col-auto\"><label class=\"small fw-semibold\">End</label><input type=\"date\" name=\"end_date\" class=\"form-control form-control-sm\"></div>\n                        <div class=\"col-auto\"><label class=\"small fw-semibold\">Weight</label><input type=\"number\" name=\"weight\" step=\"0.01\" value=\"1\" class=\"form-control form-control-sm\" style=\"width:70px;\"></div>\n                        <div class=\"col-auto\"><button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Add Term</button></div></form>\n                </div></div>\n            ")
+    ; __append("\">\r\n                        <div class=\"col-auto\"><label class=\"small fw-semibold\">New Term</label><input type=\"text\" name=\"label\" class=\"form-control form-control-sm\" placeholder=\"e.g. Term 4\" required></div>\r\n                        <div class=\"col-auto\"><label class=\"small fw-semibold\">Start</label><input type=\"date\" name=\"start_date\" class=\"form-control form-control-sm\"></div>\r\n                        <div class=\"col-auto\"><label class=\"small fw-semibold\">End</label><input type=\"date\" name=\"end_date\" class=\"form-control form-control-sm\"></div>\r\n                        <div class=\"col-auto\"><label class=\"small fw-semibold\">Weight</label><input type=\"number\" name=\"weight\" step=\"0.01\" value=\"1\" class=\"form-control form-control-sm\" style=\"width:70px;\"></div>\r\n                        <div class=\"col-auto\"><button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Add Term</button></div></form>\r\n                </div></div>\r\n            ")
     ;  } 
-    ; __append("\n        </div>\n    </div>\n\n</div>\n\n")
+    ; __append("\r\n        </div>\r\n    </div>\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/admin_footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -588,19 +831,19 @@ module.exports = {
   title = __locals.title,
   error = __locals.error,
   csrf = __locals.csrf;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/auth_head', { title: 'Login - School Portal' }) )
-    ; __append("\n</head>\n<body class=\"auth-body\">\n<div class=\"auth-card-wrap\">\n    <div class=\"card auth-card shadow\">\n        <div class=\"auth-brand\">\n            <img src=\"logo.ico\" alt=\"School Portal\">\n            <h3>School Portal</h3>\n            <small>Sign in to your account</small>\n        </div>\n        <div class=\"card-body auth-body-card\">\n            ")
+    ; __append("\r\n</head>\r\n<body class=\"auth-body\">\r\n<div class=\"auth-card-wrap\">\r\n    <div class=\"card auth-card shadow\">\r\n        <div class=\"auth-brand\">\r\n            <img src=\"logo.ico\" alt=\"School Portal\">\r\n            <h3>School Portal</h3>\r\n            <small>Sign in to your account</small>\r\n        </div>\r\n        <div class=\"card-body auth-body-card\">\r\n            ")
     ;  if (error) { 
-    ; __append("\n                <div class=\"alert alert-danger py-2\">")
+    ; __append("\r\n                <div class=\"alert alert-danger py-2\">")
     ; __append(escapeFn( error ))
-    ; __append("</div>\n            ")
+    ; __append("</div>\r\n            ")
     ;  } 
-    ; __append("\n            <form method=\"POST\">\n                <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append("\r\n            <form method=\"POST\">\r\n                <input type=\"hidden\" name=\"csrf_token\" value=\"")
     ; __append(escapeFn( csrf ))
-    ; __append("\">\n                <div class=\"mb-3 text-start\">\n                    <label class=\"form-label\">Email</label>\n                    <input type=\"email\" name=\"email\" class=\"form-control\" placeholder=\"you@school.com\" required autocomplete=\"email\">\n                </div>\n                <div class=\"mb-4 text-start\">\n                    <label class=\"form-label\">Password</label>\n                    <input type=\"password\" name=\"password\" class=\"form-control\" placeholder=\"••••••••\" required autocomplete=\"current-password\">\n                </div>\n                <button type=\"submit\" class=\"btn btn-brand w-100 fw-semibold\">Sign In</button>\n            </form>\n            <p class=\"mt-3 mb-0 text-center small\"><a href=\"register.php\">Create an account</a></p>\n        </div>\n    </div>\n</div>\n")
+    ; __append("\">\r\n                <div class=\"mb-3 text-start\">\r\n                    <label class=\"form-label\">Email</label>\r\n                    <input type=\"email\" name=\"email\" class=\"form-control\" placeholder=\"you@school.com\" required autocomplete=\"email\">\r\n                </div>\r\n                <div class=\"mb-4 text-start\">\r\n                    <label class=\"form-label\">Password</label>\r\n                    <input type=\"password\" name=\"password\" class=\"form-control\" placeholder=\"••••••••\" required autocomplete=\"current-password\">\r\n                </div>\r\n                <button type=\"submit\" class=\"btn btn-brand w-100 fw-semibold\">Sign In</button>\r\n            </form>\r\n            <p class=\"mt-3 mb-0 text-center small\"><a href=\"register.php\">Create an account</a></p>\r\n        </div>\r\n    </div>\r\n</div>\r\n")
     ; __append( include('../partials/theme_toggle_float') )
-    ; __append("\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js\"></script>\n<script src=\"theme.js\"></script>\n</body>\n</html>\n")
+    ; __append("\r\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js\"></script>\r\n<script src=\"theme.js\"></script>\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -612,25 +855,25 @@ module.exports = {
   error = __locals.error,
   success = __locals.success,
   csrf = __locals.csrf;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/auth_head', { title: 'Register - School Portal' }) )
-    ; __append("\n</head>\n<body class=\"auth-body\">\n<div class=\"auth-card-wrap\">\n    <div class=\"card auth-card shadow\">\n        <div class=\"auth-brand\">\n            <img src=\"logo.ico\" alt=\"School Portal\">\n            <h3>Create Account</h3>\n            <small>Register as a student</small>\n        </div>\n        <div class=\"card-body auth-body-card\">\n            ")
+    ; __append("\r\n</head>\r\n<body class=\"auth-body\">\r\n<div class=\"auth-card-wrap\">\r\n    <div class=\"card auth-card shadow\">\r\n        <div class=\"auth-brand\">\r\n            <img src=\"logo.ico\" alt=\"School Portal\">\r\n            <h3>Create Account</h3>\r\n            <small>Register as a student</small>\r\n        </div>\r\n        <div class=\"card-body auth-body-card\">\r\n            ")
     ;  if (error) { 
-    ; __append("\n                <div class=\"alert alert-danger py-2\">")
+    ; __append("\r\n                <div class=\"alert alert-danger py-2\">")
     ; __append(escapeFn( error ))
-    ; __append("</div>\n            ")
+    ; __append("</div>\r\n            ")
     ;  } 
-    ; __append("\n            ")
+    ; __append("\r\n            ")
     ;  if (success) { 
-    ; __append("\n                <div class=\"alert alert-success py-2\">")
+    ; __append("\r\n                <div class=\"alert alert-success py-2\">")
     ; __append(escapeFn( success ))
-    ; __append("</div>\n            ")
+    ; __append("</div>\r\n            ")
     ;  } 
-    ; __append("\n            <form method=\"POST\">\n                <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append("\r\n            <form method=\"POST\">\r\n                <input type=\"hidden\" name=\"csrf_token\" value=\"")
     ; __append(escapeFn( csrf ))
-    ; __append("\">\n                <div class=\"mb-2 text-start\">\n                    <label class=\"form-label\">Full Name</label>\n                    <input type=\"text\" name=\"full_name\" class=\"form-control\" placeholder=\"Juan Dela Cruz\" required>\n                </div>\n                <div class=\"mb-2 text-start\">\n                    <label class=\"form-label\">Email</label>\n                    <input type=\"email\" name=\"email\" class=\"form-control\" placeholder=\"you@school.com\" required autocomplete=\"email\">\n                </div>\n                <div class=\"mb-3 text-start\">\n                    <label class=\"form-label\">Student Number</label>\n                    <input type=\"text\" name=\"id_number\" class=\"form-control\" placeholder=\"e.g. 2026-00123\" required>\n                </div>\n                <div class=\"mb-4 text-start\">\n                    <label class=\"form-label\">Password (min 8 characters)</label>\n                    <input type=\"password\" name=\"password\" class=\"form-control\" placeholder=\"••••••••\" required minlength=\"8\" autocomplete=\"new-password\">\n                </div>\n                <button type=\"submit\" class=\"btn btn-brand w-100 fw-semibold\">Register</button>\n            </form>\n            <p class=\"mt-3 mb-0 text-center small\"><a href=\"login.php\">Already have an account? Sign in</a></p>\n        </div>\n    </div>\n</div>\n")
+    ; __append("\">\r\n                <div class=\"mb-2 text-start\">\r\n                    <label class=\"form-label\">Full Name</label>\r\n                    <input type=\"text\" name=\"full_name\" class=\"form-control\" placeholder=\"Juan Dela Cruz\" required>\r\n                </div>\r\n                <div class=\"mb-2 text-start\">\r\n                    <label class=\"form-label\">Email</label>\r\n                    <input type=\"email\" name=\"email\" class=\"form-control\" placeholder=\"you@school.com\" required autocomplete=\"email\">\r\n                </div>\r\n                <div class=\"mb-3 text-start\">\r\n                    <label class=\"form-label\">Student Number</label>\r\n                    <input type=\"text\" name=\"id_number\" class=\"form-control\" placeholder=\"e.g. 2026-00123\" required>\r\n                </div>\r\n                <div class=\"mb-4 text-start\">\r\n                    <label class=\"form-label\">Password (min 8 characters)</label>\r\n                    <input type=\"password\" name=\"password\" class=\"form-control\" placeholder=\"••••••••\" required minlength=\"8\" autocomplete=\"new-password\">\r\n                </div>\r\n                <button type=\"submit\" class=\"btn btn-brand w-100 fw-semibold\">Register</button>\r\n            </form>\r\n            <p class=\"mt-3 mb-0 text-center small\"><a href=\"login.php\">Already have an account? Sign in</a></p>\r\n        </div>\r\n    </div>\r\n</div>\r\n")
     ; __append( include('../partials/theme_toggle_float') )
-    ; __append("\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js\"></script>\n<script src=\"theme.js\"></script>\n</body>\n</html>\n")
+    ; __append("\r\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js\"></script>\r\n<script src=\"theme.js\"></script>\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -645,15 +888,15 @@ module.exports = {
   role = __locals.role,
   chip_ini = __locals.chip_ini,
   message = __locals.message;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('partials/navbar', { page: page || '', unread: (typeof unread !== 'undefined' ? unread : 0), chip_role: (typeof chip_role !== 'undefined' ? chip_role : (role === 'teacher' ? 'Teacher' : 'Student')), chip_ini: (typeof chip_ini !== 'undefined' ? chip_ini : 'U') }) )
-    ; __append("\n<div class=\"container mt-4\">\n    <div class=\"alert alert-danger\">")
+    ; __append("\r\n<div class=\"container mt-4\">\r\n    <div class=\"alert alert-danger\">")
     ; __append(escapeFn( message ))
-    ; __append("</div>\n</div>\n")
+    ; __append("</div>\r\n</div>\r\n")
     ; __append( include('partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -663,11 +906,11 @@ module.exports = {
   var __locals = (locals || {}),
   year = __locals.year,
   school_name = __locals.school_name;
-    ; __append("<footer class=\"text-center text-muted py-3 mt-4 border-top\">\n    <small>&copy; ")
+    ; __append("<footer class=\"text-center text-muted py-3 mt-4 border-top\">\r\n    <small>&copy; ")
     ; __append(escapeFn( year ))
     ; __append(" ")
     ; __append(escapeFn( school_name ))
-    ; __append(". All rights reserved.</small>\n</footer>\n\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js\"></script>\n<script src=\"script.js\"></script>\n<script src=\"theme.js\"></script>\n")
+    ; __append(". All rights reserved.</small>\r\n</footer>\r\n\r\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js\"></script>\r\n<script src=\"script.js\"></script>\r\n<script src=\"theme.js\"></script>\r\n")
 
   return __output;
 },
@@ -679,31 +922,33 @@ module.exports = {
   chip_ini = __locals.chip_ini,
   chip_name = __locals.chip_name,
   csrf = __locals.csrf;
-    ; __append("<nav class=\"navbar navbar-expand-lg navbar-dark app-navbar\">\n    <div class=\"container\">\n        <a class=\"navbar-brand fw-bold\" href=\"admin.php\"><img src=\"logo.ico\" alt=\"School Portal\" width=\"24\" height=\"24\" class=\"me-2\">Admin Panel</a>\n        <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">\n            <span class=\"navbar-toggler-icon\"></span>\n        </button>\n        <div class=\"collapse navbar-collapse\" id=\"navbarNav\">\n            <ul class=\"navbar-nav ms-auto\">\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("<nav class=\"navbar navbar-expand-lg navbar-dark app-navbar\">\r\n    <div class=\"container\">\r\n        <a class=\"navbar-brand fw-bold\" href=\"admin.php\"><img src=\"logo.ico\" alt=\"School Portal\" width=\"24\" height=\"24\" class=\"me-2\">Admin Panel</a>\r\n        <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">\r\n            <span class=\"navbar-toggler-icon\"></span>\r\n        </button>\r\n        <div class=\"collapse navbar-collapse\" id=\"navbarNav\">\r\n            <ul class=\"navbar-nav ms-auto\">\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( admin_page==='overview'?'active':'' ))
-    ; __append("\" href=\"admin.php\">Overview</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"admin.php\">Overview</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( admin_page==='users'?'active':'' ))
-    ; __append("\" href=\"admin.php?page=users\">Users</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link ")
-    ; __append(escapeFn( admin_page==='advisers'?'active':'' ))
-    ; __append("\" href=\"admin.php?page=advisers\">Advisers</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"admin.php?page=users\">Users</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append(escapeFn( admin_page==='enrollments'?'active':'' ))
+    ; __append("\" href=\"admin.php?page=enrollments\">Enrollments</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append(escapeFn( admin_page==='classes'?'active':'' ))
+    ; __append("\" href=\"admin.php?page=classes\">Classes</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( admin_page==='years'?'active':'' ))
-    ; __append("\" href=\"admin.php?page=years\">Years &amp; Terms</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"admin.php?page=years\">Years & Terms</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( admin_page==='policies'?'active':'' ))
-    ; __append("\" href=\"admin.php?page=policies\">Policies</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"admin.php?page=policies\">Policies</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( admin_page==='calendar'?'active':'' ))
-    ; __append("\" href=\"admin.php?page=calendar\">Calendar</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"admin.php?page=calendar\">Calendar</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( admin_page==='announcements'?'active':'' ))
-    ; __append("\" href=\"admin.php?page=announcements\">Announcements</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"admin.php?page=announcements\">Announcements</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( admin_page==='audit'?'active':'' ))
-    ; __append("\" href=\"admin.php?page=audit\">Audit Log</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"admin.php?page=audit\">Audit Log</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( admin_page==='settings'?'active':'' ))
-    ; __append("\" href=\"admin.php?page=settings\">Settings</a></li>\n                <li class=\"nav-item\"><a class=\"nav-link text-white-50\" href=\"dashboard.php\">Back to Portal</a></li>\n                <li class=\"nav-item d-none d-lg-flex align-items-center ms-lg-2\">\n                    <span class=\"nav-user-chip\">\n                        <span class=\"user-avatar\">")
+    ; __append("\" href=\"admin.php?page=settings\">Settings</a></li>\r\n                <li class=\"nav-item\"><a class=\"nav-link text-white-50\" href=\"dashboard.php\">Back to Portal</a></li>\r\n                <li class=\"nav-item d-none d-lg-flex align-items-center ms-lg-2\">\r\n                    <span class=\"nav-user-chip\">\r\n                        <span class=\"user-avatar\">")
     ; __append(escapeFn( chip_ini ))
-    ; __append("</span>\n                        <span class=\"user-meta\">\n                            <strong>")
+    ; __append("</span>\r\n                        <span class=\"user-meta\">\r\n                            <strong>")
     ; __append(escapeFn( chip_name ))
-    ; __append("</strong>\n                            <small>Administrator</small>\n                        </span>\n                    </span>\n                </li>\n                <li class=\"nav-item ms-lg-1\">\n                    <form method=\"POST\" action=\"logout.php\" class=\"d-inline\">\n                        <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append("</strong>\r\n                            <small>Administrator</small>\r\n                        </span>\r\n                    </span>\r\n                </li>\r\n                <li class=\"nav-item ms-lg-1\">\r\n                    <form method=\"POST\" action=\"logout.php\" class=\"d-inline\">\r\n                        <input type=\"hidden\" name=\"csrf_token\" value=\"")
     ; __append(escapeFn( csrf ))
-    ; __append("\">\n                        <button type=\"submit\" class=\"btn btn-sm btn-outline-light\">Logout</button>\n                    </form>\n                </li>\n                <li class=\"nav-item ms-lg-1\">\n                    <button type=\"button\" class=\"theme-toggle-btn\" data-theme-toggle aria-label=\"Switch to dark mode\">\n                        <svg data-icon=\"light\" class=\"d-none\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>\n                        <svg data-icon=\"dark\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>\n                    </button>\n                </li>\n            </ul>\n        </div>\n    </div>\n</nav>\n")
+    ; __append("\">\r\n                        <button type=\"submit\" class=\"btn btn-sm btn-outline-light\">Logout</button>\r\n                    </form>\r\n                </li>\r\n                <li class=\"nav-item ms-lg-1\">\r\n                    <button type=\"button\" class=\"theme-toggle-btn\" data-theme-toggle aria-label=\"Switch to dark mode\">\r\n                        <svg data-icon=\"light\" class=\"d-none\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>\r\n                        <svg data-icon=\"dark\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>\r\n                    </button>\r\n                </li>\r\n            </ul>\r\n        </div>\r\n    </div>\r\n</nav>")
 
   return __output;
 },
@@ -713,11 +958,11 @@ module.exports = {
   var __locals = (locals || {}),
   title = __locals.title,
   csrf = __locals.csrf;
-    ; __append("<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>")
+    ; __append("<meta charset=\"UTF-8\">\r\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n<title>")
     ; __append(escapeFn( title ))
-    ; __append("</title>\n<link rel=\"icon\" href=\"logo.ico\" type=\"image/x-icon\">\n<meta name=\"csrf-token\" content=\"")
+    ; __append("</title>\r\n<link rel=\"icon\" href=\"logo.ico\" type=\"image/x-icon\">\r\n<meta name=\"csrf-token\" content=\"")
     ; __append(escapeFn( csrf ))
-    ; __append("\">\n<script>(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-bs-theme',t);})();</script>\n<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<link href=\"style.css\" rel=\"stylesheet\">\n")
+    ; __append("\">\r\n<script>(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-bs-theme',t);})();</script>\r\n<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\r\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\r\n<link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap\" rel=\"stylesheet\">\r\n<link href=\"style.css\" rel=\"stylesheet\">\r\n")
 
   return __output;
 },
@@ -726,9 +971,9 @@ module.exports = {
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   var __locals = (locals || {}),
   title = __locals.title;
-    ; __append("<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>")
+    ; __append("<meta charset=\"UTF-8\">\r\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n<title>")
     ; __append(escapeFn( title ))
-    ; __append("</title>\n<link rel=\"icon\" href=\"logo.ico\" type=\"image/x-icon\">\n<script>(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-bs-theme',t);})();</script>\n<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n<link href=\"style.css\" rel=\"stylesheet\">\n")
+    ; __append("</title>\r\n<link rel=\"icon\" href=\"logo.ico\" type=\"image/x-icon\">\r\n<script>(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-bs-theme',t);})();</script>\r\n<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\r\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\r\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\r\n<link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap\" rel=\"stylesheet\">\r\n<link href=\"style.css\" rel=\"stylesheet\">\r\n")
 
   return __output;
 },
@@ -737,9 +982,9 @@ module.exports = {
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   var __locals = (locals || {}),
   year = __locals.year;
-    ; __append("<footer class=\"text-center text-muted py-4 mt-5 border-top\">\n    <small>&copy; ")
+    ; __append("<footer class=\"text-center text-muted py-4 mt-5 border-top\">\r\n    <small>&copy; ")
     ; __append(escapeFn( year ))
-    ; __append(" School Portal &middot; Research Student Information System. All rights reserved.</small>\n</footer>\n\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js\"></script>\n<script src=\"script.js\"></script>\n<script src=\"theme.js\"></script>\n")
+    ; __append(" School Portal &middot; Research Student Information System. All rights reserved.</small>\r\n</footer>\r\n\r\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js\"></script>\r\n<script src=\"script.js\"></script>\r\n<script src=\"theme.js\"></script>\r\n")
 
   return __output;
 },
@@ -755,54 +1000,54 @@ module.exports = {
   full_name = __locals.full_name,
   chip_role = __locals.chip_role,
   csrf = __locals.csrf;
-    ; __append("<!-- NAVBAR -->\n<nav class=\"navbar navbar-expand-lg navbar-dark app-navbar\">\n    <div class=\"container\">\n        <a class=\"navbar-brand fw-bold\" href=\"dashboard.php\"><img src=\"logo.ico\" alt=\"School Portal\" width=\"24\" height=\"24\" class=\"me-2\">School Portal</a>\n        <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">\n            <span class=\"navbar-toggler-icon\"></span>\n        </button>\n        <div class=\"collapse navbar-collapse\" id=\"navbarNav\">\n            <ul class=\"navbar-nav ms-auto align-items-lg-center\">\n                ")
+    ; __append("<!-- NAVBAR -->\r\n<nav class=\"navbar navbar-expand-lg navbar-dark app-navbar\">\r\n    <div class=\"container\">\r\n        <a class=\"navbar-brand fw-bold\" href=\"dashboard.php\"><img src=\"logo.ico\" alt=\"School Portal\" width=\"24\" height=\"24\" class=\"me-2\">School Portal</a>\r\n        <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">\r\n            <span class=\"navbar-toggler-icon\"></span>\r\n        </button>\r\n        <div class=\"collapse navbar-collapse\" id=\"navbarNav\">\r\n            <ul class=\"navbar-nav ms-auto align-items-lg-center\">\r\n                ")
     ;  if (is_admin) { 
-    ; __append("\n                    <li class=\"nav-item\"><a class=\"nav-link\" href=\"admin.php\">Admin Panel</a></li>\n                ")
+    ; __append("\r\n                    <li class=\"nav-item\"><a class=\"nav-link\" href=\"admin.php\">Admin Panel</a></li>\r\n                ")
     ;  } 
-    ; __append("\n                ")
+    ; __append("\r\n                ")
     ;  if (role === 'teacher') { 
-    ; __append("\n                    <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\r\n                    <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( page==='dashboard'?'active':'' ))
-    ; __append("\" href=\"dashboard.php\">Dashboard</a></li>\n                    <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"dashboard.php\">Dashboard</a></li>\r\n                    <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( page==='profile'?'active':'' ))
-    ; __append("\" href=\"dashboard.php?page=profile\">Profile</a></li>\n                ")
+    ; __append("\" href=\"dashboard.php?page=profile\">Profile</a></li>\r\n                ")
     ;  } else { 
-    ; __append("\n                    <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\r\n                    <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( page==='dashboard'?'active':'' ))
-    ; __append("\" href=\"dashboard.php\">Dashboard</a></li>\n                    <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"dashboard.php\">Dashboard</a></li>\r\n                    <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( page==='classes'?'active':'' ))
-    ; __append("\" href=\"dashboard.php?page=classes\">Classes</a></li>\n                    <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"dashboard.php?page=classes\">Classes</a></li>\r\n                    <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( page==='grades'?'active':'' ))
-    ; __append("\" href=\"dashboard.php?page=grades\">Grades</a></li>\n                    <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"dashboard.php?page=grades\">Grades</a></li>\r\n                    <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( page==='attendance'?'active':'' ))
-    ; __append("\" href=\"dashboard.php?page=attendance\">Attendance</a></li>\n                    <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"dashboard.php?page=attendance\">Attendance</a></li>\r\n                    <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( page==='notifications'?'active':'' ))
-    ; __append("\" href=\"dashboard.php?page=notifications\">Notifications</a></li>\n                    <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" href=\"dashboard.php?page=notifications\">Notifications</a></li>\r\n                    <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( page==='profile'?'active':'' ))
-    ; __append("\" href=\"dashboard.php?page=profile\">Profile</a></li>\n                ")
+    ; __append("\" href=\"dashboard.php?page=profile\">Profile</a></li>\r\n                ")
     ;  } 
-    ; __append("\n                ")
+    ; __append("\r\n                ")
     ;  if (typeof unread !== 'undefined' && unread > 0) { 
-    ; __append("\n                    <li class=\"nav-item\"><a class=\"nav-link\" href=\"dashboard.php?page=notifications\"><span class=\"badge bg-danger\">")
+    ; __append("\r\n                    <li class=\"nav-item\"><a class=\"nav-link\" href=\"dashboard.php?page=notifications\"><span class=\"badge bg-danger\">")
     ; __append(escapeFn( unread ))
-    ; __append("</span> New</a></li>\n                ")
+    ; __append("</span> New</a></li>\r\n                ")
     ;  } 
-    ; __append("\n                <li class=\"nav-item d-none d-lg-flex align-items-center ms-lg-2\">\n                    <span class=\"nav-user-chip\">\n                        <span class=\"user-avatar\">")
+    ; __append("\r\n                <li class=\"nav-item d-none d-lg-flex align-items-center ms-lg-2\">\r\n                    <span class=\"nav-user-chip\">\r\n                        <span class=\"user-avatar\">")
     ; __append(escapeFn( chip_ini ))
-    ; __append("</span>\n                        <span class=\"user-meta\">\n                            <strong>")
+    ; __append("</span>\r\n                        <span class=\"user-meta\">\r\n                            <strong>")
     ; __append(escapeFn( full_name ))
-    ; __append("</strong>\n                            <small>")
+    ; __append("</strong>\r\n                            <small>")
     ; __append(escapeFn( chip_role ))
-    ; __append("</small>\n                        </span>\n                    </span>\n                </li>\n                <li class=\"nav-item ms-lg-1\">\n                    <form method=\"POST\" action=\"logout.php\" class=\"d-inline\">\n                        <input type=\"hidden\" name=\"csrf_token\" value=\"")
+    ; __append("</small>\r\n                        </span>\r\n                    </span>\r\n                </li>\r\n                <li class=\"nav-item ms-lg-1\">\r\n                    <form method=\"POST\" action=\"logout.php\" class=\"d-inline\">\r\n                        <input type=\"hidden\" name=\"csrf_token\" value=\"")
     ; __append(escapeFn( csrf ))
-    ; __append("\">\n                        <button type=\"submit\" class=\"btn btn-sm btn-outline-light\">Logout</button>\n                    </form>\n                </li>\n                <li class=\"nav-item ms-lg-1\">\n                    <button type=\"button\" class=\"theme-toggle-btn\" data-theme-toggle aria-label=\"Switch to dark mode\">\n                        <svg data-icon=\"light\" class=\"d-none\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>\n                        <svg data-icon=\"dark\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>\n                    </button>\n                </li>\n            </ul>\n        </div>\n    </div>\n</nav>\n")
+    ; __append("\">\r\n                        <button type=\"submit\" class=\"btn btn-sm btn-outline-light\">Logout</button>\r\n                    </form>\r\n                </li>\r\n                <li class=\"nav-item ms-lg-1\">\r\n                    <button type=\"button\" class=\"theme-toggle-btn\" data-theme-toggle aria-label=\"Switch to dark mode\">\r\n                        <svg data-icon=\"light\" class=\"d-none\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>\r\n                        <svg data-icon=\"dark\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>\r\n                    </button>\r\n                </li>\r\n            </ul>\r\n        </div>\r\n    </div>\r\n</nav>\r\n")
 
   return __output;
 },
   "partials/theme_toggle_float.ejs": function (locals, escapeFn, include, rethrow) {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
-    ; __append("<button type=\"button\" class=\"theme-toggle-float\" data-theme-toggle aria-label=\"Switch to dark mode\">\n    <svg data-icon=\"light\" class=\"d-none\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>\n    <svg data-icon=\"dark\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>\n</button>\n")
+    ; __append("<button type=\"button\" class=\"theme-toggle-float\" data-theme-toggle aria-label=\"Switch to dark mode\">\r\n    <svg data-icon=\"light\" class=\"d-none\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>\r\n    <svg data-icon=\"dark\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>\r\n</button>\r\n")
 
   return __output;
 },
@@ -822,43 +1067,43 @@ module.exports = {
   email = __locals.email,
   role = __locals.role,
   data = __locals.data;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('partials/app_head', { title: 'Profile - School Portal' }) )
-    ; __append("\n</head>\n<body>\n")
+    ; __append("\r\n</head>\r\n<body>\r\n")
     ; __append( include('partials/navbar', { page: 'profile', unread: unread, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"row justify-content-center\">\n        <div class=\"col-md-6\">\n            <div class=\"card shadow-sm\">\n                <div class=\"card-body text-center\">\n                    <img src=\"download.php?f=")
+    ; __append("\r\n\r\n    <div class=\"row justify-content-center\">\r\n        <div class=\"col-md-6\">\r\n            <div class=\"card shadow-sm\">\r\n                <div class=\"card-body text-center\">\r\n                    <img src=\"download.php?f=")
     ; __append(escapeFn( encodeURIComponent(photo) ))
     ; __append("\" class=\"profile-photo\" onerror=\"this.src='https://ui-avatars.com/api/?name=")
     ; __append(escapeFn( encodeURIComponent(full_name) ))
-    ; __append("&background=0D1B3E&color=fff';\">\n                    <h5 class=\"fw-bold\">")
+    ; __append("&background=0D1B3E&color=fff';\">\r\n                    <h5 class=\"fw-bold\">")
     ; __append(escapeFn( full_name ))
-    ; __append("</h5>\n                    <p class=\"text-muted small\">")
+    ; __append("</h5>\r\n                    <p class=\"text-muted small\">")
     ; __append(escapeFn( email ))
     ; __append(" | ")
     ; __append(escapeFn( role.charAt(0).toUpperCase() + role.slice(1) ))
-    ; __append("</p>\n                </div>\n            </div>\n            <div class=\"card shadow-sm mt-3\">\n                <div class=\"card-header fw-semibold card-header-soft\">Edit Profile</div>\n                <div class=\"card-body\">\n                    <form method=\"POST\" enctype=\"multipart/form-data\">\n                        <input type=\"hidden\" name=\"action\" value=\"update_profile\">\n                        ")
+    ; __append("</p>\r\n                </div>\r\n            </div>\r\n            <div class=\"card shadow-sm mt-3\">\r\n                <div class=\"card-header fw-semibold card-header-soft\">Edit Profile</div>\r\n                <div class=\"card-body\">\r\n                    <form method=\"POST\" enctype=\"multipart/form-data\">\r\n                        <input type=\"hidden\" name=\"action\" value=\"update_profile\">\r\n                        ")
     ;  if (role === 'teacher') { 
-    ; __append("\n                            <div class=\"mb-2\"><label class=\"small fw-semibold\">Office Hours</label><input type=\"text\" name=\"office_hours\" class=\"form-control\" value=\"")
+    ; __append("\r\n                            <div class=\"mb-2\"><label class=\"small fw-semibold\">Office Hours</label><input type=\"text\" name=\"office_hours\" class=\"form-control\" value=\"")
     ; __append(escapeFn( data.office_hours || '' ))
-    ; __append("\"></div>\n                            <div class=\"mb-2\"><label class=\"small fw-semibold\">Contact Email</label><input type=\"email\" name=\"contact_email\" class=\"form-control\" value=\"")
+    ; __append("\"></div>\r\n                            <div class=\"mb-2\"><label class=\"small fw-semibold\">Contact Email</label><input type=\"email\" name=\"contact_email\" class=\"form-control\" value=\"")
     ; __append(escapeFn( data.contact_email || '' ))
-    ; __append("\"></div>\n                        ")
+    ; __append("\"></div>\r\n                        ")
     ;  } else { 
-    ; __append("\n                            <div class=\"mb-2\"><label class=\"small fw-semibold\">Phone</label><input type=\"text\" name=\"phone\" class=\"form-control\" value=\"")
+    ; __append("\r\n                            <div class=\"mb-2\"><label class=\"small fw-semibold\">Phone</label><input type=\"text\" name=\"phone\" class=\"form-control\" value=\"")
     ; __append(escapeFn( data.phone || '' ))
-    ; __append("\"></div>\n                        ")
+    ; __append("\"></div>\r\n                        ")
     ;  } 
-    ; __append("\n                        <div class=\"mb-3\"><label class=\"small fw-semibold\">Profile Photo</label><input type=\"file\" name=\"photo\" class=\"form-control form-control-sm\"></div>\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand\">Update Profile</button>\n                    </form>\n                </div>\n            </div>\n            <div class=\"card shadow-sm mt-3\">\n                <div class=\"card-header fw-semibold card-header-soft\">Change Password</div>\n                <div class=\"card-body\">\n                    <form method=\"POST\">\n                        <input type=\"hidden\" name=\"action\" value=\"change_password\">\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Current Password</label><input type=\"password\" name=\"current_password\" class=\"form-control\" required></div>\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">New Password</label><input type=\"password\" name=\"new_password\" class=\"form-control\" required></div>\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Confirm New Password</label><input type=\"password\" name=\"confirm_password\" class=\"form-control\" required></div>\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand\">Change Password</button>\n                    </form>\n                </div>\n            </div>\n        </div>\n    </div>\n</div>\n\n")
+    ; __append("\r\n                        <div class=\"mb-3\"><label class=\"small fw-semibold\">Profile Photo</label><input type=\"file\" name=\"photo\" class=\"form-control form-control-sm\"></div>\r\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand\">Update Profile</button>\r\n                    </form>\r\n                </div>\r\n            </div>\r\n            <div class=\"card shadow-sm mt-3\">\r\n                <div class=\"card-header fw-semibold card-header-soft\">Change Password</div>\r\n                <div class=\"card-body\">\r\n                    <form method=\"POST\">\r\n                        <input type=\"hidden\" name=\"action\" value=\"change_password\">\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Current Password</label><input type=\"password\" name=\"current_password\" class=\"form-control\" required></div>\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">New Password</label><input type=\"password\" name=\"new_password\" class=\"form-control\" required></div>\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Confirm New Password</label><input type=\"password\" name=\"confirm_password\" class=\"form-control\" required></div>\r\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand\">Change Password</button>\r\n                    </form>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n")
     ; __append( include('partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -880,61 +1125,61 @@ module.exports = {
   counts = __locals.counts,
   records = __locals.records,
   r = __locals.r;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: page, unread: unread, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <h4 class=\"page-title mb-1\">My Attendance</h4>\n\n    ")
+    ; __append("\r\n\r\n    <h4 class=\"page-title mb-1\">My Attendance</h4>\r\n\r\n    ")
     ;  if (!has_records) { 
-    ; __append("\n    <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
+    ; __append("\r\n    <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
     ; __append( h.icon('calendar', 26) )
-    ; __append("</div><h6>No attendance records yet</h6><p>Your teachers will record attendance per class here.</p></div></div>\n    ")
+    ; __append("</div><h6>No attendance records yet</h6><p>Your teachers will record attendance per class here.</p></div></div>\r\n    ")
     ;  } else { 
-    ; __append("\n\n    <div class=\"row g-3 mb-3\">\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("\r\n\r\n    <div class=\"row g-3 mb-3\">\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('check', 20) )
     ; __append("</div><p class=\"stat-value ")
     ; __append(escapeFn( rate_cls ))
     ; __append("\">")
     ; __append(escapeFn( rate ))
-    ; __append("%</p><span class=\"stat-label\">Attendance Rate</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("%</p><span class=\"stat-label\">Attendance Rate</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('check', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( counts.present ))
-    ; __append("</p><span class=\"stat-label\">Present</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Present</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('calendar', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( counts.late ))
-    ; __append("</p><span class=\"stat-label\">Late</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Late</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('inbox', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( counts.absent + counts.excused ))
-    ; __append("</p><span class=\"stat-label\">Absent / Excused</span></div></div>\n    </div>\n\n    <div class=\"card shadow-sm\"><div class=\"table-responsive\"><table class=\"table table-hover table-sm align-middle mb-0\">\n    <thead><tr><th>Date</th><th>Subject</th><th>Section</th><th>Status</th></tr></thead><tbody>\n    ")
+    ; __append("</p><span class=\"stat-label\">Absent / Excused</span></div></div>\r\n    </div>\r\n\r\n    <div class=\"card shadow-sm\"><div class=\"table-responsive\"><table class=\"table table-hover table-sm align-middle mb-0\">\r\n    <thead><tr><th>Date</th><th>Subject</th><th>Section</th><th>Status</th></tr></thead><tbody>\r\n    ")
     ;  records.forEach((r) => { 
-    ; __append("\n        <tr><td>")
+    ; __append("\r\n        <tr><td>")
     ; __append(escapeFn( r.date ))
     ; __append("</td><td>")
     ; __append(escapeFn( r.subject ))
     ; __append("</td><td>")
     ; __append(escapeFn( r.section ))
-    ; __append("</td>\n        <td><span class=\"badge bg-")
+    ; __append("</td>\r\n        <td><span class=\"badge bg-")
     ; __append(escapeFn( r.color ))
     ; __append("\">")
     ; __append(escapeFn( r.status_uc ))
-    ; __append("</span></td></tr>\n    ")
+    ; __append("</span></td></tr>\r\n    ")
     ;  }) 
-    ; __append("\n    </tbody></table></div></div>\n\n    ")
+    ; __append("\r\n    </tbody></table></div></div>\r\n\r\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -960,71 +1205,71 @@ module.exports = {
   h = __locals.h,
   att_summary = __locals.att_summary,
   assigns = __locals.assigns;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: page, unread: unread, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (error) { 
-    ; __append("\n    <div class=\"alert alert-danger\">")
+    ; __append("\r\n    <div class=\"alert alert-danger\">")
     ; __append(escapeFn( error ))
-    ; __append("</div>\n    ")
+    ; __append("</div>\r\n    ")
     ;  } else { 
-    ; __append("\n\n    <div class=\"page-header\">\n        <div>\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=classes\">&larr; My Classes</a>\n            <h4 class=\"page-title\">")
+    ; __append("\r\n\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=classes\">&larr; My Classes</a>\r\n            <h4 class=\"page-title\">")
     ; __append(escapeFn( c.subject ))
-    ; __append("</h4>\n            <p class=\"page-subtitle\">")
+    ; __append("</h4>\r\n            <p class=\"page-subtitle\">")
     ; __append(escapeFn( c.section ))
     ; __append(" &middot; SY ")
     ; __append(escapeFn( c.school_year ))
-    ; __append("</p>\n        </div>\n    </div>\n\n    <ul class=\"nav nav-tabs mb-3\">\n        <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("</p>\r\n        </div>\r\n    </div>\r\n\r\n    <ul class=\"nav nav-tabs mb-3\">\r\n        <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( tab === 'stream' ? 'active' : '' ))
     ; __append("\" href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("&tab=stream\">Stream</a></li>\n        <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("&tab=stream\">Stream</a></li>\r\n        <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( tab === 'assignments' ? 'active' : '' ))
     ; __append("\" href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("&tab=assignments\">Assignments</a></li>\n    </ul>\n\n    ")
+    ; __append("&tab=assignments\">Assignments</a></li>\r\n    </ul>\r\n\r\n    ")
     ;  if (tab === 'stream') { 
-    ; __append("\n        <h5 class=\"fw-bold mb-2\">Announcements</h5>\n        ")
+    ; __append("\r\n        <h5 class=\"fw-bold mb-2\">Announcements</h5>\r\n        ")
     ;  if (anns.length) { 
     ; __append("<div class=\"list-group mt-2\">")
     ;  anns.forEach((a) => { 
-    ; __append("\n        <div class=\"list-group-item\"><div class=\"fw-semibold\">")
+    ; __append("\r\n        <div class=\"list-group-item\"><div class=\"fw-semibold\">")
     ; __append(escapeFn( a.title ))
-    ; __append("</div>\n        <small>")
+    ; __append("</div>\r\n        <small>")
     ; __append( a.content_html )
-    ; __append("</small>\n        ")
+    ; __append("</small>\r\n        ")
     ;  if (a.attachment) { 
     ; __append("<br><a href=\"download.php?f=")
     ; __append(escapeFn( a.attachment_href ))
     ; __append("\" target=\"_blank\" class=\"small\">Attachment</a>")
     ;  } 
-    ; __append("\n        <br><small class=\"text-muted\">")
+    ; __append("\r\n        <br><small class=\"text-muted\">")
     ; __append(escapeFn( a.posted_at ))
-    ; __append("</small></div>\n        ")
+    ; __append("</small></div>\r\n        ")
     ;  }) 
     ; __append("</div>")
     ;  } else { 
-    ; __append("\n        <div class=\"alert alert-info mt-2\">No announcements yet.</div>\n        ")
+    ; __append("\r\n        <div class=\"alert alert-info mt-2\">No announcements yet.</div>\r\n        ")
     ;  } 
-    ; __append("\n\n        <!-- Grade summary: published terms only -->\n        <div class=\"card shadow-sm mt-4\"><div class=\"card-header fw-semibold card-header-soft\">My Grades Summary</div><div class=\"card-body\">\n        ")
+    ; __append("\r\n\r\n        <!-- Grade summary: published terms only -->\r\n        <div class=\"card shadow-sm mt-4\"><div class=\"card-header fw-semibold card-header-soft\">My Grades Summary</div><div class=\"card-body\">\r\n        ")
     ;  if (grades_summary.length) { 
-    ; __append("\n            ")
+    ; __append("\r\n            ")
     ;  grades_summary.forEach((tt) => { 
-    ; __append("\n            <div class=\"mb-3\"><div class=\"d-flex justify-content-between align-items-center\"><strong>")
+    ; __append("\r\n            <div class=\"mb-3\"><div class=\"d-flex justify-content-between align-items-center\"><strong>")
     ; __append(escapeFn( tt.label ))
-    ; __append("</strong>\n            ")
+    ; __append("</strong>\r\n            ")
     ;  if (tt.grade !== null) { 
-    ; __append("\n                <span class=\"d-flex align-items-center gap-2\"><span class=\"rc-grade ")
+    ; __append("\r\n                <span class=\"d-flex align-items-center gap-2\"><span class=\"rc-grade ")
     ; __append(escapeFn( h.rc_grade_class(tt.grade, true) ))
     ; __append("\">")
     ; __append( h.rc_grade(tt.grade, true) )
@@ -1032,21 +1277,21 @@ module.exports = {
     ; __append( h.rc_label(tt.descriptor, true) )
     ; __append("</span>")
     ; __append( h.rc_result(tt.passed, true) )
-    ; __append("</span>\n            ")
+    ; __append("</span>\r\n            ")
     ;  } else { 
-    ; __append("\n                <span class=\"text-muted small\">No grade yet</span>\n            ")
+    ; __append("\r\n                <span class=\"text-muted small\">No grade yet</span>\r\n            ")
     ;  } 
-    ; __append("\n            </div></div>\n            ")
+    ; __append("\r\n            </div></div>\r\n            ")
     ;  }) 
-    ; __append("\n        ")
+    ; __append("\r\n        ")
     ;  } else { 
-    ; __append("\n            <p class=\"text-muted small mb-0\">No grades published yet. Your teacher will publish term grades here.</p>\n        ")
+    ; __append("\r\n            <p class=\"text-muted small mb-0\">No grades published yet. Your teacher will publish term grades here.</p>\r\n        ")
     ;  } 
-    ; __append("\n        </div></div>\n\n        <!-- Attendance summary -->\n        <div class=\"card shadow-sm mt-3\"><div class=\"card-header fw-semibold card-header-soft\">My Attendance</div><div class=\"card-body\">\n        ")
+    ; __append("\r\n        </div></div>\r\n\r\n        <!-- Attendance summary -->\r\n        <div class=\"card shadow-sm mt-3\"><div class=\"card-header fw-semibold card-header-soft\">My Attendance</div><div class=\"card-body\">\r\n        ")
     ;  if (att_summary.length) { 
-    ; __append("\n            ")
+    ; __append("\r\n            ")
     ;  att_summary.forEach((a) => { 
-    ; __append("\n            <div class=\"d-flex justify-content-between\"><span class=\"text-")
+    ; __append("\r\n            <div class=\"d-flex justify-content-between\"><span class=\"text-")
     ; __append(escapeFn( a.color ))
     ; __append(" fw-semibold\">")
     ; __append(escapeFn( a.status_uc ))
@@ -1054,37 +1299,37 @@ module.exports = {
     ; __append(escapeFn( a.cnt ))
     ; __append(" (")
     ; __append(escapeFn( a.pct ))
-    ; __append("%)</span></div>\n            ")
+    ; __append("%)</span></div>\r\n            ")
     ;  }) 
-    ; __append("\n        ")
+    ; __append("\r\n        ")
     ;  } else { 
-    ; __append("\n            <p class=\"text-muted small mb-0\">No attendance records yet.</p>\n        ")
+    ; __append("\r\n            <p class=\"text-muted small mb-0\">No attendance records yet.</p>\r\n        ")
     ;  } 
-    ; __append("\n        </div></div>\n\n    ")
+    ; __append("\r\n        </div></div>\r\n\r\n    ")
     ;  } else if (tab === 'assignments') { 
-    ; __append("\n        <h5 class=\"fw-bold\">Assignments</h5>\n        ")
+    ; __append("\r\n        <h5 class=\"fw-bold\">Assignments</h5>\r\n        ")
     ;  if (!assigns.length) { 
-    ; __append("\n        <div class=\"alert alert-info mt-2\">No assignments yet.</div>\n        ")
+    ; __append("\r\n        <div class=\"alert alert-info mt-2\">No assignments yet.</div>\r\n        ")
     ;  } else { 
-    ; __append("\n        <div class=\"list-group mt-2\">\n        ")
+    ; __append("\r\n        <div class=\"list-group mt-2\">\r\n        ")
     ;  assigns.forEach((a) => { 
-    ; __append("\n            <div class=\"list-group-item\">\n                <div class=\"d-flex justify-content-between align-items-start\">\n                    <div>\n                        <div class=\"fw-semibold\">")
+    ; __append("\r\n            <div class=\"list-group-item\">\r\n                <div class=\"d-flex justify-content-between align-items-start\">\r\n                    <div>\r\n                        <div class=\"fw-semibold\">")
     ; __append(escapeFn( a.title ))
-    ; __append("</div>\n                        <small class=\"text-muted\">Due: ")
+    ; __append("</div>\r\n                        <small class=\"text-muted\">Due: ")
     ; __append(escapeFn( a.due_date ))
-    ; __append("</small>\n                        ")
+    ; __append("</small>\r\n                        ")
     ;  if (a.attachment) { 
     ; __append(" | <a href=\"download.php?f=")
     ; __append(escapeFn( a.attachment_href ))
     ; __append("\" target=\"_blank\" class=\"small\">Attachment</a>")
     ;  } 
-    ; __append("\n                        ")
+    ; __append("\r\n                        ")
     ;  if (a.description_html) { 
     ; __append("<br><small>")
     ; __append( a.description_html )
     ; __append("</small>")
     ;  } 
-    ; __append("\n                        <br><small class=\"text-muted\">\n                            ")
+    ; __append("\r\n                        <br><small class=\"text-muted\">\r\n                            ")
     ;  if (a.requires_file) { 
     ; __append("File required &middot; Accepted: ")
     ; __append(escapeFn( a.exts_csv ))
@@ -1094,65 +1339,65 @@ module.exports = {
     ;  } else { 
     ; __append("File optional")
     ;  } 
-    ; __append("\n                            &middot; ")
+    ; __append("\r\n                            &middot; ")
     ; __append(escapeFn( a.late_label ))
-    ; __append("\n                        </small>\n                        <br><small class=\"text-muted\"><i class=\"bi bi-shield-lock\"></i> Your submission is visible only to you and your teacher.</small>\n                        ")
+    ; __append("\r\n                        </small>\r\n                        <br><small class=\"text-muted\"><i class=\"bi bi-shield-lock\"></i> Your submission is visible only to you and your teacher.</small>\r\n                        ")
     ;  if (a.existing) { 
     ; __append("<br><small class=\"text-muted\">Submitted: ")
     ; __append(escapeFn( a.submitted_at ))
     ; __append("</small>")
     ;  } 
-    ; __append("\n                        ")
+    ; __append("\r\n                        ")
     ;  if (a.existing && a.feedback) { 
     ; __append("<br><small class=\"text-muted\">Feedback: ")
     ; __append(escapeFn( a.feedback ))
     ; __append("</small>")
     ;  } 
-    ; __append("\n                    </div>\n                    <div class=\"text-end\">\n                        <span class=\"badge bg-")
+    ; __append("\r\n                    </div>\r\n                    <div class=\"text-end\">\r\n                        <span class=\"badge bg-")
     ; __append(escapeFn( a.status_color ))
     ; __append("\">")
     ; __append(escapeFn( a.status ))
-    ; __append("</span>\n                        ")
+    ; __append("</span>\r\n                        ")
     ;  if (a.can_submit) { 
-    ; __append("\n                            <button class=\"btn btn-sm btn-outline-primary mt-1\" data-bs-toggle=\"modal\" data-bs-target=\"#subModal")
+    ; __append("\r\n                            <button class=\"btn btn-sm btn-outline-primary mt-1\" data-bs-toggle=\"modal\" data-bs-target=\"#subModal")
     ; __append(escapeFn( a.id ))
     ; __append("\">")
     ; __append(escapeFn( a.button ))
-    ; __append("</button>\n                        ")
+    ; __append("</button>\r\n                        ")
     ;  } 
-    ; __append("\n                    </div>\n                </div>\n            </div>\n            <div class=\"modal fade\" id=\"subModal")
+    ; __append("\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal fade\" id=\"subModal")
     ; __append(escapeFn( a.id ))
-    ; __append("\">\n                <div class=\"modal-dialog\">\n                    <form method=\"POST\" enctype=\"multipart/form-data\" class=\"modal-content\">\n                        <input type=\"hidden\" name=\"action\" value=\"submit_assignment\">\n                        <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\">\r\n                <div class=\"modal-dialog\">\r\n                    <form method=\"POST\" enctype=\"multipart/form-data\" class=\"modal-content\">\r\n                        <input type=\"hidden\" name=\"action\" value=\"submit_assignment\">\r\n                        <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                        <input type=\"hidden\" name=\"assignment_id\" value=\"")
+    ; __append("\">\r\n                        <input type=\"hidden\" name=\"assignment_id\" value=\"")
     ; __append(escapeFn( a.id ))
-    ; __append("\">\n                        <div class=\"modal-header\"><h5 class=\"modal-title\">Submit: ")
+    ; __append("\">\r\n                        <div class=\"modal-header\"><h5 class=\"modal-title\">Submit: ")
     ; __append(escapeFn( a.title ))
-    ; __append("</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n                        <div class=\"modal-body\">\n                            ")
+    ; __append("</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\r\n                        <div class=\"modal-body\">\r\n                            ")
     ;  if (a.requires_file) { 
-    ; __append("\n                                <p class=\"small text-muted mb-2\">Accepted types: <strong>")
+    ; __append("\r\n                                <p class=\"small text-muted mb-2\">Accepted types: <strong>")
     ; __append(escapeFn( a.exts_csv ))
     ; __append("</strong> &middot; Max size: <strong>")
     ; __append(escapeFn( a.max_size_mb ))
     ; __append(" MB</strong> &middot; Due: <strong>")
     ; __append(escapeFn( a.due_date ))
-    ; __append("</strong></p>\n                                <input type=\"file\" name=\"file\" class=\"form-control\" required accept=\"")
+    ; __append("</strong></p>\r\n                                <input type=\"file\" name=\"file\" class=\"form-control\" required accept=\"")
     ; __append(escapeFn( a.accept_attr ))
-    ; __append("\">\n                            ")
+    ; __append("\">\r\n                            ")
     ;  } else { 
-    ; __append("\n                                <input type=\"file\" name=\"file\" class=\"form-control\">\n                            ")
+    ; __append("\r\n                                <input type=\"file\" name=\"file\" class=\"form-control\">\r\n                            ")
     ;  } 
-    ; __append("\n                            <small class=\"text-muted d-block mt-2\"><i class=\"bi bi-shield-lock\"></i> Your file is visible only to you and your teacher.</small>\n                        </div>\n                        <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Submit</button></div>\n                    </form>\n                </div>\n            </div>\n        ")
+    ; __append("\r\n                            <small class=\"text-muted d-block mt-2\"><i class=\"bi bi-shield-lock\"></i> Your file is visible only to you and your teacher.</small>\r\n                        </div>\r\n                        <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Submit</button></div>\r\n                    </form>\r\n                </div>\r\n            </div>\r\n        ")
     ;  }) 
-    ; __append("\n        </div>\n        ")
+    ; __append("\r\n        </div>\r\n        ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -1170,57 +1415,57 @@ module.exports = {
   list = __locals.list,
   c = __locals.c,
   h = __locals.h;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: page, unread: unread, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"d-flex justify-content-between align-items-center mb-3\">\n        <h4 class=\"page-title\">My Classes</h4>\n        <button class=\"btn btn-sm btn-accent\" data-bs-toggle=\"modal\" data-bs-target=\"#joinModal\">+ Join Class</button>\n    </div>\n\n    ")
+    ; __append("\r\n\r\n    <div class=\"d-flex justify-content-between align-items-center mb-3\">\r\n        <h4 class=\"page-title\">My Classes</h4>\r\n        <button class=\"btn btn-sm btn-accent\" data-bs-toggle=\"modal\" data-bs-target=\"#joinModal\">+ Join Class</button>\r\n    </div>\r\n\r\n    ")
     ;  if (list.length) { 
-    ; __append("\n    <div class=\"row g-3\">\n        ")
+    ; __append("\r\n    <div class=\"row g-3\">\r\n        ")
     ;  list.forEach((c) => { 
-    ; __append("\n        <div class=\"col-md-4 col-sm-6\"><div class=\"card class-card shadow-sm accent-")
+    ; __append("\r\n        <div class=\"col-md-4 col-sm-6\"><div class=\"card class-card shadow-sm accent-")
     ; __append(escapeFn( c.accent ))
-    ; __append("\"><div class=\"card-body\">\n            <h5 class=\"card-title fw-bold mb-1\">")
+    ; __append("\"><div class=\"card-body\">\r\n            <h5 class=\"card-title fw-bold mb-1\">")
     ; __append(escapeFn( c.subject ))
-    ; __append("</h5>\n            <small class=\"text-muted d-block\">")
+    ; __append("</h5>\r\n            <small class=\"text-muted d-block\">")
     ; __append(escapeFn( c.section ))
     ; __append(" &middot; SY ")
     ; __append(escapeFn( c.school_year ))
-    ; __append("</small>\n            <small class=\"stu-teacher d-block mb-2\">")
+    ; __append("</small>\r\n            <small class=\"stu-teacher d-block mb-2\">")
     ; __append(escapeFn( c.teacher !== '' ? c.teacher : 'Teacher TBA' ))
-    ; __append("</small>\n            <div class=\"d-flex justify-content-between align-items-center\">\n                ")
+    ; __append("</small>\r\n            <div class=\"d-flex justify-content-between align-items-center\">\r\n                ")
     ;  if (c.latest !== null) { 
-    ; __append("\n                <span class=\"stu-grade-line\"><span class=\"rc-grade ")
+    ; __append("\r\n                <span class=\"stu-grade-line\"><span class=\"rc-grade ")
     ; __append(escapeFn( h.rc_grade_class(c.latest, true) ))
     ; __append("\">")
     ; __append( h.rc_grade(c.latest, true) )
     ; __append("</span><small class=\"rc-desc\">")
     ; __append( h.rc_label(c.latest_desc, true) )
-    ; __append("</small></span>\n                ")
+    ; __append("</small></span>\r\n                ")
     ;  } else { 
-    ; __append("\n                <small class=\"text-muted\">No grades yet</small>\n                ")
+    ; __append("\r\n                <small class=\"text-muted\">No grades yet</small>\r\n                ")
     ;  } 
-    ; __append("\n                <a href=\"dashboard.php?page=class&id=")
+    ; __append("\r\n                <a href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( c.id ))
-    ; __append("\" class=\"btn btn-sm btn-brand\">Open</a>\n            </div>\n        </div></div></div>\n        ")
+    ; __append("\" class=\"btn btn-sm btn-brand\">Open</a>\r\n            </div>\r\n        </div></div></div>\r\n        ")
     ;  }) 
-    ; __append("\n    </div>\n    ")
+    ; __append("\r\n    </div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
+    ; __append("\r\n    <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
     ; __append( h.icon('users', 26) )
-    ; __append("</div><h6>No classes yet</h6><p>Enter the join code your teacher gave you to enroll.</p><button class=\"btn btn-accent\" data-bs-toggle=\"modal\" data-bs-target=\"#joinModal\">+ Join Class</button></div></div>\n    ")
+    ; __append("</div><h6>No classes yet</h6><p>Enter the join code your teacher gave you to enroll.</p><button class=\"btn btn-accent\" data-bs-toggle=\"modal\" data-bs-target=\"#joinModal\">+ Join Class</button></div></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"modal fade\" id=\"joinModal\">\n        <div class=\"modal-dialog\">\n            <form method=\"POST\" class=\"modal-content\">\n                <input type=\"hidden\" name=\"action\" value=\"join_class\">\n                <div class=\"modal-header\"><h5 class=\"modal-title\">Join a Class</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n                <div class=\"modal-body\">\n                    <p class=\"small text-muted\">Enter the class join code provided by your teacher.</p>\n                    <input type=\"text\" name=\"join_code\" class=\"form-control\" placeholder=\"Enter code\" required style=\"text-transform:uppercase;\">\n                </div>\n                <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Join</button></div>\n            </form>\n        </div>\n    </div>\n\n</div>\n\n")
+    ; __append("\r\n\r\n    <div class=\"modal fade\" id=\"joinModal\">\r\n        <div class=\"modal-dialog\">\r\n            <form method=\"POST\" class=\"modal-content\">\r\n                <input type=\"hidden\" name=\"action\" value=\"join_class\">\r\n                <div class=\"modal-header\"><h5 class=\"modal-title\">Join a Class</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\r\n                <div class=\"modal-body\">\r\n                    <p class=\"small text-muted\">Enter the class join code provided by your teacher.</p>\r\n                    <input type=\"text\" name=\"join_code\" class=\"form-control\" placeholder=\"Enter code\" required style=\"text-transform:uppercase;\">\r\n                </div>\r\n                <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Join</button></div>\r\n            </form>\r\n        </div>\r\n    </div>\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -1248,40 +1493,40 @@ module.exports = {
   upcoming = __locals.upcoming,
   a = __locals.a,
   latest_ann = __locals.latest_ann;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: page, unread: unread, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"page-header\">\n        <div>\n            <h4 class=\"page-title\">Hi, ")
+    ; __append("\r\n\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <h4 class=\"page-title\">Hi, ")
     ; __append(escapeFn( first ))
-    ; __append("!</h4>\n            <p class=\"page-subtitle\">Here's how you're doing")
+    ; __append("!</h4>\r\n            <p class=\"page-subtitle\">Here's how you're doing")
     ;  if (sy !== '') { 
     ; __append(" for SY ")
     ; __append(escapeFn( sy ))
     ;  } 
-    ; __append(".</p>\n        </div>\n        <div class=\"d-flex gap-2\">\n            <a href=\"dashboard.php?page=grades\" class=\"btn btn-sm btn-accent\">View Report Card</a>\n            <a href=\"dashboard.php?page=attendance\" class=\"btn btn-sm btn-outline-secondary\">My Attendance</a>\n        </div>\n    </div>\n\n    <div class=\"row g-3 mb-3\">\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append(".</p>\r\n        </div>\r\n        <div class=\"d-flex gap-2\">\r\n            <a href=\"dashboard.php?page=grades\" class=\"btn btn-sm btn-accent\">View Report Card</a>\r\n            <a href=\"dashboard.php?page=attendance\" class=\"btn btn-sm btn-outline-secondary\">My Attendance</a>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row g-3 mb-3\">\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('school', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( enrolled_count ))
-    ; __append("</p><span class=\"stat-label\">Enrolled Classes</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Enrolled Classes</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('clipboard', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( upcoming_count ))
-    ; __append("</p><span class=\"stat-label\">Upcoming Tasks</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Upcoming Tasks</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('calendar', 20) )
     ; __append("</div><p class=\"stat-value ")
     ; __append(escapeFn( att.cls ))
     ; __append("\">")
     ; __append(escapeFn( att.value ))
-    ; __append("</p><span class=\"stat-label\">Attendance Rate</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Attendance Rate</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('award', 20) )
     ; __append("</div><p class=\"stat-value ")
     ; __append(escapeFn( overall.cls ))
@@ -1289,83 +1534,83 @@ module.exports = {
     ; __append(escapeFn( overall.value ))
     ; __append("</p><span class=\"stat-label\">Overall Average")
     ; __append( overall.desc )
-    ; __append("</span></div></div>\n    </div>\n\n    ")
+    ; __append("</span></div></div>\r\n    </div>\r\n\r\n    ")
     ;  if (need_attention_parts.length) { 
-    ; __append("\n    <div class=\"alert alert-warning d-flex align-items-start gap-2\">")
+    ; __append("\r\n    <div class=\"alert alert-warning d-flex align-items-start gap-2\">")
     ; __append( h.icon('bell', 18) )
     ; __append("<div><strong>Needs attention:</strong> ")
     ; __append( need_attention_parts.join(' &middot; ') )
-    ; __append("</div></div>\n    ")
+    ; __append("</div></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (enrolled.length) { 
-    ; __append("\n    <h5 class=\"fw-bold mt-4 mb-3\">My Classes</h5><div class=\"row g-3\">\n        ")
+    ; __append("\r\n    <h5 class=\"fw-bold mt-4 mb-3\">My Classes</h5><div class=\"row g-3\">\r\n        ")
     ;  enrolled.forEach((c) => { 
-    ; __append("\n        <div class=\"col-md-4 col-sm-6\"><div class=\"card class-card shadow-sm accent-")
+    ; __append("\r\n        <div class=\"col-md-4 col-sm-6\"><div class=\"card class-card shadow-sm accent-")
     ; __append(escapeFn( c.accent ))
-    ; __append("\"><div class=\"card-body\">\n            <h6 class=\"card-title mb-1\">")
+    ; __append("\"><div class=\"card-body\">\r\n            <h6 class=\"card-title mb-1\">")
     ; __append(escapeFn( c.subject ))
-    ; __append("</h6>\n            <small class=\"text-muted d-block\">")
+    ; __append("</h6>\r\n            <small class=\"text-muted d-block\">")
     ; __append(escapeFn( c.section ))
-    ; __append("</small>\n            <small class=\"stu-teacher d-block mb-2\">")
+    ; __append("</small>\r\n            <small class=\"stu-teacher d-block mb-2\">")
     ; __append(escapeFn( c.teacher !== '' ? c.teacher : 'Teacher TBA' ))
     ; __append(" &middot; ")
     ; __append(escapeFn( c.released ))
     ; __append(" of ")
     ; __append(escapeFn( c.terms ))
-    ; __append(" terms released</small>\n            <div class=\"d-flex justify-content-between align-items-center\">\n                ")
+    ; __append(" terms released</small>\r\n            <div class=\"d-flex justify-content-between align-items-center\">\r\n                ")
     ;  if (c.latest !== null) { 
-    ; __append("\n                <span class=\"stu-grade-line\"><span class=\"rc-grade ")
+    ; __append("\r\n                <span class=\"stu-grade-line\"><span class=\"rc-grade ")
     ; __append(escapeFn( h.rc_grade_class(c.latest, true) ))
     ; __append("\">")
     ; __append( h.rc_grade(c.latest, true) )
     ; __append("</span><small class=\"rc-desc\">")
     ; __append( h.rc_label(c.latest_desc, true) )
-    ; __append("</small></span>\n                ")
+    ; __append("</small></span>\r\n                ")
     ;  } else { 
-    ; __append("\n                <small class=\"text-muted\">No grades yet</small>\n                ")
+    ; __append("\r\n                <small class=\"text-muted\">No grades yet</small>\r\n                ")
     ;  } 
-    ; __append("\n                <a href=\"dashboard.php?page=class&id=")
+    ; __append("\r\n                <a href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( c.id ))
-    ; __append("\" class=\"btn btn-sm btn-brand\">Open</a>\n            </div>\n        </div></div></div>\n        ")
+    ; __append("\" class=\"btn btn-sm btn-brand\">Open</a>\r\n            </div>\r\n        </div></div></div>\r\n        ")
     ;  }) 
-    ; __append("\n    </div>\n    ")
+    ; __append("\r\n    </div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
+    ; __append("\r\n    <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
     ; __append( h.icon('school', 26) )
-    ; __append("</div><h6>No classes yet</h6><p>Join a class with the code from your teacher to see your grades here.</p><a href=\"dashboard.php?page=classes\" class=\"btn btn-accent\">+ Join Class</a></div></div>\n    ")
+    ; __append("</div><h6>No classes yet</h6><p>Join a class with the code from your teacher to see your grades here.</p><a href=\"dashboard.php?page=classes\" class=\"btn btn-accent\">+ Join Class</a></div></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (upcoming.length) { 
-    ; __append("\n    <h5 class=\"fw-bold mt-4 mb-3\">Upcoming Assignments</h5><div class=\"list-group\">\n        ")
+    ; __append("\r\n    <h5 class=\"fw-bold mt-4 mb-3\">Upcoming Assignments</h5><div class=\"list-group\">\r\n        ")
     ;  upcoming.forEach((a) => { 
-    ; __append("\n        <div class=\"list-group-item d-flex justify-content-between align-items-center\">\n            <div><div class=\"fw-semibold\">")
+    ; __append("\r\n        <div class=\"list-group-item d-flex justify-content-between align-items-center\">\r\n            <div><div class=\"fw-semibold\">")
     ; __append(escapeFn( a.title ))
-    ; __append("</div>\n            <small class=\"text-muted\">")
+    ; __append("</div>\r\n            <small class=\"text-muted\">")
     ; __append(escapeFn( a.subject ))
-    ; __append("</small></div>\n            <span class=\"stu-due-chip")
+    ; __append("</small></div>\r\n            <span class=\"stu-due-chip")
     ; __append(escapeFn( a.soon ? ' ' + a.soon : '' ))
     ; __append("\">")
     ; __append(escapeFn( a.chip ))
-    ; __append("</span></div>\n        ")
+    ; __append("</span></div>\r\n        ")
     ;  }) 
-    ; __append("\n    </div>\n    ")
+    ; __append("\r\n    </div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (latest_ann) { 
-    ; __append("\n    <div class=\"card shadow-sm mt-3 border-warning\"><div class=\"card-body\"><small class=\"text-warning fw-bold\">LATEST ANNOUNCEMENT</small>\n    <h6 class=\"fw-bold mb-1\">")
+    ; __append("\r\n    <div class=\"card shadow-sm mt-3 border-warning\"><div class=\"card-body\"><small class=\"text-warning fw-bold\">LATEST ANNOUNCEMENT</small>\r\n    <h6 class=\"fw-bold mb-1\">")
     ; __append(escapeFn( latest_ann.title ))
-    ; __append("</h6>\n    <small>")
+    ; __append("</h6>\r\n    <small>")
     ; __append( latest_ann.content_html )
-    ; __append("</small>\n    <br><small class=\"text-muted\">")
+    ; __append("</small>\r\n    <br><small class=\"text-muted\">")
     ; __append(escapeFn( latest_ann.subject ))
     ; __append(" - ")
     ; __append(escapeFn( latest_ann.posted_at ))
-    ; __append("</small></div></div>\n    ")
+    ; __append("</small></div></div>\r\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -1395,125 +1640,125 @@ module.exports = {
   legend = __locals.legend,
   b = __locals.b,
   passing_mark = __locals.passing_mark;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: page, unread: unread, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (info) { 
-    ; __append("\n    <div class=\"alert alert-info\">")
+    ; __append("\r\n    <div class=\"alert alert-info\">")
     ; __append(escapeFn( info ))
-    ; __append("</div>\n    ")
+    ; __append("</div>\r\n    ")
     ;  } else { 
-    ; __append("\n\n    <div class=\"page-header\">\n        <div>\n            <h4 class=\"page-title\">Report Card</h4>\n            <p class=\"page-subtitle\">Released Term Grades and your general average.</p>\n        </div>\n        <div class=\"d-flex gap-2\">\n            <button type=\"button\" class=\"btn btn-sm btn-outline-secondary\" onclick=\"window.print()\">Print</button>\n        </div>\n    </div>\n\n    <div class=\"stu-learner d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2\">\n        <div>\n            <strong>")
+    ; __append("\r\n\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <h4 class=\"page-title\">Report Card</h4>\r\n            <p class=\"page-subtitle\">Released Term Grades and your general average.</p>\r\n        </div>\r\n        <div class=\"d-flex gap-2\">\r\n            <button type=\"button\" class=\"btn btn-sm btn-outline-secondary\" onclick=\"window.print()\">Print</button>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"stu-learner d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2\">\r\n        <div>\r\n            <strong>")
     ; __append(escapeFn( me.full_name ))
-    ; __append("</strong>\n            <small class=\"text-muted d-block\">\n                ")
+    ; __append("</strong>\r\n            <small class=\"text-muted d-block\">\r\n                ")
     ; __append(escapeFn( me.student_number ))
     ; __append(escapeFn( me.section ? ' &middot; ' + me.section : '' ))
-    ; __append("\n            </small>\n        </div>\n        <small class=\"text-muted\">SY ")
+    ; __append("\r\n            </small>\r\n        </div>\r\n        <small class=\"text-muted\">SY ")
     ; __append(escapeFn( year_label ))
-    ; __append(" &middot; DO 015 reporting scale</small>\n    </div>\n\n    ")
+    ; __append(" &middot; DO 015 reporting scale</small>\r\n    </div>\r\n\r\n    ")
     ;  if (years.length > 1) { 
-    ; __append("\n    <div class=\"rc-year-tabs\">\n        ")
+    ; __append("\r\n    <div class=\"rc-year-tabs\">\r\n        ")
     ;  years.forEach((y) => { 
-    ; __append("\n        <a class=\"rc-year-tab")
+    ; __append("\r\n        <a class=\"rc-year-tab")
     ; __append(escapeFn( y.active ? ' is-active' : '' ))
     ; __append("\" href=\"dashboard.php?page=grades&amp;year=")
     ; __append(escapeFn( y.yid ))
     ; __append("\">")
     ; __append(escapeFn( y.label ))
-    ; __append("</a>\n        ")
+    ; __append("</a>\r\n        ")
     ;  }) 
-    ; __append("\n    </div>\n    ")
+    ; __append("\r\n    </div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"card rc-card\">\n        <div class=\"table-responsive\">\n            <table class=\"table rc-table mb-0\">\n                <thead>\n                    <tr>\n                        <th class=\"rc-th-subject\">Subject</th>\n                        ")
+    ; __append("\r\n\r\n    <div class=\"card rc-card\">\r\n        <div class=\"table-responsive\">\r\n            <table class=\"table rc-table mb-0\">\r\n                <thead>\r\n                    <tr>\r\n                        <th class=\"rc-th-subject\">Subject</th>\r\n                        ")
     ;  terms.forEach((t) => { 
-    ; __append("\n                        <th class=\"rc-th-term\">")
+    ; __append("\r\n                        <th class=\"rc-th-term\">")
     ; __append(escapeFn( t.label ))
-    ; __append("</th>\n                        ")
+    ; __append("</th>\r\n                        ")
     ;  }) 
-    ; __append("\n                        <th class=\"rc-th-final\">Final<br><small>General Avg</small></th>\n                    </tr>\n                </thead>\n                <tbody>\n                ")
+    ; __append("\r\n                        <th class=\"rc-th-final\">Final<br><small>General Avg</small></th>\r\n                    </tr>\r\n                </thead>\r\n                <tbody>\r\n                ")
     ;  subjects.forEach((s) => { 
-    ; __append("\n                    <tr class=\"rc-subject-row")
+    ; __append("\r\n                    <tr class=\"rc-subject-row")
     ; __append(escapeFn( s.any ? '' : ' is-empty' ))
-    ; __append("\">\n                        <th class=\"rc-td-subject\" scope=\"row\">\n                            ")
+    ; __append("\">\r\n                        <th class=\"rc-td-subject\" scope=\"row\">\r\n                            ")
     ; __append(escapeFn( s.subject ))
-    ; __append("\n                            <small>")
+    ; __append("\r\n                            <small>")
     ; __append(escapeFn( s.section ))
     ; __append(escapeFn( s.shown_cluster !== '' ? ' &middot; ' + s.shown_cluster : '' ))
-    ; __append("</small>\n                        </th>\n                        ")
+    ; __append("</small>\r\n                        </th>\r\n                        ")
     ;  s.cells.forEach((f) => { 
-    ; __append("\n                        <td class=\"rc-td-term\">\n                            ")
+    ; __append("\r\n                        <td class=\"rc-td-term\">\r\n                            ")
     ;  if (!f.shown) { 
-    ; __append("\n                                <span class=\"rc-hidden\" title=\"Not released yet\">&mdash;</span>\n                            ")
+    ; __append("\r\n                                <span class=\"rc-hidden\" title=\"Not released yet\">&mdash;</span>\r\n                            ")
     ;  } else { 
-    ; __append("\n                                <span class=\"rc-grade ")
+    ; __append("\r\n                                <span class=\"rc-grade ")
     ; __append(escapeFn( h.rc_grade_class(f.grade, true) ))
     ; __append("\">")
     ; __append( h.rc_grade(f.grade, true) )
-    ; __append("</span>\n                                <small class=\"rc-desc\">")
+    ; __append("</span>\r\n                                <small class=\"rc-desc\">")
     ; __append( h.rc_label(f.desc, true) )
-    ; __append("</small>\n                            ")
+    ; __append("</small>\r\n                            ")
     ;  } 
-    ; __append("\n                        </td>\n                        ")
+    ; __append("\r\n                        </td>\r\n                        ")
     ;  }) 
-    ; __append("\n                        <td class=\"rc-td-final\">\n                            <span class=\"rc-grade rc-grade-final ")
+    ; __append("\r\n                        <td class=\"rc-td-final\">\r\n                            <span class=\"rc-grade rc-grade-final ")
     ; __append(escapeFn( h.rc_grade_class(s.sub_final, s.sub_final !== null) ))
     ; __append("\">")
     ; __append( h.rc_grade(s.sub_final, s.sub_final !== null) )
-    ; __append("</span>\n                            ")
+    ; __append("</span>\r\n                            ")
     ; __append( h.rc_result(s.passed, s.sub_final !== null) )
-    ; __append("\n                        </td>\n                    </tr>\n                ")
+    ; __append("\r\n                        </td>\r\n                    </tr>\r\n                ")
     ;  }) 
-    ; __append("\n\n                <tr class=\"rc-general-row\">\n                    <th class=\"rc-td-subject\" scope=\"row\">General Average</th>\n                    <td class=\"rc-td-general\" colspan=\"")
+    ; __append("\r\n\r\n                <tr class=\"rc-general-row\">\r\n                    <th class=\"rc-td-subject\" scope=\"row\">General Average</th>\r\n                    <td class=\"rc-td-general\" colspan=\"")
     ; __append(escapeFn( terms.length ))
-    ; __append("\">\n                        ")
+    ; __append("\">\r\n                        ")
     ;  if (!general) { 
-    ; __append("\n                            <span class=\"text-muted\">No released grades yet.</span>\n                        ")
+    ; __append("\r\n                            <span class=\"text-muted\">No released grades yet.</span>\r\n                        ")
     ;  } else { 
-    ; __append("\n                            <span class=\"rc-grade ")
+    ; __append("\r\n                            <span class=\"rc-grade ")
     ; __append(escapeFn( h.rc_grade_class(general.value, true) ))
     ; __append("\">")
     ; __append( h.rc_grade(general.value, true) )
-    ; __append("</span>\n                            <small class=\"rc-desc\">")
+    ; __append("</span>\r\n                            <small class=\"rc-desc\">")
     ; __append( h.rc_label(general.desc, true) )
-    ; __append("</small>\n                            ")
+    ; __append("</small>\r\n                            ")
     ; __append( h.rc_result(general.passed, true) )
-    ; __append("\n                        ")
+    ; __append("\r\n                        ")
     ;  } 
-    ; __append("\n                    </td>\n                    <td class=\"rc-td-final\">\n                        ")
+    ; __append("\r\n                    </td>\r\n                    <td class=\"rc-td-final\">\r\n                        ")
     ;  if (!general) { 
     ; __append("<span class=\"rc-grade rc-g-none\">&mdash;</span>")
     ;  } else { 
-    ; __append("\n                            <span class=\"rc-grade rc-grade-final ")
+    ; __append("\r\n                            <span class=\"rc-grade rc-grade-final ")
     ; __append(escapeFn( h.rc_grade_class(general.value, true) ))
     ; __append("\">")
     ; __append( h.rc_grade(general.value, true) )
-    ; __append("</span>\n                        ")
+    ; __append("</span>\r\n                        ")
     ;  } 
-    ; __append("\n                    </td>\n                </tr>\n                </tbody>\n            </table>\n        </div>\n    </div>\n\n    <div class=\"rc-legend\">\n        <span class=\"rc-legend-title\">DO 015 scale</span>\n        ")
+    ; __append("\r\n                    </td>\r\n                </tr>\r\n                </tbody>\r\n            </table>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"rc-legend\">\r\n        <span class=\"rc-legend-title\">DO 015 scale</span>\r\n        ")
     ;  legend.forEach((b) => { 
-    ; __append("\n        <span class=\"rc-legend-item\"><i class=\"rc-swatch ")
+    ; __append("\r\n        <span class=\"rc-legend-item\"><i class=\"rc-swatch ")
     ; __append(escapeFn( b.cls ))
     ; __append("\"></i>")
     ; __append(escapeFn( b.label ))
-    ; __append("</span>\n        ")
+    ; __append("</span>\r\n        ")
     ;  }) 
-    ; __append("\n        <span class=\"rc-legend-item\"><i class=\"rc-swatch rc-g-none\"></i>Not graded</span>\n        <span class=\"rc-legend-note\">Passing mark: ")
+    ; __append("\r\n        <span class=\"rc-legend-item\"><i class=\"rc-swatch rc-g-none\"></i>Not graded</span>\r\n        <span class=\"rc-legend-note\">Passing mark: ")
     ; __append(escapeFn( passing_mark ))
-    ; __append("</span>\n    </div>\n\n    ")
+    ; __append("</span>\r\n    </div>\r\n\r\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -1530,37 +1775,37 @@ module.exports = {
   flash_type = __locals.flash_type,
   list = __locals.list,
   n = __locals.n;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: title }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: page, unread: unread, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <h4 class=\"page-title mb-1\">Notifications</h4>\n\n    ")
+    ; __append("\r\n\r\n    <h4 class=\"page-title mb-1\">Notifications</h4>\r\n\r\n    ")
     ;  if (!list.length) { 
-    ; __append("\n    <div class=\"alert alert-info\">No notifications.</div>\n    ")
+    ; __append("\r\n    <div class=\"alert alert-info\">No notifications.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"list-group\">\n    ")
+    ; __append("\r\n    <div class=\"list-group\">\r\n    ")
     ;  list.forEach((n) => { 
-    ; __append("\n        <div class=\"list-group-item\"><a href=\"")
+    ; __append("\r\n        <div class=\"list-group-item\"><a href=\"")
     ; __append(escapeFn( n.link ))
     ; __append("\" class=\"text-decoration-none\">")
     ; __append(escapeFn( n.message ))
-    ; __append("</a>\n        <br><small class=\"text-muted\">")
+    ; __append("</a>\r\n        <br><small class=\"text-muted\">")
     ; __append(escapeFn( n.created_at ))
-    ; __append("</small></div>\n    ")
+    ; __append("</small></div>\r\n    ")
     ;  }) 
-    ; __append("\n    </div>\n    ")
+    ; __append("\r\n    </div>\r\n    ")
     ;  } 
-    ; __append("\n\n</div>\n\n")
+    ; __append("\r\n\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -1581,84 +1826,84 @@ module.exports = {
   students = __locals.students,
   s = __locals.s,
   att_map = __locals.att_map;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: 'attendance', unread: 0, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (!cls) { 
-    ; __append("\n        <div class=\"alert alert-danger\">Class not found.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-danger\">Class not found.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"page-header\">\n        <div>\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=class&id=")
+    ; __append("\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\">&larr; Back to Class</a>\n            <h4 class=\"page-title\">Attendance: ")
+    ; __append("\">&larr; Back to Class</a>\r\n            <h4 class=\"page-title\">Attendance: ")
     ; __append(escapeFn( cls.subject ))
-    ; __append("</h4>\n            <p class=\"page-subtitle\">")
+    ; __append("</h4>\r\n            <p class=\"page-subtitle\">")
     ; __append(escapeFn( cls.section ))
-    ; __append("</p>\n        </div>\n        <form method=\"GET\" class=\"row g-2 align-items-end\">\n            <div class=\"col-auto\">\n                <input type=\"hidden\" name=\"page\" value=\"attendance\">\n                <input type=\"hidden\" name=\"id\" value=\"")
+    ; __append("</p>\r\n        </div>\r\n        <form method=\"GET\" class=\"row g-2 align-items-end\">\r\n            <div class=\"col-auto\">\r\n                <input type=\"hidden\" name=\"page\" value=\"attendance\">\r\n                <input type=\"hidden\" name=\"id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                <label class=\"form-label small mb-0\">Date</label>\n                <input type=\"date\" name=\"date\" class=\"form-control form-control-sm\" value=\"")
+    ; __append("\">\r\n                <label class=\"form-label small mb-0\">Date</label>\r\n                <input type=\"date\" name=\"date\" class=\"form-control form-control-sm\" value=\"")
     ; __append(escapeFn( date ))
-    ; __append("\">\n            </div>\n            <div class=\"col-auto\"><button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">View</button></div>\n        </form>\n    </div>\n\n    <form method=\"POST\">\n        <input type=\"hidden\" name=\"action\" value=\"mark_attendance\">\n        <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\">\r\n            </div>\r\n            <div class=\"col-auto\"><button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">View</button></div>\r\n        </form>\r\n    </div>\r\n\r\n    <form method=\"POST\">\r\n        <input type=\"hidden\" name=\"action\" value=\"mark_attendance\">\r\n        <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n        <input type=\"hidden\" name=\"date\" value=\"")
+    ; __append("\">\r\n        <input type=\"hidden\" name=\"date\" value=\"")
     ; __append(escapeFn( date ))
-    ; __append("\">\n        <div class=\"table-responsive\">\n        <table class=\"table table-hover table-sm\">\n            <thead><tr><th>Student</th><th>Status</th></tr></thead>\n            <tbody>\n            ")
+    ; __append("\">\r\n        <div class=\"table-responsive\">\r\n        <table class=\"table table-hover table-sm\">\r\n            <thead><tr><th>Student</th><th>Status</th></tr></thead>\r\n            <tbody>\r\n            ")
     ;  students.forEach((s) => {
                 const sid = Number(s.id);
                 const current = att_map[sid] ?? 'present';
             
-    ; __append("\n                <tr>\n                    <td>")
+    ; __append("\r\n                <tr>\r\n                    <td>")
     ; __append(escapeFn( s.full_name ))
-    ; __append("</td>\n                    <td>\n                        <input type=\"hidden\" name=\"student_id[]\" value=\"")
+    ; __append("</td>\r\n                    <td>\r\n                        <input type=\"hidden\" name=\"student_id[]\" value=\"")
     ; __append(escapeFn( sid ))
-    ; __append("\">\n                        <div class=\"form-check form-check-inline\">\n                            <input class=\"form-check-input\" type=\"radio\" name=\"status_")
+    ; __append("\">\r\n                        <div class=\"form-check form-check-inline\">\r\n                            <input class=\"form-check-input\" type=\"radio\" name=\"status_")
     ; __append(escapeFn( sid ))
     ; __append("\" value=\"present\" id=\"p_")
     ; __append(escapeFn( sid ))
     ; __append("\" ")
     ; __append(escapeFn( current==='present'?'checked':'' ))
-    ; __append(">\n                            <label class=\"form-check-label small\" for=\"p_")
+    ; __append(">\r\n                            <label class=\"form-check-label small\" for=\"p_")
     ; __append(escapeFn( sid ))
-    ; __append("\">Present</label>\n                        </div>\n                        <div class=\"form-check form-check-inline\">\n                            <input class=\"form-check-input\" type=\"radio\" name=\"status_")
+    ; __append("\">Present</label>\r\n                        </div>\r\n                        <div class=\"form-check form-check-inline\">\r\n                            <input class=\"form-check-input\" type=\"radio\" name=\"status_")
     ; __append(escapeFn( sid ))
     ; __append("\" value=\"late\" id=\"l_")
     ; __append(escapeFn( sid ))
     ; __append("\" ")
     ; __append(escapeFn( current==='late'?'checked':'' ))
-    ; __append(">\n                            <label class=\"form-check-label small\" for=\"l_")
+    ; __append(">\r\n                            <label class=\"form-check-label small\" for=\"l_")
     ; __append(escapeFn( sid ))
-    ; __append("\">Late</label>\n                        </div>\n                        <div class=\"form-check form-check-inline\">\n                            <input class=\"form-check-input\" type=\"radio\" name=\"status_")
+    ; __append("\">Late</label>\r\n                        </div>\r\n                        <div class=\"form-check form-check-inline\">\r\n                            <input class=\"form-check-input\" type=\"radio\" name=\"status_")
     ; __append(escapeFn( sid ))
     ; __append("\" value=\"excused\" id=\"e_")
     ; __append(escapeFn( sid ))
     ; __append("\" ")
     ; __append(escapeFn( current==='excused'?'checked':'' ))
-    ; __append(">\n                            <label class=\"form-check-label small\" for=\"e_")
+    ; __append(">\r\n                            <label class=\"form-check-label small\" for=\"e_")
     ; __append(escapeFn( sid ))
-    ; __append("\">Excused</label>\n                        </div>\n                        <div class=\"form-check form-check-inline\">\n                            <input class=\"form-check-input\" type=\"radio\" name=\"status_")
+    ; __append("\">Excused</label>\r\n                        </div>\r\n                        <div class=\"form-check form-check-inline\">\r\n                            <input class=\"form-check-input\" type=\"radio\" name=\"status_")
     ; __append(escapeFn( sid ))
     ; __append("\" value=\"absent\" id=\"a_")
     ; __append(escapeFn( sid ))
     ; __append("\" ")
     ; __append(escapeFn( current==='absent'?'checked':'' ))
-    ; __append(">\n                            <label class=\"form-check-label small\" for=\"a_")
+    ; __append(">\r\n                            <label class=\"form-check-label small\" for=\"a_")
     ; __append(escapeFn( sid ))
-    ; __append("\">Absent</label>\n                        </div>\n                    </td>\n                </tr>\n            ")
+    ; __append("\">Absent</label>\r\n                        </div>\r\n                    </td>\r\n                </tr>\r\n            ")
     ;  }); 
-    ; __append("\n            </tbody>\n        </table>\n        </div>\n        <button type=\"submit\" class=\"btn btn-brand\">Save Attendance</button>\n    </form>\n    ")
+    ; __append("\r\n            </tbody>\r\n        </table>\r\n        </div>\r\n        <button type=\"submit\" class=\"btn btn-brand\">Save Attendance</button>\r\n    </form>\r\n    ")
     ;  } 
-    ; __append("\n</div>\n\n")
+    ; __append("\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -1682,147 +1927,147 @@ module.exports = {
   students_list = __locals.students_list,
   search = __locals.search,
   s = __locals.s;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: 'class', unread: 0, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (!cls) { 
-    ; __append("\n        <div class=\"alert alert-danger\">Class not found.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-danger\">Class not found.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"page-header\">\n        <div>\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php\">&larr; My Classes</a>\n            <h4 class=\"page-title\">")
+    ; __append("\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php\">&larr; My Classes</a>\r\n            <h4 class=\"page-title\">")
     ; __append(escapeFn( cls.subject ))
-    ; __append("</h4>\n            <p class=\"page-subtitle\">")
+    ; __append("</h4>\r\n            <p class=\"page-subtitle\">")
     ; __append(escapeFn( cls.section ))
     ; __append(" &middot; SY ")
     ; __append(escapeFn( cls.school_year ))
-    ; __append("</p>\n        </div>\n        <div class=\"d-flex gap-2 flex-wrap\">\n            <a href=\"dashboard.php?page=grades&id=")
+    ; __append("</p>\r\n        </div>\r\n        <div class=\"d-flex gap-2 flex-wrap\">\r\n            <a href=\"dashboard.php?page=grades&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\" class=\"btn btn-sm btn-outline-primary\">Grades</a>\n            <a href=\"dashboard.php?page=attendance&id=")
+    ; __append("\" class=\"btn btn-sm btn-outline-primary\">Grades</a>\r\n            <a href=\"dashboard.php?page=attendance&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\" class=\"btn btn-sm btn-outline-primary\">Attendance</a>\n            <a href=\"dashboard.php?page=settings&id=")
+    ; __append("\" class=\"btn btn-sm btn-outline-primary\">Attendance</a>\r\n            <a href=\"dashboard.php?page=settings&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\" class=\"btn btn-sm btn-outline-secondary\">Settings</a>\n        </div>\n    </div>\n\n    <ul class=\"nav nav-tabs mb-3\" id=\"classTabs\">\n        <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("\" class=\"btn btn-sm btn-outline-secondary\">Settings</a>\r\n        </div>\r\n    </div>\r\n\r\n    <ul class=\"nav nav-tabs mb-3\" id=\"classTabs\">\r\n        <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( tab==='stream'?'active':'' ))
     ; __append("\" href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("&tab=stream\">Stream</a></li>\n        <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("&tab=stream\">Stream</a></li>\r\n        <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( tab==='assignments'?'active':'' ))
     ; __append("\" href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("&tab=assignments\">Assignments</a></li>\n        <li class=\"nav-item\"><a class=\"nav-link ")
+    ; __append("&tab=assignments\">Assignments</a></li>\r\n        <li class=\"nav-item\"><a class=\"nav-link ")
     ; __append(escapeFn( tab==='students'?'active':'' ))
     ; __append("\" href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("&tab=students\">Students</a></li>\n    </ul>\n\n    ")
+    ; __append("&tab=students\">Students</a></li>\r\n    </ul>\r\n\r\n    ")
     ;  if (tab === 'stream') { 
-    ; __append("\n        <div class=\"mb-4\">\n        <div class=\"d-flex justify-content-between align-items-center mb-2\"><h5 class=\"fw-bold mb-0\">Announcements</h5>\n        <button class=\"btn btn-sm btn-accent\" data-bs-toggle=\"modal\" data-bs-target=\"#annModal\">+ Post</button></div>\n        ")
+    ; __append("\r\n        <div class=\"mb-4\">\r\n        <div class=\"d-flex justify-content-between align-items-center mb-2\"><h5 class=\"fw-bold mb-0\">Announcements</h5>\r\n        <button class=\"btn btn-sm btn-accent\" data-bs-toggle=\"modal\" data-bs-target=\"#annModal\">+ Post</button></div>\r\n        ")
     ;  let first = true; 
-    ; __append("\n        ")
+    ; __append("\r\n        ")
     ;  (anns || []).forEach((a) => { 
-    ; __append("\n            ")
+    ; __append("\r\n            ")
     ;  if (first) { 
     ; __append("<div class=\"list-group mt-2\">")
     ;  first = false; } 
-    ; __append("\n            <div class=\"list-group-item\"><div class=\"fw-semibold\">")
+    ; __append("\r\n            <div class=\"list-group-item\"><div class=\"fw-semibold\">")
     ; __append(escapeFn( a.title ))
-    ; __append("</div>\n            <small>")
+    ; __append("</div>\r\n            <small>")
     ; __append( a.content_html )
-    ; __append("</small>\n            ")
+    ; __append("</small>\r\n            ")
     ;  if (a.attachment) { 
     ; __append("<br><a href=\"download.php?f=")
     ; __append(escapeFn( encodeURIComponent(a.attachment) ))
     ; __append("\" target=\"_blank\" class=\"small\">View Attachment</a>")
     ;  } 
-    ; __append("\n            <br><small class=\"text-muted\">")
+    ; __append("\r\n            <br><small class=\"text-muted\">")
     ; __append( a.posted_at )
-    ; __append("</small></div>\n        ")
+    ; __append("</small></div>\r\n        ")
     ;  }); 
-    ; __append("\n        ")
+    ; __append("\r\n        ")
     ;  if (!first) { 
     ; __append("</div>")
     ;  } 
-    ; __append("\n        <div class=\"modal fade\" id=\"annModal\">\n            <div class=\"modal-dialog\">\n                <form method=\"POST\" enctype=\"multipart/form-data\" class=\"modal-content\">\n                    <input type=\"hidden\" name=\"action\" value=\"create_announcement\">\n                    <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n        <div class=\"modal fade\" id=\"annModal\">\r\n            <div class=\"modal-dialog\">\r\n                <form method=\"POST\" enctype=\"multipart/form-data\" class=\"modal-content\">\r\n                    <input type=\"hidden\" name=\"action\" value=\"create_announcement\">\r\n                    <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                    <div class=\"modal-header\"><h5 class=\"modal-title\">Post Announcement</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n                    <div class=\"modal-body\">\n                        <div class=\"mb-2\"><input type=\"text\" name=\"title\" class=\"form-control\" placeholder=\"Title\" required></div>\n                        <div class=\"mb-2\"><textarea name=\"content\" class=\"form-control\" rows=\"3\" placeholder=\"Content\" required></textarea></div>\n                        <div><input type=\"file\" name=\"attachment\" class=\"form-control form-control-sm\"></div>\n                    </div>\n                    <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Post</button></div>\n                </form>\n            </div>\n        </div>\n    ")
+    ; __append("\">\r\n                    <div class=\"modal-header\"><h5 class=\"modal-title\">Post Announcement</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\r\n                    <div class=\"modal-body\">\r\n                        <div class=\"mb-2\"><input type=\"text\" name=\"title\" class=\"form-control\" placeholder=\"Title\" required></div>\r\n                        <div class=\"mb-2\"><textarea name=\"content\" class=\"form-control\" rows=\"3\" placeholder=\"Content\" required></textarea></div>\r\n                        <div><input type=\"file\" name=\"attachment\" class=\"form-control form-control-sm\"></div>\r\n                    </div>\r\n                    <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Post</button></div>\r\n                </form>\r\n            </div>\r\n        </div>\r\n    ")
     ;  } else if (tab === 'assignments') { 
-    ; __append("\n        <div class=\"d-flex justify-content-between align-items-center mb-2\">\n            <h5 class=\"fw-bold mb-0\">Assignments</h5>\n            <button class=\"btn btn-sm btn-accent\" data-bs-toggle=\"modal\" data-bs-target=\"#assignModal\">+ Create</button>\n        </div>\n        ")
+    ; __append("\r\n        <div class=\"d-flex justify-content-between align-items-center mb-2\">\r\n            <h5 class=\"fw-bold mb-0\">Assignments</h5>\r\n            <button class=\"btn btn-sm btn-accent\" data-bs-toggle=\"modal\" data-bs-target=\"#assignModal\">+ Create</button>\r\n        </div>\r\n        ")
     ;  if (!assignments.length) { 
-    ; __append("\n            <div class=\"alert alert-info mt-2\">No assignments yet.</div>\n        ")
+    ; __append("\r\n            <div class=\"alert alert-info mt-2\">No assignments yet.</div>\r\n        ")
     ;  } else { 
-    ; __append("\n            <div class=\"list-group mt-2\">\n            ")
+    ; __append("\r\n            <div class=\"list-group mt-2\">\r\n            ")
     ;  assignments.forEach((a) => { 
-    ; __append("\n                <div class=\"list-group-item\"><div class=\"d-flex justify-content-between\">\n                <div><div class=\"fw-semibold\">")
+    ; __append("\r\n                <div class=\"list-group-item\"><div class=\"d-flex justify-content-between\">\r\n                <div><div class=\"fw-semibold\">")
     ; __append(escapeFn( a.title ))
-    ; __append("\n                ")
+    ; __append("\r\n                ")
     ;  if (Number(a.requires_file || 0) !== 0) { 
     ; __append(" <span class=\"badge bg-primary ms-1\">file required</span>")
     ;  } 
-    ; __append("\n                ")
+    ; __append("\r\n                ")
     ;  if (Number(a.allow_late || 0) === 0) { 
     ; __append(" <span class=\"badge bg-warning text-dark ms-1\">late closed</span>")
     ;  } 
-    ; __append("\n                </div><small class=\"text-muted\">Due: ")
+    ; __append("\r\n                </div><small class=\"text-muted\">Due: ")
     ; __append( a.due_date )
-    ; __append("</small></div>\n                <div><span class=\"badge bg-info\">")
+    ; __append("</small></div>\r\n                <div><span class=\"badge bg-info\">")
     ; __append(escapeFn( a.sub_count ))
-    ; __append(" submissions</span>\n                ")
+    ; __append(" submissions</span>\r\n                ")
     ;  if (a.late_count) { 
     ; __append(" <span class=\"badge bg-warning text-dark\">")
     ; __append(escapeFn( a.late_count ))
     ; __append(" late</span>")
     ;  } 
-    ; __append("\n                <a href=\"dashboard.php?page=submissions&id=")
+    ; __append("\r\n                <a href=\"dashboard.php?page=submissions&id=")
     ; __append(escapeFn( Number(a.id) ))
-    ; __append("\" class=\"btn btn-sm btn-outline-primary ms-2\">View</a></div>\n                </div></div>\n            ")
+    ; __append("\" class=\"btn btn-sm btn-outline-primary ms-2\">View</a></div>\r\n                </div></div>\r\n            ")
     ;  }); 
-    ; __append("\n            </div>\n        ")
+    ; __append("\r\n            </div>\r\n        ")
     ;  } 
-    ; __append("\n        <div class=\"modal fade\" id=\"assignModal\">\n            <div class=\"modal-dialog\">\n                <form method=\"POST\" enctype=\"multipart/form-data\" class=\"modal-content\">\n                    <input type=\"hidden\" name=\"action\" value=\"create_assignment\">\n                    <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n        <div class=\"modal fade\" id=\"assignModal\">\r\n            <div class=\"modal-dialog\">\r\n                <form method=\"POST\" enctype=\"multipart/form-data\" class=\"modal-content\">\r\n                    <input type=\"hidden\" name=\"action\" value=\"create_assignment\">\r\n                    <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                    <div class=\"modal-header\"><h5 class=\"modal-title\">Create Assignment</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\n                    <div class=\"modal-body\">\n                        <div class=\"mb-2\"><input type=\"text\" name=\"title\" class=\"form-control\" placeholder=\"Title\" required></div>\n                        <div class=\"mb-2\"><textarea name=\"description\" class=\"form-control\" rows=\"3\" placeholder=\"Description\"></textarea></div>\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Due Date</label><input type=\"date\" name=\"due_date\" class=\"form-control\" required></div>\n                        <div class=\"mb-2\"><input type=\"file\" name=\"attachment\" class=\"form-control form-control-sm\" aria-label=\"Attachment (optional)\"></div>\n                        <hr>\n                        <div class=\"mb-2\"><label class=\"small fw-semibold d-block\">Submission</label>\n                            <div class=\"form-check form-check-inline\"><input class=\"form-check-input\" type=\"checkbox\" name=\"requires_file\" id=\"reqFile\" checked><label class=\"form-check-label small\" for=\"reqFile\">Students must upload a file</label></div>\n                            <div class=\"form-check form-check-inline\"><input class=\"form-check-input\" type=\"checkbox\" name=\"allow_late\" id=\"allowLate\" checked><label class=\"form-check-label small\" for=\"allowLate\">Allow late (marked Late)</label></div>\n                        </div>\n                        <div class=\"row g-2 mb-2\">\n                            <div class=\"col-7\"><label class=\"small fw-semibold\">Allowed types (blank = default)</label><input type=\"text\" name=\"allowed_exts\" class=\"form-control form-control-sm\" placeholder=\"pdf, docx, txt, jpg, zip\"></div>\n                            <div class=\"col-5\"><label class=\"small fw-semibold\">Max size (MB)</label><input type=\"number\" name=\"max_size_mb\" class=\"form-control form-control-sm\" value=\"10\" min=\"0.5\" max=\"25\" step=\"0.5\"></div>\n                        </div>\n                        <div class=\"mb-1\"><label class=\"small fw-semibold\">Cutoff date (optional, only if late disabled)</label><input type=\"date\" name=\"cutoff_date\" class=\"form-control form-control-sm\"></div>\n                    </div>\n                    <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Create</button></div>\n                </form>\n            </div>\n        </div>\n    ")
+    ; __append("\">\r\n                    <div class=\"modal-header\"><h5 class=\"modal-title\">Create Assignment</h5><button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\"></button></div>\r\n                    <div class=\"modal-body\">\r\n                        <div class=\"mb-2\"><input type=\"text\" name=\"title\" class=\"form-control\" placeholder=\"Title\" required></div>\r\n                        <div class=\"mb-2\"><textarea name=\"description\" class=\"form-control\" rows=\"3\" placeholder=\"Description\"></textarea></div>\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Due Date</label><input type=\"date\" name=\"due_date\" class=\"form-control\" required></div>\r\n                        <div class=\"mb-2\"><input type=\"file\" name=\"attachment\" class=\"form-control form-control-sm\" aria-label=\"Attachment (optional)\"></div>\r\n                        <hr>\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold d-block\">Submission</label>\r\n                            <div class=\"form-check form-check-inline\"><input class=\"form-check-input\" type=\"checkbox\" name=\"requires_file\" id=\"reqFile\" checked><label class=\"form-check-label small\" for=\"reqFile\">Students must upload a file</label></div>\r\n                            <div class=\"form-check form-check-inline\"><input class=\"form-check-input\" type=\"checkbox\" name=\"allow_late\" id=\"allowLate\" checked><label class=\"form-check-label small\" for=\"allowLate\">Allow late (marked Late)</label></div>\r\n                        </div>\r\n                        <div class=\"row g-2 mb-2\">\r\n                            <div class=\"col-7\"><label class=\"small fw-semibold\">Allowed types (blank = default)</label><input type=\"text\" name=\"allowed_exts\" class=\"form-control form-control-sm\" placeholder=\"pdf, docx, txt, jpg, zip\"></div>\r\n                            <div class=\"col-5\"><label class=\"small fw-semibold\">Max size (MB)</label><input type=\"number\" name=\"max_size_mb\" class=\"form-control form-control-sm\" value=\"10\" min=\"0.5\" max=\"25\" step=\"0.5\"></div>\r\n                        </div>\r\n                        <div class=\"mb-1\"><label class=\"small fw-semibold\">Cutoff date (optional, only if late disabled)</label><input type=\"date\" name=\"cutoff_date\" class=\"form-control form-control-sm\"></div>\r\n                    </div>\r\n                    <div class=\"modal-footer\"><button type=\"submit\" class=\"btn btn-sm btn-brand\">Create</button></div>\r\n                </form>\r\n            </div>\r\n        </div>\r\n    ")
     ;  } else if (tab === 'students') { 
-    ; __append("\n        <div class=\"d-flex justify-content-between align-items-center mb-2\">\n            <h5 class=\"fw-bold mb-0\">Students (")
+    ; __append("\r\n        <div class=\"d-flex justify-content-between align-items-center mb-2\">\r\n            <h5 class=\"fw-bold mb-0\">Students (")
     ; __append(escapeFn( students_list.length ))
-    ; __append(")</h5>\n            <form method=\"GET\" class=\"d-flex gap-1 align-items-center\">\n                <input type=\"hidden\" name=\"page\" value=\"class\">\n                <input type=\"hidden\" name=\"id\" value=\"")
+    ; __append(")</h5>\r\n            <form method=\"GET\" class=\"d-flex gap-1 align-items-center\">\r\n                <input type=\"hidden\" name=\"page\" value=\"class\">\r\n                <input type=\"hidden\" name=\"id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                <input type=\"hidden\" name=\"tab\" value=\"students\">\n                <input type=\"text\" name=\"search\" class=\"form-control form-control-sm\" style=\"width:180px;\" placeholder=\"Search name...\" value=\"")
+    ; __append("\">\r\n                <input type=\"hidden\" name=\"tab\" value=\"students\">\r\n                <input type=\"text\" name=\"search\" class=\"form-control form-control-sm\" style=\"width:180px;\" placeholder=\"Search name...\" value=\"")
     ; __append(escapeFn( search ))
-    ; __append("\">\n                <button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Search</button>\n            </form>\n        </div>\n        ")
+    ; __append("\">\r\n                <button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Search</button>\r\n            </form>\r\n        </div>\r\n        ")
     ;  if (!students_list.length) { 
-    ; __append("\n            <div class=\"alert alert-info mt-2\">No students enrolled.</div>\n        ")
+    ; __append("\r\n            <div class=\"alert alert-info mt-2\">No students enrolled.</div>\r\n        ")
     ;  } else { 
-    ; __append("\n            <div class=\"table-responsive mt-2\">\n                <table class=\"table table-hover\">\n                    <thead><tr><th>Name</th><th>ID</th><th>Section</th><th></th></tr></thead>\n                    <tbody>\n                    ")
+    ; __append("\r\n            <div class=\"table-responsive mt-2\">\r\n                <table class=\"table table-hover\">\r\n                    <thead><tr><th>Name</th><th>ID</th><th>Section</th><th></th></tr></thead>\r\n                    <tbody>\r\n                    ")
     ;  students_list.forEach((s) => { 
-    ; __append("\n                        <tr>\n                            <td>")
+    ; __append("\r\n                        <tr>\r\n                            <td>")
     ; __append(escapeFn( s.full_name ))
-    ; __append("</td>\n                            <td>")
+    ; __append("</td>\r\n                            <td>")
     ; __append(escapeFn( s.student_number ))
-    ; __append("</td>\n                            <td>")
+    ; __append("</td>\r\n                            <td>")
     ; __append(escapeFn( s.section ?? '' ))
-    ; __append("</td>\n                            <td>\n                                <form method=\"POST\" onsubmit=\"return confirm('Remove this student?')\">\n                                    <input type=\"hidden\" name=\"action\" value=\"remove_student\">\n                                    <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("</td>\r\n                            <td>\r\n                                <form method=\"POST\" onsubmit=\"return confirm('Remove this student?')\">\r\n                                    <input type=\"hidden\" name=\"action\" value=\"remove_student\">\r\n                                    <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                                    <input type=\"hidden\" name=\"student_id\" value=\"")
+    ; __append("\">\r\n                                    <input type=\"hidden\" name=\"student_id\" value=\"")
     ; __append(escapeFn( Number(s.id) ))
-    ; __append("\">\n                                    <button type=\"submit\" class=\"btn btn-sm btn-outline-danger\">Remove</button>\n                                </form>\n                            </td>\n                        </tr>\n                    ")
+    ; __append("\">\r\n                                    <button type=\"submit\" class=\"btn btn-sm btn-outline-danger\">Remove</button>\r\n                                </form>\r\n                            </td>\r\n                        </tr>\r\n                    ")
     ;  }); 
-    ; __append("\n                    </tbody>\n                </table>\n            </div>\n        ")
+    ; __append("\r\n                    </tbody>\r\n                </table>\r\n            </div>\r\n        ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  } 
-    ; __append("\n</div>\n\n")
+    ; __append("\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -1839,36 +2084,36 @@ module.exports = {
   flash_type = __locals.flash_type,
   years = __locals.years,
   y = __locals.y;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: 'create_class', unread: 0, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"row justify-content-center\">\n        <div class=\"col-md-8\">\n            <div class=\"card shadow-sm\">\n                <div class=\"card-body p-4\">\n                    <h4 class=\"page-title mb-1\">Create New Class</h4>\n                    <form method=\"POST\">\n                        <input type=\"hidden\" name=\"action\" value=\"create_class\">\n                        <div class=\"row g-3\">\n                            <div class=\"col-md-6\">\n                                <label class=\"form-label fw-semibold small\">Subject</label>\n                                <input type=\"text\" name=\"subject\" class=\"form-control\" required>\n                            </div>\n                            <div class=\"col-md-6\">\n                                <label class=\"form-label fw-semibold small\">Section</label>\n                                <input type=\"text\" name=\"section\" class=\"form-control\" required>\n                            </div>\n                            <div class=\"col-md-6\">\n                                <label class=\"form-label fw-semibold small\">School Year</label>\n                                <input type=\"text\" name=\"school_year\" class=\"form-control\" placeholder=\"e.g. 2026-2027\" required>\n                            </div>\n                            <div class=\"col-md-6\">\n                                <label class=\"form-label fw-semibold small\">Academic Year (terms)</label>\n                                <select name=\"academic_year_id\" class=\"form-select\">\n                                    ")
+    ; __append("\r\n\r\n    <div class=\"row justify-content-center\">\r\n        <div class=\"col-md-8\">\r\n            <div class=\"card shadow-sm\">\r\n                <div class=\"card-body p-4\">\r\n                    <h4 class=\"page-title mb-1\">Create New Class</h4>\r\n                    <form method=\"POST\">\r\n                        <input type=\"hidden\" name=\"action\" value=\"create_class\">\r\n                        <div class=\"row g-3\">\r\n                            <div class=\"col-md-6\">\r\n                                <label class=\"form-label fw-semibold small\">Subject</label>\r\n                                <input type=\"text\" name=\"subject\" class=\"form-control\" required>\r\n                            </div>\r\n                            <div class=\"col-md-6\">\r\n                                <label class=\"form-label fw-semibold small\">Section</label>\r\n                                <input type=\"text\" name=\"section\" class=\"form-control\" required>\r\n                            </div>\r\n                            <div class=\"col-md-6\">\r\n                                <label class=\"form-label fw-semibold small\">School Year</label>\r\n                                <input type=\"text\" name=\"school_year\" class=\"form-control\" placeholder=\"e.g. 2026-2027\" required>\r\n                            </div>\r\n                            <div class=\"col-md-6\">\r\n                                <label class=\"form-label fw-semibold small\">Academic Year (terms)</label>\r\n                                <select name=\"academic_year_id\" class=\"form-select\">\r\n                                    ")
     ;  years.forEach((y) => { 
-    ; __append("\n                                        <option value=\"")
+    ; __append("\r\n                                        <option value=\"")
     ; __append(escapeFn( Number(y.id) ))
     ; __append("\" ")
     ; __append(escapeFn( Number(y.is_active || 0) !== 0 ? 'selected' : '' ))
     ; __append(">")
     ; __append(escapeFn( y.label ))
     ; __append(escapeFn( Number(y.is_active || 0) !== 0 ? ' (current)' : '' ))
-    ; __append("</option>\n                                    ")
+    ; __append("</option>\r\n                                    ")
     ;  }); 
-    ; __append("\n                                    ")
+    ; __append("\r\n                                    ")
     ;  if (!years.length) { 
     ; __append("<option value=\"\">No academic years set up</option>")
     ;  } 
-    ; __append("\n                                </select>\n                            </div>\n                            <div class=\"col-12\">\n                                <label class=\"form-label fw-semibold small\">Description (optional)</label>\n                                <textarea name=\"description\" class=\"form-control\" rows=\"1\"></textarea>\n                            </div>\n                        </div>\n                        <div class=\"mt-3\">\n                            <button type=\"submit\" class=\"btn btn-brand\">Create Class</button>\n                            <a href=\"dashboard.php\" class=\"btn btn-outline-secondary\">Cancel</a>\n                        </div>\n                    </form>\n                </div>\n            </div>\n        </div>\n    </div>\n</div>\n\n")
+    ; __append("\r\n                                </select>\r\n                            </div>\r\n                            <div class=\"col-12\">\r\n                                <label class=\"form-label fw-semibold small\">Description (optional)</label>\r\n                                <textarea name=\"description\" class=\"form-control\" rows=\"1\"></textarea>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"mt-3\">\r\n                            <button type=\"submit\" class=\"btn btn-brand\">Create Class</button>\r\n                            <a href=\"dashboard.php\" class=\"btn btn-outline-secondary\">Cancel</a>\r\n                        </div>\r\n                    </form>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -1888,83 +2133,83 @@ module.exports = {
   total_students = __locals.total_students,
   c = __locals.c,
   archived = __locals.archived;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: 'dashboard', unread: 0, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"page-header\">\n        <div>\n            <h4 class=\"page-title\">My Classes</h4>\n            <p class=\"page-subtitle\">Manage your classes, grades, and attendance</p>\n        </div>\n        <a href=\"dashboard.php?page=create_class\" class=\"btn btn-sm btn-accent\">+ New Class</a>\n    </div>\n\n    <div class=\"row g-3 mb-3\">\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("\r\n\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <h4 class=\"page-title\">My Classes</h4>\r\n            <p class=\"page-subtitle\">Manage your classes, grades, and attendance</p>\r\n        </div>\r\n        <a href=\"dashboard.php?page=create_class\" class=\"btn btn-sm btn-accent\">+ New Class</a>\r\n    </div>\r\n\r\n    <div class=\"row g-3 mb-3\">\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('book', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( classes.length ))
-    ; __append("</p><span class=\"stat-label\">Active Classes</span></div></div>\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
+    ; __append("</p><span class=\"stat-label\">Active Classes</span></div></div>\r\n        <div class=\"col-md-3 col-6\"><div class=\"card stat-card\"><div class=\"stat-icon\">")
     ; __append( h.icon('users', 20) )
     ; __append("</div><p class=\"stat-value\">")
     ; __append(escapeFn( total_students ))
-    ; __append("</p><span class=\"stat-label\">Total Students</span></div></div>\n    </div>\n\n    ")
+    ; __append("</p><span class=\"stat-label\">Total Students</span></div></div>\r\n    </div>\r\n\r\n    ")
     ;  if (classes.length) { 
-    ; __append("\n        <div class=\"row g-3\">\n        ")
+    ; __append("\r\n        <div class=\"row g-3\">\r\n        ")
     ;  classes.forEach((c) => { 
-    ; __append("\n            <div class=\"col-md-4 col-sm-6\">\n            <div class=\"card class-card shadow-sm accent-")
+    ; __append("\r\n            <div class=\"col-md-4 col-sm-6\">\r\n            <div class=\"card class-card shadow-sm accent-")
     ; __append(escapeFn( c.accent ))
-    ; __append("\">\n            <div class=\"card-body\">\n            <h5 class=\"card-title mb-1\">")
+    ; __append("\">\r\n            <div class=\"card-body\">\r\n            <h5 class=\"card-title mb-1\">")
     ; __append(escapeFn( c.subject ))
-    ; __append("</h5>\n            <p class=\"card-text small text-muted mb-1\">")
+    ; __append("</h5>\r\n            <p class=\"card-text small text-muted mb-1\">")
     ; __append(escapeFn( c.section ))
     ; __append(" &middot; ")
     ; __append(escapeFn( c.school_year ))
-    ; __append("</p>\n            <p class=\"card-text small text-muted mb-3\">")
+    ; __append("</p>\r\n            <p class=\"card-text small text-muted mb-3\">")
     ; __append(escapeFn( c.student_count ))
     ; __append(" students &middot; ")
     ; __append( c.state )
-    ; __append("</p>\n            ")
+    ; __append("</p>\r\n            ")
     ;  if (c.prog && c.prog.total > 0) { 
-    ; __append("\n                <div class=\"gb-progress mb-3\" role=\"progressbar\" aria-valuenow=\"")
+    ; __append("\r\n                <div class=\"gb-progress mb-3\" role=\"progressbar\" aria-valuenow=\"")
     ; __append(escapeFn( c.pct ))
-    ; __append("\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Grading progress\">\n                <div class=\"gb-progress-fill\" style=\"width:")
+    ; __append("\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Grading progress\">\r\n                <div class=\"gb-progress-fill\" style=\"width:")
     ; __append(escapeFn( c.pct ))
-    ; __append("%\"></div></div>\n            ")
+    ; __append("%\"></div></div>\r\n            ")
     ;  } 
-    ; __append("\n            <div class=\"d-flex gap-2 flex-wrap\">\n            <a href=\"dashboard.php?page=class&id=")
+    ; __append("\r\n            <div class=\"d-flex gap-2 flex-wrap\">\r\n            <a href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( c.cid ))
-    ; __append("\" class=\"btn btn-sm btn-brand\">Open</a>\n            <a href=\"dashboard.php?page=grades&id=")
+    ; __append("\" class=\"btn btn-sm btn-brand\">Open</a>\r\n            <a href=\"dashboard.php?page=grades&id=")
     ; __append(escapeFn( c.cid ))
-    ; __append("\" class=\"btn btn-sm btn-outline-primary\">Grades</a>\n            <a href=\"dashboard.php?page=attendance&id=")
+    ; __append("\" class=\"btn btn-sm btn-outline-primary\">Grades</a>\r\n            <a href=\"dashboard.php?page=attendance&id=")
     ; __append(escapeFn( c.cid ))
-    ; __append("\" class=\"btn btn-sm btn-outline-primary\">Attendance</a>\n            <a href=\"dashboard.php?page=settings&id=")
+    ; __append("\" class=\"btn btn-sm btn-outline-primary\">Attendance</a>\r\n            <a href=\"dashboard.php?page=settings&id=")
     ; __append(escapeFn( c.cid ))
-    ; __append("\" class=\"btn btn-sm btn-outline-secondary\">Settings</a>\n            </div></div></div></div>\n        ")
+    ; __append("\" class=\"btn btn-sm btn-outline-secondary\">Settings</a>\r\n            </div></div></div></div>\r\n        ")
     ;  }); 
-    ; __append("\n        </div>\n    ")
+    ; __append("\r\n        </div>\r\n    ")
     ;  } else { 
-    ; __append("\n        <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
+    ; __append("\r\n        <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
     ; __append( h.icon('school', 26) )
-    ; __append("</div><h6>No classes yet</h6><p>Create your first class to start recording grades.</p><a href=\"dashboard.php?page=create_class\" class=\"btn btn-accent\">+ New Class</a></div></div>\n    ")
+    ; __append("</div><h6>No classes yet</h6><p>Create your first class to start recording grades.</p><a href=\"dashboard.php?page=create_class\" class=\"btn btn-accent\">+ New Class</a></div></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (archived.length) { 
-    ; __append("\n        <hr><h5 class=\"fw-bold text-muted mt-4\">Archived Classes</h5><div class=\"row g-2\">\n        ")
+    ; __append("\r\n        <hr><h5 class=\"fw-bold text-muted mt-4\">Archived Classes</h5><div class=\"row g-2\">\r\n        ")
     ;  archived.forEach((c) => { 
-    ; __append("\n            <div class=\"col-md-3\"><div class=\"card shadow-sm\"><div class=\"card-body py-2\"><small class=\"text-muted\">")
+    ; __append("\r\n            <div class=\"col-md-3\"><div class=\"card shadow-sm\"><div class=\"card-body py-2\"><small class=\"text-muted\">")
     ; __append(escapeFn( c.subject ))
     ; __append(" - ")
     ; __append(escapeFn( c.section ))
     ; __append("</small> <form method=\"POST\" class=\"d-inline float-end\"><input type=\"hidden\" name=\"action\" value=\"restore_class\"><input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( Number(c.id) ))
-    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-secondary\">Restore</button></form></div></div></div>\n        ")
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-secondary\">Restore</button></form></div></div></div>\r\n        ")
     ;  }); 
-    ; __append("\n        </div>\n    ")
+    ; __append("\r\n        </div>\r\n    ")
     ;  } 
-    ; __append("\n</div>\n\n")
+    ; __append("\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -2080,224 +2325,218 @@ module.exports = {
   button = __locals.button,
   reaches = __locals.reaches,
   via = __locals.via;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: 'grades', unread: 0, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (!cls) { 
-    ; __append("\n        <div class=\"alert alert-danger\">Class not found.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-danger\">Class not found.</div>\r\n    ")
     ;  } else if (no_terms) { 
-    ; __append("\n        <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
+    ; __append("\r\n        <div class=\"card\"><div class=\"empty-state\"><div class=\"empty-icon\">")
     ; __append( h.icon('calendar', 26) )
     ; __append("</div><h6>No terms set up</h6><p>This class is not linked to an academic year yet, so there is no term to grade.</p><a href=\"dashboard.php?page=settings&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\" class=\"btn btn-accent\">Class settings</a></div></div>\n    ")
+    ; __append("\" class=\"btn btn-accent\">Class settings</a></div></div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"page-header\">\n        <div>\n            <h4 class=\"page-title\">Term Grades</h4>\n            <p class=\"page-subtitle\">Enter the final Term Grade for each student.</p>\n        </div>\n        <a href=\"dashboard.php?page=class&id=")
+    ; __append("\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <h4 class=\"page-title\">Term Grades</h4>\r\n            <p class=\"page-subtitle\">Enter the final Term Grade for each student.</p>\r\n        </div>\r\n        <a href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\" class=\"btn btn-sm btn-outline-secondary\">Back to class</a>\n        ")
-    ;  if (Number(cls.is_advisory || 0) !== 0) { 
-    ; __append("\n            <a href=\"dashboard.php?page=sf9&id=")
-    ; __append(escapeFn( class_id ))
-    ; __append("\" class=\"btn btn-sm btn-accent\">SF9 Report Cards</a>\n        ")
-    ;  } 
-    ; __append("\n    </div>\n\n    ")
+    ; __append("\" class=\"btn btn-sm btn-outline-secondary\">Back to class</a>\r\n    </div>\r\n\r\n    ")
     ;  // Term switcher: the DO 009 three-term year as a dropdown. A GET
        // form so it still works without JavaScript; onchange submits it. 
 
-    ; __append("\n    <form method=\"GET\" class=\"gb-term-picker\">\n        <input type=\"hidden\" name=\"page\" value=\"grades\">\n        <input type=\"hidden\" name=\"id\" value=\"")
+    ; __append("\r\n    <form method=\"GET\" class=\"gb-term-picker\">\r\n        <input type=\"hidden\" name=\"page\" value=\"grades\">\r\n        <input type=\"hidden\" name=\"id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n        <label for=\"gbTermSelect\">Term</label>\n        <select name=\"term\" id=\"gbTermSelect\" class=\"form-select form-select-sm\" onchange=\"this.form.submit()\">\n            ")
+    ; __append("\">\r\n        <label for=\"gbTermSelect\">Term</label>\r\n        <select name=\"term\" id=\"gbTermSelect\" class=\"form-select form-select-sm\" onchange=\"this.form.submit()\">\r\n            ")
     ;  terms.forEach((t) => { const tid = Number(t.id); 
-    ; __append("\n                <option value=\"")
+    ; __append("\r\n                <option value=\"")
     ; __append(escapeFn( tid ))
     ; __append("\" ")
     ; __append(escapeFn( tid === term_id ? 'selected' : '' ))
-    ; __append(">\n                    ")
+    ; __append(">\r\n                    ")
     ; __append(escapeFn( t.label ))
     ; __append(escapeFn( t.published ? ' (released)' : '' ))
-    ; __append("\n                </option>\n            ")
+    ; __append("\r\n                </option>\r\n            ")
     ;  }); 
-    ; __append("\n        </select>\n    </form>\n\n    <div class=\"gb-head\">\n        <div class=\"gb-head-row\">\n            <div class=\"gb-head-main\">\n                <span class=\"gb-head-subject\">")
+    ; __append("\r\n        </select>\r\n    </form>\r\n\r\n    <div class=\"gb-head\">\r\n        <div class=\"gb-head-row\">\r\n            <div class=\"gb-head-main\">\r\n                <span class=\"gb-head-subject\">")
     ; __append(escapeFn( cls.subject ))
-    ; __append("</span>\n                <span class=\"gb-head-sep\">&middot;</span>\n                <span class=\"gb-head-section\">")
+    ; __append("</span>\r\n                <span class=\"gb-head-sep\">&middot;</span>\r\n                <span class=\"gb-head-section\">")
     ; __append(escapeFn( cls.section ))
-    ; __append("</span>\n                <span class=\"gb-head-sep\">&middot;</span>\n                <span class=\"gb-head-term\">")
+    ; __append("</span>\r\n                <span class=\"gb-head-sep\">&middot;</span>\r\n                <span class=\"gb-head-term\">")
     ; __append(escapeFn( term_label ))
-    ; __append("</span>\n            </div>\n            ")
+    ; __append("</span>\r\n            </div>\r\n            ")
     ;  // Per-term cluster tag: labels which cluster THIS term's
                // grades belong to. Saves against class_id + term_id only --
                // it never changes the class itself. 
 
-    ; __append("\n            <form method=\"POST\" class=\"gb-cluster-form\">\n                ")
+    ; __append("\r\n            <form method=\"POST\" class=\"gb-cluster-form\">\r\n                ")
     ; __append( csrf_field )
-    ; __append("\n                <input type=\"hidden\" name=\"action\" value=\"set_term_cluster\">\n                <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n                <input type=\"hidden\" name=\"action\" value=\"set_term_cluster\">\r\n                <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                <input type=\"hidden\" name=\"term_id\" value=\"")
+    ; __append("\">\r\n                <input type=\"hidden\" name=\"term_id\" value=\"")
     ; __append(escapeFn( term_id ))
-    ; __append("\">\n                <label class=\"mb-0\" for=\"gbClusterSelect\">Cluster</label>\n                <select name=\"cluster_subject\" id=\"gbClusterSelect\" class=\"form-select form-select-sm\"\n                        onchange=\"this.form.submit()\"\n                        title=\"Label this term's grades with a cluster subject\">\n                    <option value=\"\" ")
+    ; __append("\">\r\n                <label class=\"mb-0\" for=\"gbClusterSelect\">Cluster</label>\r\n                <select name=\"cluster_subject\" id=\"gbClusterSelect\" class=\"form-select form-select-sm\"\r\n                        onchange=\"this.form.submit()\"\r\n                        title=\"Label this term's grades with a cluster subject\">\r\n                    <option value=\"\" ")
     ; __append(escapeFn( term_tag ? '' : 'selected' ))
     ; __append(">&mdash; set for ")
     ; __append(escapeFn( term_label ))
-    ; __append(" &mdash;</option>\n                    ")
+    ; __append(" &mdash;</option>\r\n                    ")
     ;  Object.keys(clusters).forEach((name) => { const subs = clusters[name]; 
-    ; __append("\n                        <optgroup label=\"")
+    ; __append("\r\n                        <optgroup label=\"")
     ; __append(escapeFn( name ))
-    ; __append("\">\n                            ")
+    ; __append("\">\r\n                            ")
     ;  if (subs.length) { 
-    ; __append("\n                                ")
+    ; __append("\r\n                                ")
     ;  subs.forEach((sub) => { 
-    ; __append("\n                                    <option value=\"")
+    ; __append("\r\n                                    <option value=\"")
     ; __append(escapeFn( sub ))
-    ; __append("\"\n                                            ")
+    ; __append("\"\r\n                                            ")
     ; __append(escapeFn( term_tag && term_tag.subject === sub ? 'selected' : '' ))
-    ; __append(">\n                                        ")
+    ; __append(">\r\n                                        ")
     ; __append(escapeFn( sub ))
-    ; __append("\n                                    </option>\n                                ")
+    ; __append("\r\n                                    </option>\r\n                                ")
     ;  }); 
-    ; __append("\n                            ")
+    ; __append("\r\n                            ")
     ;  } else { 
-    ; __append("\n                                <option value=\"\" disabled>&mdash; coming soon &mdash;</option>\n                            ")
+    ; __append("\r\n                                <option value=\"\" disabled>&mdash; coming soon &mdash;</option>\r\n                            ")
     ;  } 
-    ; __append("\n                        </optgroup>\n                    ")
+    ; __append("\r\n                        </optgroup>\r\n                    ")
     ;  }); 
-    ; __append("\n                </select>\n            </form>\n        </div>\n        <p class=\"gb-head-hint\">\n            Enter or press <kbd>&darr;</kbd> for the next student.\n            Grades save automatically.\n        </p>\n    </div>\n\n    ")
+    ; __append("\r\n                </select>\r\n            </form>\r\n        </div>\r\n        <p class=\"gb-head-hint\">\r\n            Enter or press <kbd>&darr;</kbd> for the next student.\r\n            Grades save automatically.\r\n        </p>\r\n    </div>\r\n\r\n    ")
     ;  if (progress.published) { 
-    ; __append("\n        <div class=\"alert alert-success gb-notice\">\n            <strong>")
+    ; __append("\r\n        <div class=\"alert alert-success gb-notice\">\r\n            <strong>")
     ; __append(escapeFn( term_label ))
-    ; __append(" is released.</strong>\n            Students can see these grades. Editing them re-publishes automatically.\n        </div>\n    ")
+    ; __append(" is released.</strong>\r\n            Students can see these grades. Editing them re-publishes automatically.\r\n        </div>\r\n    ")
     ;  } 
-    ; __append("\n\n    <div class=\"gb-progress-wrap\" id=\"gbProgress\"\n         data-total=\"")
+    ; __append("\r\n\r\n    <div class=\"gb-progress-wrap\" id=\"gbProgress\"\r\n         data-total=\"")
     ; __append(escapeFn( Number(progress.total) ))
-    ; __append("\"\n         data-graded=\"")
+    ; __append("\"\r\n         data-graded=\"")
     ; __append(escapeFn( Number(progress.graded) ))
-    ; __append("\"\n         data-average=\"")
+    ; __append("\"\r\n         data-average=\"")
     ; __append(escapeFn( (progress.average === null || progress.average === undefined) ? '' : String(progress.average) ))
-    ; __append("\"\n         data-descriptor=\"")
+    ; __append("\"\r\n         data-descriptor=\"")
     ; __append(escapeFn( String(progress.descriptor ?? '') ))
-    ; __append("\"\n         data-below=\"")
+    ; __append("\"\r\n         data-below=\"")
     ; __append(escapeFn( Number(progress.below_passing) ))
-    ; __append("\"\n         data-published=\"")
+    ; __append("\"\r\n         data-published=\"")
     ; __append(escapeFn( progress.published ? '1' : '0' ))
-    ; __append("\">\n        <div class=\"gb-progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\"\n             aria-valuenow=\"")
+    ; __append("\">\r\n        <div class=\"gb-progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\"\r\n             aria-valuenow=\"")
     ; __append(escapeFn( progress.total ? Math.round(Number(progress.graded) / Number(progress.total) * 100) : 0 ))
-    ; __append("\"\n             aria-label=\"Grading progress\">\n            <div class=\"gb-progress-fill\" style=\"width:")
+    ; __append("\"\r\n             aria-label=\"Grading progress\">\r\n            <div class=\"gb-progress-fill\" style=\"width:")
     ; __append(escapeFn( progress.total ? Math.round(Number(progress.graded) / Number(progress.total) * 100) : 0 ))
-    ; __append("%\"></div>\n        </div>\n        <div class=\"gb-stats\">\n            <span class=\"gb-stat\" id=\"gbStatCount\">\n                <strong>")
+    ; __append("%\"></div>\r\n        </div>\r\n        <div class=\"gb-stats\">\r\n            <span class=\"gb-stat\" id=\"gbStatCount\">\r\n                <strong>")
     ; __append(escapeFn( Number(progress.graded) ))
     ; __append("</strong> of <strong>")
     ; __append(escapeFn( Number(progress.total) ))
-    ; __append("</strong> students graded\n            </span>\n            <span class=\"gb-stat gb-stat-avg\">\n                Class average\n                <strong id=\"gbStatAvg\">")
+    ; __append("</strong> students graded\r\n            </span>\r\n            <span class=\"gb-stat gb-stat-avg\">\r\n                Class average\r\n                <strong id=\"gbStatAvg\">")
     ; __append( (progress.average === null || progress.average === undefined) ? '&mdash;' : h.esc(h.trim_num(progress.average)) )
-    ; __append("</strong>\n                <span class=\"gb-stat-desc\" id=\"gbStatDesc\">")
+    ; __append("</strong>\r\n                <span class=\"gb-stat-desc\" id=\"gbStatDesc\">")
     ; __append(escapeFn( String(progress.descriptor ?? '') ))
-    ; __append("</span>\n            </span>\n            ")
+    ; __append("</span>\r\n            </span>\r\n            ")
     ;  if (Number(progress.below_passing) > 0) { 
-    ; __append("\n                <span class=\"gb-stat gb-stat-warn\" id=\"gbStatBelow\">\n                    ")
+    ; __append("\r\n                <span class=\"gb-stat gb-stat-warn\" id=\"gbStatBelow\">\r\n                    ")
     ; __append(escapeFn( Number(progress.below_passing) ))
     ; __append(" below ")
     ; __append(escapeFn( Math.trunc(Number(passing_mark)) ))
-    ; __append("\n                </span>\n            ")
+    ; __append("\r\n                </span>\r\n            ")
     ;  } else { 
-    ; __append("\n                <span class=\"gb-stat gb-stat-warn is-empty\" id=\"gbStatBelow\" hidden></span>\n            ")
+    ; __append("\r\n                <span class=\"gb-stat gb-stat-warn is-empty\" id=\"gbStatBelow\" hidden></span>\r\n            ")
     ;  } 
-    ; __append("\n        </div>\n    </div>\n\n    ")
+    ; __append("\r\n        </div>\r\n    </div>\r\n\r\n    ")
     ;  if (!roster.length) { 
-    ; __append("\n        <div class=\"card\"><div class=\"empty-state\">\n            <div class=\"empty-icon\">")
+    ; __append("\r\n        <div class=\"card\"><div class=\"empty-state\">\r\n            <div class=\"empty-icon\">")
     ; __append( h.icon('users', 26) )
-    ; __append("</div>\n            <h6>No students enrolled</h6>\n            <p>Add students to this class before recording grades.</p>\n            <a href=\"dashboard.php?page=class&id=")
+    ; __append("</div>\r\n            <h6>No students enrolled</h6>\r\n            <p>Add students to this class before recording grades.</p>\r\n            <a href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\" class=\"btn btn-accent\">Open class roster</a>\n        </div></div>\n    ")
+    ; __append("\" class=\"btn btn-accent\">Open class roster</a>\r\n        </div></div>\r\n    ")
     ;  } else { 
-    ; __append("\n        <form method=\"POST\" id=\"gradebookForm\" class=\"gb-form\">\n            ")
+    ; __append("\r\n        <form method=\"POST\" id=\"gradebookForm\" class=\"gb-form\">\r\n            ")
     ; __append( csrf_field )
-    ; __append("\n            <input type=\"hidden\" name=\"action\" value=\"save_term_grades\">\n            <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n            <input type=\"hidden\" name=\"action\" value=\"save_term_grades\">\r\n            <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n            <input type=\"hidden\" name=\"term_id\" value=\"")
+    ; __append("\">\r\n            <input type=\"hidden\" name=\"term_id\" value=\"")
     ; __append(escapeFn( term_id ))
-    ; __append("\">\n\n            <div class=\"card gb-card\">\n                <table class=\"gb-table\" id=\"gradebookGrid\">\n                    <thead>\n                        <tr>\n                            <th class=\"gb-th gb-th-num\">Student No.</th>\n                            <th class=\"gb-th gb-th-name\">Name</th>\n                            <th class=\"gb-th gb-th-grade\">Term Grade</th>\n                            <th class=\"gb-th gb-th-desc\">Descriptor</th>\n                            <th class=\"gb-th gb-th-result\">Result</th>\n                        </tr>\n                    </thead>\n                    <tbody>\n                    ")
+    ; __append("\">\r\n\r\n            <div class=\"card gb-card\">\r\n                <table class=\"gb-table\" id=\"gradebookGrid\">\r\n                    <thead>\r\n                        <tr>\r\n                            <th class=\"gb-th gb-th-num\">Student No.</th>\r\n                            <th class=\"gb-th gb-th-name\">Name</th>\r\n                            <th class=\"gb-th gb-th-grade\">Term Grade</th>\r\n                            <th class=\"gb-th gb-th-desc\">Descriptor</th>\r\n                            <th class=\"gb-th gb-th-result\">Result</th>\r\n                        </tr>\r\n                    </thead>\r\n                    <tbody>\r\n                    ")
     ;  roster.forEach((s) => {
                         const sid = Number(s.user_id);
                         const r = rows[sid] || { grade: null, descriptor: 'Not Graded', passed: false, stamp: null };
                         const gval = (r.grade === null || r.grade === undefined) ? '' : h.trim_num(r.grade);
                     
-    ; __append("\n                        <tr class=\"gb-row\" data-sid=\"")
+    ; __append("\r\n                        <tr class=\"gb-row\" data-sid=\"")
     ; __append(escapeFn( sid ))
     ; __append("\" data-stamp=\"")
     ; __append(escapeFn( r.stamp ?? '' ))
-    ; __append("\">\n                            <td class=\"gb-td gb-td-num\">")
+    ; __append("\">\r\n                            <td class=\"gb-td gb-td-num\">")
     ; __append(escapeFn( s.student_number ))
-    ; __append("</td>\n                            <td class=\"gb-td gb-td-name\">")
+    ; __append("</td>\r\n                            <td class=\"gb-td gb-td-name\">")
     ; __append(escapeFn( s.full_name ))
-    ; __append("</td>\n                            <td class=\"gb-td gb-td-grade\">\n                                <input type=\"text\"\n                                       name=\"grade[")
+    ; __append("</td>\r\n                            <td class=\"gb-td gb-td-grade\">\r\n                                <input type=\"text\"\r\n                                       name=\"grade[")
     ; __append(escapeFn( sid ))
-    ; __append("]\"\n                                       class=\"gb-input\"\n                                       inputmode=\"decimal\"\n                                       autocomplete=\"off\"\n                                       value=\"")
+    ; __append("]\"\r\n                                       class=\"gb-input\"\r\n                                       inputmode=\"decimal\"\r\n                                       autocomplete=\"off\"\r\n                                       value=\"")
     ; __append(escapeFn( gval ))
-    ; __append("\"\n                                       aria-label=\"Term Grade for ")
+    ; __append("\"\r\n                                       aria-label=\"Term Grade for ")
     ; __append(escapeFn( s.full_name ))
-    ; __append("\"\n                                       placeholder=\"&mdash;\">\n                                ")
+    ; __append("\"\r\n                                       placeholder=\"&mdash;\">\r\n                                ")
     ;  // Concurrency token for the no-JS form post. 
 
-    ; __append("\n                                <input type=\"hidden\" name=\"stamp[")
+    ; __append("\r\n                                <input type=\"hidden\" name=\"stamp[")
     ; __append(escapeFn( sid ))
     ; __append("]\" value=\"")
     ; __append(escapeFn( r.stamp ?? '' ))
-    ; __append("\">\n                            </td>\n                            <td class=\"gb-td gb-td-desc\"><span class=\"gb-desc\">")
+    ; __append("\">\r\n                            </td>\r\n                            <td class=\"gb-td gb-td-desc\"><span class=\"gb-desc\">")
     ; __append(escapeFn( String(r.descriptor ?? '') ))
-    ; __append("</span></td>\n                            <td class=\"gb-td gb-td-result\"><span class=\"gb-result\">")
+    ; __append("</span></td>\r\n                            <td class=\"gb-td gb-td-result\"><span class=\"gb-result\">")
     ; __append( h.rc_result(r.passed, r.grade !== null && r.grade !== undefined) )
-    ; __append("</span></td>\n                        </tr>\n                    ")
+    ; __append("</span></td>\r\n                        </tr>\r\n                    ")
     ;  }); 
-    ; __append("\n                        <tr class=\"gb-foot-row\">\n                            <td class=\"gb-td gb-td-num\">&mdash;</td>\n                            <td class=\"gb-td gb-td-name\">Class average</td>\n                            <td class=\"gb-td gb-td-grade\">\n                                <strong id=\"gbAvgCell\">")
+    ; __append("\r\n                        <tr class=\"gb-foot-row\">\r\n                            <td class=\"gb-td gb-td-num\">&mdash;</td>\r\n                            <td class=\"gb-td gb-td-name\">Class average</td>\r\n                            <td class=\"gb-td gb-td-grade\">\r\n                                <strong id=\"gbAvgCell\">")
     ; __append( (averages.tg === null || averages.tg === undefined) ? '&mdash;' : h.esc(h.trim_num(averages.tg)) )
-    ; __append("</strong>\n                            </td>\n                            <td class=\"gb-td gb-td-desc\"><span class=\"gb-desc\" id=\"gbAvgDesc\">")
+    ; __append("</strong>\r\n                            </td>\r\n                            <td class=\"gb-td gb-td-desc\"><span class=\"gb-desc\" id=\"gbAvgDesc\">")
     ; __append(escapeFn( String(progress.descriptor ?? '') ))
-    ; __append("</span></td>\n                            <td class=\"gb-td gb-td-result\"><span class=\"gb-desc\">")
+    ; __append("</span></td>\r\n                            <td class=\"gb-td gb-td-result\"><span class=\"gb-desc\">")
     ; __append(escapeFn( Number(averages.n) ))
-    ; __append(" graded</span></td>\n                        </tr>\n                    </tbody>\n                </table>\n            </div>\n\n            <div class=\"gb-save-bar\">\n                <span class=\"gb-save-status\" id=\"gbSaveStatus\" role=\"status\" aria-live=\"polite\"></span>\n                ")
+    ; __append(" graded</span></td>\r\n                        </tr>\r\n                    </tbody>\r\n                </table>\r\n            </div>\r\n\r\n            <div class=\"gb-save-bar\">\r\n                <span class=\"gb-save-status\" id=\"gbSaveStatus\" role=\"status\" aria-live=\"polite\"></span>\r\n                ")
     ;  if (!progress.published) { 
-    ; __append("\n                    ")
+    ; __append("\r\n                    ")
     ;  // Always rendered (hidden when incomplete) so the JS can
                        // reveal it the moment the last student is graded,
                        // without a reload. The server still gates the POST. 
 
-    ; __append("\n                    <button type=\"submit\" class=\"btn btn-accent")
+    ; __append("\r\n                    <button type=\"submit\" class=\"btn btn-accent")
     ; __append(escapeFn( progress.complete ? '' : ' ms-auto' ))
-    ; __append("\"\n                            form=\"gbPublishForm\"")
+    ; __append("\"\r\n                            form=\"gbPublishForm\"")
     ; __append(escapeFn( progress.complete ? '' : ' hidden' ))
-    ; __append(">\n                        Release ")
+    ; __append(">\r\n                        Release ")
     ; __append(escapeFn( term_label ))
-    ; __append(" to students\n                    </button>\n                ")
+    ; __append(" to students\r\n                    </button>\r\n                ")
     ;  } 
-    ; __append("\n                <button type=\"submit\" class=\"btn btn-brand")
+    ; __append("\r\n                <button type=\"submit\" class=\"btn btn-brand")
     ; __append(escapeFn( (!progress.published && progress.complete) ? '' : ' ms-auto' ))
-    ; __append("\">Save</button>\n            </div>\n        </form>\n\n        ")
+    ; __append("\">Save</button>\r\n            </div>\r\n        </form>\r\n\r\n        ")
     ;  // Kept OUTSIDE #gradebookForm: nesting a <form> inside another is
            // invalid HTML and browsers silently drop the inner one, which
            // breaks the enclosing Save button. The button reaches it via form="". 
 
-    ; __append("\n        <form method=\"POST\" id=\"gbPublishForm\" class=\"d-none\">\n            ")
+    ; __append("\r\n        <form method=\"POST\" id=\"gbPublishForm\" class=\"d-none\">\r\n            ")
     ; __append( csrf_field )
-    ; __append("\n            <input type=\"hidden\" name=\"action\" value=\"publish_term\">\n            <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n            <input type=\"hidden\" name=\"action\" value=\"publish_term\">\r\n            <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n            <input type=\"hidden\" name=\"term_id\" value=\"")
+    ; __append("\">\r\n            <input type=\"hidden\" name=\"term_id\" value=\"")
     ; __append(escapeFn( term_id ))
-    ; __append("\">\n        </form>\n    ")
+    ; __append("\">\r\n        </form>\r\n    ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  } 
-    ; __append("\n</div>\n\n")
+    ; __append("\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -2320,85 +2559,83 @@ module.exports = {
   passing_mark = __locals.passing_mark,
   terms = __locals.terms,
   t = __locals.t;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: 'settings', unread: 0, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (!cls) { 
-    ; __append("\n        <div class=\"alert alert-danger\">Class not found.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-danger\">Class not found.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"page-header\">\n        <div>\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=class&id=")
+    ; __append("\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\">&larr; Back to Class</a>\n            <h4 class=\"page-title\">Settings: ")
+    ; __append("\">&larr; Back to Class</a>\r\n            <h4 class=\"page-title\">Settings: ")
     ; __append(escapeFn( cls.subject ))
-    ; __append("</h4>\n            <p class=\"page-subtitle\">")
+    ; __append("</h4>\r\n            <p class=\"page-subtitle\">")
     ; __append(escapeFn( cls.section ))
-    ; __append("</p>\n        </div>\n    </div>\n\n    <div class=\"row g-3\">\n        <div class=\"col-md-6\">\n            <div class=\"card shadow-sm\">\n                <div class=\"card-header fw-semibold\">Class Information</div>\n                <div class=\"card-body\">\n                    <form method=\"POST\">\n                        <input type=\"hidden\" name=\"action\" value=\"update_class\">\n                        <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("</p>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row g-3\">\r\n        <div class=\"col-md-6\">\r\n            <div class=\"card shadow-sm\">\r\n                <div class=\"card-header fw-semibold\">Class Information</div>\r\n                <div class=\"card-body\">\r\n                    <form method=\"POST\">\r\n                        <input type=\"hidden\" name=\"action\" value=\"update_class\">\r\n                        <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Subject</label><input type=\"text\" name=\"subject\" class=\"form-control\" value=\"")
+    ; __append("\">\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Subject</label><input type=\"text\" name=\"subject\" class=\"form-control\" value=\"")
     ; __append(escapeFn( cls.subject ))
-    ; __append("\"></div>\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Section</label><input type=\"text\" name=\"section\" class=\"form-control\" value=\"")
+    ; __append("\"></div>\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Section</label><input type=\"text\" name=\"section\" class=\"form-control\" value=\"")
     ; __append(escapeFn( cls.section ))
-    ; __append("\"></div>\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">School Year</label><input type=\"text\" name=\"school_year\" class=\"form-control\" value=\"")
+    ; __append("\"></div>\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">School Year</label><input type=\"text\" name=\"school_year\" class=\"form-control\" value=\"")
     ; __append(escapeFn( cls.school_year ))
-    ; __append("\"></div>\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Description</label><textarea name=\"description\" class=\"form-control\" rows=\"2\">")
+    ; __append("\"></div>\r\n                        <div class=\"mb-2\"><label class=\"small fw-semibold\">Description</label><textarea name=\"description\" class=\"form-control\" rows=\"2\">")
     ; __append(escapeFn( cls.description ?? '' ))
-    ; __append("</textarea></div>\n                        <div class=\"form-check mb-2\">\n                            <input class=\"form-check-input\" type=\"checkbox\" name=\"is_advisory\" id=\"isAdvisory\" value=\"1\" ")
-    ; __append(escapeFn( Number(cls.is_advisory || 0) !== 0 ? 'checked' : '' ))
-    ; __append(">\n                            <label class=\"form-check-label small\" for=\"isAdvisory\">\n                                This is my <strong>advisory class</strong>\n                            </label>\n                            <small class=\"text-muted d-block\">The advisory class's teacher is the section adviser - the only one who can generate the students' SF9 report cards. The admin panel can also reassign this.</small>\n                        </div>\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand\">Update</button>\n                    </form>\n                </div>\n            </div>\n        </div>\n        <div class=\"col-md-6\">\n            <div class=\"card shadow-sm\">\n                <div class=\"card-header fw-semibold\">Join Code</div>\n                <div class=\"card-body\">\n                    <p class=\"mb-1\">Current code: <strong>")
+    ; __append("</textarea></div>\r\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand\">Update</button>\r\n                    </form>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div class=\"col-md-6\">\r\n            <div class=\"card shadow-sm\">\r\n                <div class=\"card-header fw-semibold\">Join Code</div>\r\n                <div class=\"card-body\">\r\n                    <p class=\"mb-1\">Current code: <strong>")
     ; __append( cls.join_code ? h.esc(cls.join_code) : '<span class="text-muted">Disabled</span>' )
-    ; __append("</strong></p>\n                    <div class=\"d-flex gap-1\">\n                        <form method=\"POST\"><input type=\"hidden\" name=\"action\" value=\"new_code\"><input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("</strong></p>\r\n                    <div class=\"d-flex gap-1\">\r\n                        <form method=\"POST\"><input type=\"hidden\" name=\"action\" value=\"new_code\"><input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Generate New</button></form>\n                        ")
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-primary\">Generate New</button></form>\r\n                        ")
     ;  if (cls.join_code) { 
-    ; __append("\n                            <form method=\"POST\"><input type=\"hidden\" name=\"action\" value=\"disable_join\"><input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n                            <form method=\"POST\"><input type=\"hidden\" name=\"action\" value=\"disable_join\"><input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-warning\">Disable</button></form>\n                        ")
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-warning\">Disable</button></form>\r\n                        ")
     ;  } 
-    ; __append("\n                    </div>\n                </div>\n            </div>\n\n            <div class=\"card shadow-sm mt-3\">\n                <div class=\"card-header fw-semibold\">Grading Scale</div>\n                <div class=\"card-body\">\n                    <p class=\"small text-muted mb-2\">\n                        Grades are entered directly and labelled using the DepEd Order No. 015,\n                        s. 2026 reporting scale.\n                    </p>\n                    <table class=\"table table-sm mb-0 gb-scale-table\">\n                        <tbody>\n                        ")
+    ; __append("\r\n                    </div>\r\n                </div>\r\n            </div>\r\n\r\n            <div class=\"card shadow-sm mt-3\">\r\n                <div class=\"card-header fw-semibold\">Grading Scale</div>\r\n                <div class=\"card-body\">\r\n                    <p class=\"small text-muted mb-2\">\r\n                        Grades are entered directly and labelled using the DepEd Order No. 015,\r\n                        s. 2026 reporting scale.\r\n                    </p>\r\n                    <table class=\"table table-sm mb-0 gb-scale-table\">\r\n                        <tbody>\r\n                        ")
     ;  bands.forEach((b) => { 
-    ; __append("\n                            <tr>\n                                <td class=\"gb-scale-range\">")
+    ; __append("\r\n                            <tr>\r\n                                <td class=\"gb-scale-range\">")
     ; __append(escapeFn( h.trim_num(b.min_grade) ))
     ; __append("&ndash;")
     ; __append(escapeFn( h.trim_num(b.max_grade) ))
-    ; __append("</td>\n                                <td>")
+    ; __append("</td>\r\n                                <td>")
     ; __append(escapeFn( b.label_en ))
-    ; __append("</td>\n                                <td class=\"text-muted small\">")
+    ; __append("</td>\r\n                                <td class=\"text-muted small\">")
     ; __append(escapeFn( b.label_fil ?? '' ))
-    ; __append("</td>\n                            </tr>\n                        ")
+    ; __append("</td>\r\n                            </tr>\r\n                        ")
     ;  }); 
-    ; __append("\n                        </tbody>\n                    </table>\n                    <p class=\"small text-muted mb-0 mt-2\">\n                        Passing mark: <strong>")
+    ; __append("\r\n                        </tbody>\r\n                    </table>\r\n                    <p class=\"small text-muted mb-0 mt-2\">\r\n                        Passing mark: <strong>")
     ; __append(escapeFn( Math.trunc(Number(passing_mark)) ))
-    ; __append("</strong>\n                    </p>\n                </div>\n            </div>\n\n            <div class=\"card shadow-sm mt-3\">\n                <div class=\"card-header fw-semibold\">Active Term</div>\n                <div class=\"card-body\">\n                    <form method=\"POST\">\n                        <input type=\"hidden\" name=\"action\" value=\"set_term\">\n                        <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("</strong>\r\n                    </p>\r\n                </div>\r\n            </div>\r\n\r\n            <div class=\"card shadow-sm mt-3\">\r\n                <div class=\"card-header fw-semibold\">Active Term</div>\r\n                <div class=\"card-body\">\r\n                    <form method=\"POST\">\r\n                        <input type=\"hidden\" name=\"action\" value=\"set_term\">\r\n                        <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                        <div class=\"mb-2\">\n                            <select name=\"term_id\" class=\"form-select\">\n                                <option value=\"\">None</option>\n                                ")
+    ; __append("\">\r\n                        <div class=\"mb-2\">\r\n                            <select name=\"term_id\" class=\"form-select\">\r\n                                <option value=\"\">None</option>\r\n                                ")
     ;  terms.forEach((t) => { 
-    ; __append("\n                                    <option value=\"")
+    ; __append("\r\n                                    <option value=\"")
     ; __append(escapeFn( Number(t.id) ))
     ; __append("\" ")
     ; __append(escapeFn( Number(cls.current_term_id) === Number(t.id) ? 'selected' : '' ))
     ; __append(">")
     ; __append(escapeFn( t.label ))
-    ; __append("</option>\n                                ")
+    ; __append("</option>\r\n                                ")
     ;  }); 
-    ; __append("\n                            </select>\n                        </div>\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand\">Set Active Term</button>\n                    </form>\n                </div>\n            </div>\n\n            <div class=\"card shadow-sm mt-3 border-danger\">\n                <div class=\"card-header fw-semibold text-danger\">Danger Zone</div>\n                <div class=\"card-body\">\n                    <form method=\"POST\" style=\"display:inline;\"><input type=\"hidden\" name=\"action\" value=\"archive_class\"><input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n                            </select>\r\n                        </div>\r\n                        <button type=\"submit\" class=\"btn btn-sm btn-brand\">Set Active Term</button>\r\n                    </form>\r\n                </div>\r\n            </div>\r\n\r\n            <div class=\"card shadow-sm mt-3 border-danger\">\r\n                <div class=\"card-header fw-semibold text-danger\">Danger Zone</div>\r\n                <div class=\"card-body\">\r\n                    <form method=\"POST\" style=\"display:inline;\"><input type=\"hidden\" name=\"action\" value=\"archive_class\"><input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-warning\" onclick=\"return confirm('Archive this class?')\">Archive</button></form>\n                    <form method=\"POST\" style=\"display:inline;\"><input type=\"hidden\" name=\"action\" value=\"delete_class\"><input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-warning\" onclick=\"return confirm('Archive this class?')\">Archive</button></form>\r\n                    <form method=\"POST\" style=\"display:inline;\"><input type=\"hidden\" name=\"action\" value=\"delete_class\"><input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-danger\" onclick=\"return confirm('DELETE this class permanently? This cannot be undone.')\">Delete</button></form>\n                </div>\n            </div>\n        </div>\n    </div>\n    ")
+    ; __append("\"><button type=\"submit\" class=\"btn btn-sm btn-outline-danger\" onclick=\"return confirm('DELETE this class permanently? This cannot be undone.')\">Delete</button></form>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    ")
     ;  } 
-    ; __append("\n</div>\n\n")
+    ; __append("\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -2419,59 +2656,59 @@ module.exports = {
   roster = __locals.roster,
   s = __locals.s,
   csrf_field = __locals.csrf_field;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: 'sf9', unread: 0, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (!cls) { 
-    ; __append("\n        <div class=\"alert alert-danger\">Class not found.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-danger\">Class not found.</div>\r\n    ")
     ;  } else if (error === 'advisory') { 
-    ; __append("\n        <div class=\"alert alert-danger\">SF9 report cards are generated by the section adviser only. This is not your advisory class.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-danger\">SF9 report cards are generated by the section adviser only. This is not your advisory class.</div>\r\n    ")
     ;  } else if (error === 'no_year') { 
-    ; __append("\n        <div class=\"alert alert-warning\">Link this class to an academic year first (Settings) to print SF9s.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-warning\">Link this class to an academic year first (Settings) to print SF9s.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"page-header\">\n        <div>\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=grades&id=")
+    ; __append("\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=grades&id=")
     ; __append(escapeFn( class_id ))
-    ; __append("\">&larr; Back to Grades</a>\n            <h4 class=\"page-title\">SF9 Report Cards</h4>\n            <p class=\"page-subtitle\">")
+    ; __append("\">&larr; Back to Grades</a>\r\n            <h4 class=\"page-title\">SF9 Report Cards</h4>\r\n            <p class=\"page-subtitle\">")
     ; __append(escapeFn( cls.subject ))
     ; __append(" &middot; ")
     ; __append(escapeFn( cls.section ))
     ; __append(" &middot; SY ")
     ; __append(escapeFn( cls.year_label ?? '' ))
-    ; __append("</p>\n        </div>\n    </div>\n    <div class=\"alert alert-info small\">\n        Each download fills the official SF9 template with the student's <strong>released</strong> Term Grades,\n        final grade per subject, remarks and the general average - ready to print. Unreleased terms stay blank.\n    </div>\n\n    ")
+    ; __append("</p>\r\n        </div>\r\n    </div>\r\n    <div class=\"alert alert-info small\">\r\n        Each download fills the official SF9 template with the student's <strong>released</strong> Term Grades,\r\n        final grade per subject, remarks and the general average - ready to print. Unreleased terms stay blank.\r\n    </div>\r\n\r\n    ")
     ;  if (!roster.length) { 
-    ; __append("\n        <div class=\"alert alert-info\">No students enrolled.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-info\">No students enrolled.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n        <div class=\"card shadow-sm\">\n            <div class=\"table-responsive\">\n                <table class=\"table table-hover align-middle mb-0\">\n                    <thead><tr><th>Student No.</th><th>Name</th><th class=\"text-end\">SF9</th></tr></thead>\n                    <tbody>\n                    ")
+    ; __append("\r\n        <div class=\"card shadow-sm\">\r\n            <div class=\"table-responsive\">\r\n                <table class=\"table table-hover align-middle mb-0\">\r\n                    <thead><tr><th>Student No.</th><th>Name</th><th class=\"text-end\">SF9</th></tr></thead>\r\n                    <tbody>\r\n                    ")
     ;  roster.forEach((s) => { 
-    ; __append("\n                        <tr>\n                            <td>")
+    ; __append("\r\n                        <tr>\r\n                            <td>")
     ; __append(escapeFn( s.student_number ))
-    ; __append("</td>\n                            <td>")
+    ; __append("</td>\r\n                            <td>")
     ; __append(escapeFn( s.full_name ))
-    ; __append("</td>\n                            <td class=\"text-end\">\n                                <form method=\"POST\" class=\"d-inline\">\n                                    ")
+    ; __append("</td>\r\n                            <td class=\"text-end\">\r\n                                <form method=\"POST\" class=\"d-inline\">\r\n                                    ")
     ; __append( csrf_field )
-    ; __append("\n                                    <input type=\"hidden\" name=\"action\" value=\"export_sf9\">\n                                    <input type=\"hidden\" name=\"class_id\" value=\"")
+    ; __append("\r\n                                    <input type=\"hidden\" name=\"action\" value=\"export_sf9\">\r\n                                    <input type=\"hidden\" name=\"class_id\" value=\"")
     ; __append(escapeFn( class_id ))
-    ; __append("\">\n                                    <input type=\"hidden\" name=\"student_id\" value=\"")
+    ; __append("\">\r\n                                    <input type=\"hidden\" name=\"student_id\" value=\"")
     ; __append(escapeFn( Number(s.id) ))
-    ; __append("\">\n                                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Download SF9</button>\n                                </form>\n                            </td>\n                        </tr>\n                    ")
+    ; __append("\">\r\n                                    <button type=\"submit\" class=\"btn btn-sm btn-brand\">Download SF9</button>\r\n                                </form>\r\n                            </td>\r\n                        </tr>\r\n                    ")
     ;  }); 
-    ; __append("\n                    </tbody>\n                </table>\n            </div>\n        </div>\n    ")
+    ; __append("\r\n                    </tbody>\r\n                </table>\r\n            </div>\r\n        </div>\r\n    ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  } 
-    ; __append("\n</div>\n\n")
+    ; __append("\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },
@@ -2492,49 +2729,49 @@ module.exports = {
   sub = __locals.sub,
   missing = __locals.missing,
   m = __locals.m;
-    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    ")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    ")
     ; __append( include('../partials/app_head', { title: 'School Portal' }) )
-    ; __append("\n</head>\n<body>\n\n")
+    ; __append("\r\n</head>\r\n<body>\r\n\r\n")
     ; __append( include('../partials/navbar', { page: 'submissions', unread: 0, chip_role: chip_role, chip_ini: chip_ini }) )
-    ; __append("\n\n<div class=\"container mt-4\">\n    ")
+    ; __append("\r\n\r\n<div class=\"container mt-4\">\r\n    ")
     ;  if (flash) { 
-    ; __append("\n        <div class=\"alert alert-")
+    ; __append("\r\n        <div class=\"alert alert-")
     ; __append(escapeFn( flash_type ))
     ; __append(" alert-dismissible fade show\" role=\"alert\">")
     ; __append(escapeFn( flash ))
-    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\n    ")
+    ; __append("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button></div>\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (!assign) { 
-    ; __append("\n        <div class=\"alert alert-danger\">Assignment not found.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-danger\">Assignment not found.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"page-header\">\n        <div>\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=class&id=")
+    ; __append("\r\n    <div class=\"page-header\">\r\n        <div>\r\n            <a class=\"small d-inline-block mb-1\" href=\"dashboard.php?page=class&id=")
     ; __append(escapeFn( Number(assign.class_id) ))
-    ; __append("&tab=assignments\">&larr; Back to Assignments</a>\n            <h4 class=\"page-title\">")
+    ; __append("&tab=assignments\">&larr; Back to Assignments</a>\r\n            <h4 class=\"page-title\">")
     ; __append(escapeFn( assign.title ))
-    ; __append("</h4>\n            <p class=\"page-subtitle\">")
+    ; __append("</h4>\r\n            <p class=\"page-subtitle\">")
     ; __append(escapeFn( assign.subject ))
     ; __append(" &middot; ")
     ; __append(escapeFn( assign.section ))
     ;  if (Number(assign.requires_file || 0) !== 0) { 
     ; __append(" &middot; File submission required")
     ;  } 
-    ; __append("</p>\n        </div>\n        <div class=\"d-flex gap-2\">\n            <form method=\"POST\" style=\"display:inline;\">\n                <input type=\"hidden\" name=\"action\" value=\"download_all_submissions\">\n                <input type=\"hidden\" name=\"assignment_id\" value=\"")
+    ; __append("</p>\r\n        </div>\r\n        <div class=\"d-flex gap-2\">\r\n            <form method=\"POST\" style=\"display:inline;\">\r\n                <input type=\"hidden\" name=\"action\" value=\"download_all_submissions\">\r\n                <input type=\"hidden\" name=\"assignment_id\" value=\"")
     ; __append(escapeFn( assignment_id ))
-    ; __append("\">\n                <button type=\"submit\" class=\"btn btn-sm btn-outline-success\">Download all (.zip)</button>\n            </form>\n        </div>\n    </div>\n\n    ")
+    ; __append("\">\r\n                <button type=\"submit\" class=\"btn btn-sm btn-outline-success\">Download all (.zip)</button>\r\n            </form>\r\n        </div>\r\n    </div>\r\n\r\n    ")
     ;  if (!subs.length) { 
-    ; __append("\n        <div class=\"alert alert-info\">No submissions yet.</div>\n    ")
+    ; __append("\r\n        <div class=\"alert alert-info\">No submissions yet.</div>\r\n    ")
     ;  } else { 
-    ; __append("\n    <div class=\"table-responsive\">\n        <table class=\"table table-hover\">\n            <thead><tr><th>Student</th><th>Submitted</th><th>File</th><th>Score</th><th>Feedback</th><th></th></tr></thead>\n            <tbody>\n            ")
+    ; __append("\r\n    <div class=\"table-responsive\">\r\n        <table class=\"table table-hover\">\r\n            <thead><tr><th>Student</th><th>Submitted</th><th>File</th><th>Score</th><th>Feedback</th><th></th></tr></thead>\r\n            <tbody>\r\n            ")
     ;  subs.forEach((sub) => { const form_id = 'gradeform_' + Number(sub.id); 
-    ; __append("\n                <tr>\n                    <td>")
+    ; __append("\r\n                <tr>\r\n                    <td>")
     ; __append(escapeFn( sub.full_name ))
     ;  if (Number(sub.is_late || 0) !== 0) { 
     ; __append(" <span class=\"badge bg-warning text-dark\">Late</span>")
     ;  } 
-    ; __append("</td>\n                    <td><small>")
+    ; __append("</td>\r\n                    <td><small>")
     ; __append( sub.submitted_at )
-    ; __append("</small></td>\n                    <td>")
+    ; __append("</small></td>\r\n                    <td>")
     ;  if (sub.file_url) { 
     ; __append("<a href=\"download.php?f=")
     ; __append(escapeFn( encodeURIComponent(sub.file_url) ))
@@ -2544,45 +2781,45 @@ module.exports = {
     ;  } else { 
     ; __append("<span class=\"text-muted small\">No file</span>")
     ;  } 
-    ; __append("</td>\n                    <td><input type=\"number\" step=\"0.01\" name=\"score\" form=\"")
+    ; __append("</td>\r\n                    <td><input type=\"number\" step=\"0.01\" name=\"score\" form=\"")
     ; __append(escapeFn( form_id ))
     ; __append("\" class=\"form-control form-control-sm\" style=\"width:70px;\" value=\"")
     ; __append(escapeFn( sub.score ?? '' ))
-    ; __append("\"></td>\n                    <td><input type=\"text\" name=\"feedback\" form=\"")
+    ; __append("\"></td>\r\n                    <td><input type=\"text\" name=\"feedback\" form=\"")
     ; __append(escapeFn( form_id ))
     ; __append("\" class=\"form-control form-control-sm\" style=\"width:150px;\" value=\"")
     ; __append(escapeFn( sub.feedback ?? '' ))
-    ; __append("\"></td>\n                    <td><button type=\"submit\" form=\"")
+    ; __append("\"></td>\r\n                    <td><button type=\"submit\" form=\"")
     ; __append(escapeFn( form_id ))
-    ; __append("\" class=\"btn btn-sm btn-success\">Grade</button></td>\n                </tr>\n            ")
+    ; __append("\" class=\"btn btn-sm btn-success\">Grade</button></td>\r\n                </tr>\r\n            ")
     ;  }); 
-    ; __append("\n            </tbody>\n        </table>\n    </div>\n    ")
+    ; __append("\r\n            </tbody>\r\n        </table>\r\n    </div>\r\n    ")
     ;  subs.forEach((sub) => { 
-    ; __append("\n        <form method=\"POST\" id=\"gradeform_")
+    ; __append("\r\n        <form method=\"POST\" id=\"gradeform_")
     ; __append(escapeFn( Number(sub.id) ))
-    ; __append("\" class=\"d-none\">\n            <input type=\"hidden\" name=\"action\" value=\"grade_submission\">\n            <input type=\"hidden\" name=\"submission_id\" value=\"")
+    ; __append("\" class=\"d-none\">\r\n            <input type=\"hidden\" name=\"action\" value=\"grade_submission\">\r\n            <input type=\"hidden\" name=\"submission_id\" value=\"")
     ; __append(escapeFn( Number(sub.id) ))
-    ; __append("\">\n        </form>\n    ")
+    ; __append("\">\r\n        </form>\r\n    ")
     ;  }); 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  } 
-    ; __append("\n\n    ")
+    ; __append("\r\n\r\n    ")
     ;  if (typeof missing !== 'undefined' && missing && missing.length) { 
-    ; __append("\n        <div class=\"card mt-3\"><div class=\"card-header\">Not yet submitted (")
+    ; __append("\r\n        <div class=\"card mt-3\"><div class=\"card-header\">Not yet submitted (")
     ; __append(escapeFn( missing.length ))
-    ; __append(")</div><div class=\"card-body py-2\">\n        ")
+    ; __append(")</div><div class=\"card-body py-2\">\r\n        ")
     ;  missing.forEach((m) => { 
-    ; __append("\n            <span class=\"badge bg-light text-dark border me-1 mb-1\">")
+    ; __append("\r\n            <span class=\"badge bg-light text-dark border me-1 mb-1\">")
     ; __append(escapeFn( m.full_name ))
-    ; __append("</span>\n        ")
+    ; __append("</span>\r\n        ")
     ;  }); 
-    ; __append("\n        </div></div>\n    ")
+    ; __append("\r\n        </div></div>\r\n    ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  } 
-    ; __append("\n</div>\n\n")
+    ; __append("\r\n</div>\r\n\r\n")
     ; __append( include('../partials/footer') )
-    ; __append("\n</body>\n</html>\n")
+    ; __append("\r\n</body>\r\n</html>\r\n")
 
   return __output;
 },

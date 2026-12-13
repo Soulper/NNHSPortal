@@ -14,7 +14,7 @@ const multer = require('multer');
 const { all, get, run, client } = require('../db');
 const {
     require_admin, current_user_id, is_admin_user, current_role,
-    csrf_ok, flash, audit, setting, set_setting, today,
+    csrf_ok, flash, audit, notify, setting, set_setting, today,
 } = require('../config');
 const { PASSING_MARK, TERM_GRADE_MIN, TERM_GRADE_MAX } = require('../grade-engine');
 const { save_upload } = require('../storage');
@@ -60,6 +60,15 @@ function page_ctx(ctx, slug, data = {}) {
 function php_int(v) {
     const n = Number(v);
     return Number.isFinite(n) ? Math.trunc(n) : 0;
+}
+
+// multer.any() fills req.files with an ARRAY of { fieldname, ... } — not an
+// object keyed by field name — so every CSV action resolves its file here.
+function csv_file_from(req) {
+    const files = req.files;
+    if (!files) return null;
+    if (Array.isArray(files)) return files.find((f) => f.fieldname === 'csv_file') || files[0] || null;
+    return files.csv_file || null;
 }
 
 // PHP's (float) cast: non-numeric input becomes 0, never NaN.
@@ -119,6 +128,145 @@ async function handle_admin_post(req, res) {
             await audit(client, req, 'reset_password', 'users', uid, null, 'password reset');
             flash(req, 'Password reset.');
         }
+        return res.redirect('/admin.php?page=users');
+    }
+
+    // ---- CREATE TEACHER (single) ----
+    if (action === 'user_create_teacher') {
+        const full_name = String((req.body && req.body.full_name) || '').trim();
+        const email = String((req.body && req.body.email) || '').trim();
+        const employee_number = String((req.body && req.body.employee_number) || '').trim();
+        const department = String((req.body && req.body.department) || '').trim();
+        const password = String((req.body && req.body.password) || '').trim();
+
+        const errors = [];
+        if (!full_name) errors.push('Full name required');
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Valid email required');
+        if (!employee_number) errors.push('Employee number required');
+        if (Number((await get('SELECT COUNT(*) AS n FROM users WHERE email=?', [email])).n) > 0) errors.push('Email already registered');
+        if (Number((await get('SELECT COUNT(*) AS n FROM teachers WHERE employee_number=?', [employee_number])).n) > 0) errors.push('Employee number already exists');
+        if (password && password.length < 8) errors.push('Password must be at least 8 characters');
+
+        if (errors.length) {
+            flash(req, errors.join('; '), 'danger');
+        } else {
+            const result = await create_teacher_account(client, employee_number, full_name, email, department, password);
+            await audit(client, req, 'create_teacher', 'users', result.user_id, null, full_name);
+            req.session.new_credentials = [{ email, password: password || result.password }];
+            flash(req, 'Teacher created: ' + email);
+        }
+        return res.redirect('/admin.php?page=users');
+    }
+
+    // ---- CREATE STUDENT (single) ----
+    if (action === 'user_create_student') {
+        const row = {
+            student_number: String((req.body && req.body.student_number) || '').trim(),
+            full_name: String((req.body && req.body.full_name) || '').trim(),
+            email: String((req.body && req.body.email) || '').trim(),
+            section: String((req.body && req.body.section) || '').trim(),
+            password: String((req.body && req.body.password) || '').trim(),
+        };
+        const active_year_id = await get_active_year_id(client);
+        const errs = await validate_student_row(client, row, active_year_id, {}, {});
+        if (errs.length) {
+            flash(req, errs.join('; '), 'danger');
+        } else {
+            const result = await create_student_account(client, row.student_number, row.full_name, row.email || null, row.section, row.password);
+            const enrolled = active_year_id ? await enroll_student_in_section(client, result.user_id, row.section, active_year_id) : 0;
+            await audit(client, req, 'create_student', 'users', result.user_id, null, row.full_name);
+            req.session.new_credentials = [{ email: result.email, password: result.password }];
+            flash(req, `Student created: ${row.full_name} (${row.student_number}). Enrolled in ${enrolled} class seat(s).` + (active_year_id ? '' : ' No active academic year — enrollment skipped.'));
+        }
+        return res.redirect('/admin.php?page=users');
+    }
+
+    // ---- APPROVE A PENDING ACCOUNT ----
+    if (action === 'user_approve') {
+        const uid = php_int(req.body && req.body.user_id);
+        const row = await get('SELECT status FROM users WHERE id=?', [uid]);
+        if (!row || String(row.status) !== 'pending') {
+            flash(req, 'Only pending accounts can be approved.', 'warning');
+        } else {
+            await run("UPDATE users SET status='active' WHERE id=?", [uid]);
+            await audit(client, req, 'approve_user', 'users', uid, 'pending', 'active');
+            await notify(client, uid, 'Your account has been approved. You can now sign in.', 'dashboard.php');
+            flash(req, 'Account approved.');
+        }
+        return res.redirect('/admin.php?page=users');
+    }
+
+    // ---- BULK CREATE STUDENTS (CSV) ----
+    if (action === 'user_bulk_create_students') {
+        const parsed = parse_enrollment_csv(csv_file_from(req));
+        if (parsed.error) { flash(req, parsed.error, 'danger'); return res.redirect('/admin.php?page=users'); }
+
+        const active_year_id = await get_active_year_id(client);
+        const seen_numbers = {}; const seen_emails = {};
+        const valid_rows = []; const all_errors = [];
+        for (let i = 0; i < parsed.rows.length; i++) {
+            const row = parsed.rows[i];
+            const errs = await validate_student_row(client, row, active_year_id, seen_numbers, seen_emails);
+            if (errs.length) all_errors.push('Line ' + (i + 1) + ': ' + errs.join(', '));
+            else {
+                seen_numbers[row.student_number] = true;
+                if (row.email) seen_emails[row.email] = true;
+                valid_rows.push(row);
+            }
+        }
+        if (all_errors.length && !valid_rows.length) {
+            flash(req, 'All rows have errors: ' + all_errors.slice(0, 5).join('; '), 'danger');
+            return res.redirect('/admin.php?page=users');
+        }
+
+        let created = 0, enrolled_total = 0; const credentials = [];
+        for (const row of valid_rows) {
+            const result = await create_student_account(client, row.student_number, row.full_name, row.email || null, row.section, row.password || '');
+            created++;
+            if (active_year_id) enrolled_total += await enroll_student_in_section(client, result.user_id, row.section, active_year_id);
+            credentials.push({ email: result.email, password: result.password });
+        }
+        await audit(client, req, 'bulk_create_students', 'users', null, null, created + ' students');
+        req.session.new_credentials = credentials.slice(0, 20);
+        let msg = `Created ${created} students, enrolled in ${enrolled_total} class seats.`;
+        if (created > 20) msg += ' Credentials shown for the first 20 only.';
+        flash(req, msg);
+        return res.redirect('/admin.php?page=users');
+    }
+
+    // ---- BULK CREATE TEACHERS (CSV) ----
+    if (action === 'user_bulk_create_teachers') {
+        const parsed = parse_enrollment_csv(csv_file_from(req));
+        if (parsed.error) { flash(req, parsed.error, 'danger'); return res.redirect('/admin.php?page=users'); }
+
+        const seen_numbers = {}; const seen_emails = {};
+        const valid_rows = []; const all_errors = [];
+        for (let i = 0; i < parsed.rows.length; i++) {
+            const row = parsed.rows[i];
+            const errs = await validate_teacher_row(client, row, seen_numbers, seen_emails);
+            if (errs.length) all_errors.push('Line ' + (i + 1) + ': ' + errs.join(', '));
+            else {
+                seen_numbers[row.employee_number] = true;
+                seen_emails[row.email] = true;
+                valid_rows.push(row);
+            }
+        }
+        if (all_errors.length && !valid_rows.length) {
+            flash(req, 'All rows have errors: ' + all_errors.slice(0, 5).join('; '), 'danger');
+            return res.redirect('/admin.php?page=users');
+        }
+
+        let created = 0; const credentials = [];
+        for (const row of valid_rows) {
+            const result = await create_teacher_account(client, row.employee_number, row.full_name, row.email, row.department || '', row.password || '');
+            created++;
+            credentials.push({ email: row.email, password: result.password });
+        }
+        await audit(client, req, 'bulk_create_teachers', 'users', null, null, created + ' teachers');
+        req.session.new_credentials = credentials.slice(0, 20);
+        let msg = `Created ${created} teachers.`;
+        if (created > 20) msg += ' Credentials shown for the first 20 only.';
+        flash(req, msg);
         return res.redirect('/admin.php?page=users');
     }
 
@@ -309,7 +457,7 @@ async function handle_admin_post(req, res) {
 
     // ---- ENROLLMENTS: CSV UPLOAD ----
     if (action === 'enroll_csv') {
-        const parsed = parse_enrollment_csv(req.files && req.files.csv_file);
+        const parsed = parse_enrollment_csv(csv_file_from(req));
         if (parsed.error) { flash(req, parsed.error, 'danger'); return res.redirect('/admin.php?page=enrollments'); }
 
         const active_year_id = await get_active_year_id(client);
@@ -340,12 +488,13 @@ async function handle_admin_post(req, res) {
             const result = await create_student_account(client, row.student_number, row.full_name, row.email || null, row.section, row.password || '');
             created++;
             enrolled_total += await enroll_student_in_section(client, result.user_id, row.section, active_year_id);
-            if (result.status === 'active') passwords.push(row.email + ' / ' + result.password);
+            if (result.status === 'active') passwords.push({ email: result.email, password: result.password });
         }
 
         await audit(client, req, 'enroll_csv', 'class_members', null, null, created + ' students, ' + enrolled_total + ' enrollments');
+        req.session.new_credentials = passwords.slice(0, 20);
         let msg = 'Created ' + created + ' students, enrolled in ' + enrolled_total + ' class seats.';
-        if (passwords.length) msg += ' Passwords (shown once):<br><code>' + passwords.slice(0, 20).join('</code><br><code>') + (created > 20 ? '</code><br><code>... and ' + (created - 20) + ' more' : '') + '</code>';
+        if (created > 20) msg += ' Credentials shown for the first 20 only.';
         flash(req, msg, 'success');
         return res.redirect('/admin.php?page=enrollments');
     }
@@ -393,7 +542,7 @@ async function handle_admin_post(req, res) {
 
     // ---- CLASSES: CSV UPLOAD ----
     if (action === 'classes_csv') {
-        const parsed = parse_enrollment_csv(req.files && req.files.csv_file);
+        const parsed = parse_enrollment_csv(csv_file_from(req));
         if (parsed.error) { flash(req, parsed.error, 'danger'); return res.redirect('/admin.php?page=classes'); }
 
         const active_year_id = await get_active_year_id(client);
@@ -538,6 +687,10 @@ async function admin_overview(req, res, ctx) {
 // ---- admin_users() ----
 async function admin_users(req, res, ctx) {
     const role_filter = String((req.query && req.query.role) ?? 'all');
+
+    // Credentials from the last create action are rendered once, then dropped.
+    const new_credentials = (req.session && req.session.new_credentials) || [];
+    if (req.session) delete req.session.new_credentials;
     // PHP interpolated $db->quote($role_filter) here; a bound parameter is the
     // same query shape with the escaping done properly.
     const where = role_filter !== 'all' ? 'WHERE role=?' : '';
@@ -546,7 +699,7 @@ async function admin_users(req, res, ctx) {
         + 'FROM users u LEFT JOIN teachers t ON t.user_id=u.id LEFT JOIN students s ON s.user_id=u.id '
         + where + ' ORDER BY u.id',
         role_filter !== 'all' ? [role_filter] : []);
-    res.render('admin/users.ejs', page_ctx(ctx, 'users', { role_filter, list }));
+    res.render('admin/users.ejs', page_ctx(ctx, 'users', { role_filter, list, new_credentials }));
 }
 
 // ---- admin_years() ----

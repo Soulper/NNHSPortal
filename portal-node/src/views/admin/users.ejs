@@ -11,17 +11,35 @@
         <div class="alert alert-<%= flash_type %> alert-dismissible fade show" role="alert"><%= flash %><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     <% } %>
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="page-title">User Management</h4>
-        <form method="GET" class="d-flex gap-1">
-            <input type="hidden" name="page" value="users">
-            <select name="role" class="form-select form-select-sm" onchange="this.form.submit()">
-                <option value="all" <%= role_filter=='all'?'selected':'' %>>All roles</option>
-                <option value="teacher" <%= role_filter=='teacher'?'selected':'' %>>Teachers</option>
-                <option value="student" <%= role_filter=='student'?'selected':'' %>>Students</option>
-            </select>
-        </form>
+    <% if (new_credentials && new_credentials.length) { %>
+        <div class="alert alert-success">
+            <div class="fw-semibold mb-2">New account credentials — shown once. Copy them now.</div>
+            <div class="table-responsive"><table class="table table-sm mb-0"><tbody>
+            <% for (const c of new_credentials) { %>
+                <tr><td class="text-nowrap"><code><%= c.email %></code></td><td class="text-nowrap"><code><%= c.password %></code></td></tr>
+            <% } %>
+            </tbody></table></div>
+        </div>
+    <% } %>
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="page-title mb-0">User Management</h4>
+        <div class="d-flex gap-2 flex-wrap">
+            <form method="GET" class="d-flex gap-1">
+                <input type="hidden" name="page" value="users">
+                <select name="role" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <option value="all" <%= role_filter=='all'?'selected':'' %>>All roles</option>
+                    <option value="teacher" <%= role_filter=='teacher'?'selected':'' %>>Teachers</option>
+                    <option value="student" <%= role_filter=='student'?'selected':'' %>>Students</option>
+                </select>
+            </form>
+            <button type="button" class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#createTeacherModal">Create Teacher</button>
+            <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#createStudentModal">Create Student</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bulkStudentsModal">Bulk Students (CSV)</button>
+            <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#bulkTeachersModal">Bulk Teachers (CSV)</button>
+        </div>
     </div>
+
     <% if (!list.length) { %>
         <div class="alert alert-info">No users found.</div>
     <% } else { %>
@@ -37,11 +55,15 @@
                     <td><span class="badge bg-<%= status_color %>"><%= u.status %></span></td>
                     <td><%- Number(u.is_admin) ? '<span class="badge bg-danger">Admin</span>' : '<span class="text-muted">-</span>' %></td>
                     <td class="text-nowrap">
-                        <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_admin"><input type="hidden" name="user_id" value="<%= u.id %>"><button type="submit" class="btn btn-sm btn-outline-dark"><%= Number(u.is_admin) ? 'Revoke Admin' : 'Make Admin' %></button></form>
-                        <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_status"><input type="hidden" name="user_id" value="<%= u.id %>"><button type="submit" class="btn btn-sm btn-outline-warning"><%= u.status == 'active' ? 'Disable' : 'Enable' %></button></form>
+                        <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_admin"><input type="hidden" name="user_id" value="<%= u.id %>"><input type="hidden" name="csrf_token" value="<%= csrf %>"><button type="submit" class="btn btn-sm btn-outline-dark"><%= Number(u.is_admin) ? 'Revoke Admin' : 'Make Admin' %></button></form>
+                        <% if (u.status === 'pending') { %>
+                            <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_approve"><input type="hidden" name="user_id" value="<%= u.id %>"><input type="hidden" name="csrf_token" value="<%= csrf %>"><button type="submit" class="btn btn-sm btn-outline-success">Approve</button></form>
+                        <% } else { %>
+                            <form method="POST" class="d-inline"><input type="hidden" name="action" value="user_toggle_status"><input type="hidden" name="user_id" value="<%= u.id %>"><input type="hidden" name="csrf_token" value="<%= csrf %>"><button type="submit" class="btn btn-sm btn-outline-warning"><%= u.status == 'active' ? 'Disable' : 'Enable' %></button></form>
+                        <% } %>
                         <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#resetModal<%= u.id %>">Reset Pass</button>
                         <div class="modal fade" id="resetModal<%= u.id %>"><div class="modal-dialog"><form method="POST" class="modal-content">
-                            <input type="hidden" name="action" value="user_reset_password"><input type="hidden" name="user_id" value="<%= u.id %>">
+                            <input type="hidden" name="action" value="user_reset_password"><input type="hidden" name="user_id" value="<%= u.id %>"><input type="hidden" name="csrf_token" value="<%= csrf %>">
                             <div class="modal-header"><h5 class="modal-title">Reset Password for <%= u.email %></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
                             <div class="modal-body"><label class="small fw-semibold">New Password (min 8 chars)</label><input type="text" name="new_password" class="form-control" required></div>
                             <div class="modal-footer"><button type="submit" class="btn btn-sm btn-brand">Reset</button></div>
@@ -53,6 +75,66 @@
         </table>
     </div>
     <% } %>
+
+    <!-- CREATE TEACHER MODAL -->
+    <div class="modal fade" id="createTeacherModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered"><form method="POST" class="modal-content">
+            <input type="hidden" name="action" value="user_create_teacher"><input type="hidden" name="csrf_token" value="<%= csrf %>">
+            <div class="modal-header"><h5 class="modal-title">Create Teacher</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <div class="mb-2"><label class="small fw-semibold">Full Name</label><input type="text" name="full_name" class="form-control" placeholder="Ana Reyes" required></div>
+                <div class="mb-2"><label class="small fw-semibold">Email</label><input type="email" name="email" class="form-control" placeholder="ana.reyes@school.edu" required></div>
+                <div class="mb-2"><label class="small fw-semibold">Employee Number</label><input type="text" name="employee_number" class="form-control" placeholder="TCH-056" required></div>
+                <div class="mb-2"><label class="small fw-semibold">Department</label><input type="text" name="department" class="form-control" placeholder="Mathematics"></div>
+                <div class="mb-2"><label class="small fw-semibold">Password (optional)</label><input type="text" name="password" class="form-control" placeholder="Leave blank to auto-generate"><div class="form-text">Auto-generates a secure 12-char password if left empty.</div></div>
+            </div>
+            <div class="modal-footer"><button type="submit" class="btn btn-sm btn-brand">Create Teacher</button></div>
+        </form></div>
+    </div>
+
+    <!-- CREATE STUDENT MODAL -->
+    <div class="modal fade" id="createStudentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered"><form method="POST" class="modal-content">
+            <input type="hidden" name="action" value="user_create_student"><input type="hidden" name="csrf_token" value="<%= csrf %>">
+            <div class="modal-header"><h5 class="modal-title">Create Student</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <div class="mb-2"><label class="small fw-semibold">Full Name</label><input type="text" name="full_name" class="form-control" placeholder="Juan Dela Cruz" required></div>
+                <div class="mb-2"><label class="small fw-semibold">Email</label><input type="email" name="email" class="form-control" placeholder="juan.dc@school.edu"><div class="form-text">Optional — leave blank to use the student number as the login.</div></div>
+                <div class="mb-2"><label class="small fw-semibold">Student Number</label><input type="text" name="student_number" class="form-control" placeholder="2027-00001" required></div>
+                <div class="mb-2"><label class="small fw-semibold">Section</label><input type="text" name="section" class="form-control" placeholder="G11-MATH-A26" required><div class="form-text">Must match a section with active classes in the current academic year for auto-enrollment.</div></div>
+                <div class="mb-2"><label class="small fw-semibold">Password (optional)</label><input type="text" name="password" class="form-control" placeholder="Leave blank to auto-generate"><div class="form-text">Auto-generates a secure 12-char password if left empty.</div></div>
+            </div>
+            <div class="modal-footer"><button type="submit" class="btn btn-sm btn-brand">Create Student</button></div>
+        </form></div>
+    </div>
+
+    <!-- BULK CREATE STUDENTS MODAL -->
+    <div class="modal fade" id="bulkStudentsModal" tabindex="-1">
+        <div class="modal-dialog"><form method="POST" enctype="multipart/form-data" class="modal-content">
+            <input type="hidden" name="action" value="user_bulk_create_students"><input type="hidden" name="csrf_token" value="<%= csrf %>">
+            <div class="modal-header"><h5 class="modal-title">Bulk Create Students (CSV)</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <p class="small text-muted mb-2">CSV columns: <code>student_number,full_name,email,section,password</code> (password optional)</p>
+                <div class="mb-2"><label class="small fw-semibold">Upload CSV</label><input type="file" name="csv_file" accept=".csv" class="form-control" required></div>
+                <div class="alert alert-info small">Creates accounts and auto-enrolls them in all active classes of their section for the current year.</div>
+            </div>
+            <div class="modal-footer"><button type="submit" class="btn btn-sm btn-brand">Create Students</button></div>
+        </form></div>
+    </div>
+
+    <!-- BULK CREATE TEACHERS MODAL -->
+    <div class="modal fade" id="bulkTeachersModal" tabindex="-1">
+        <div class="modal-dialog"><form method="POST" enctype="multipart/form-data" class="modal-content">
+            <input type="hidden" name="action" value="user_bulk_create_teachers"><input type="hidden" name="csrf_token" value="<%= csrf %>">
+            <div class="modal-header"><h5 class="modal-title">Bulk Create Teachers (CSV)</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <p class="small text-muted mb-2">CSV columns: <code>employee_number,full_name,email,department,password</code> (password optional)</p>
+                <div class="mb-2"><label class="small fw-semibold">Upload CSV</label><input type="file" name="csv_file" accept=".csv" class="form-control" required></div>
+                <div class="alert alert-info small">Creates teacher accounts only; teachers are assigned to classes separately.</div>
+            </div>
+            <div class="modal-footer"><button type="submit" class="btn btn-sm btn-brand">Create Teachers</button></div>
+        </form></div>
+    </div>
 
 </div>
 

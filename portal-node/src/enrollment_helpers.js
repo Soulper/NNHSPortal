@@ -8,7 +8,9 @@ const crypto = require('crypto');
 
 // Parse CSV upload (handles quoted fields, commas, newlines)
 function parse_enrollment_csv(file) {
-    if (!file || file.error !== 0) {
+    // multer omits `error` entirely on a successful upload; only a defined
+    // non-zero value means the upload failed.
+    if (!file || (file.error !== undefined && file.error !== 0)) {
         return { rows: [], error: 'No file uploaded or upload error.' };
     }
     if (file.size > 2 * 1024 * 1024) {
@@ -140,13 +142,17 @@ async function create_student_account(db, student_number, full_name, email, sect
     const regMode = await setting(client, 'registration_mode', 'open');
     const status = regMode === 'approval' ? 'pending' : 'active';
 
-    const r = await run('INSERT INTO users (role, email, password, status) VALUES (\'student\', ?, ?, ?)', [email || null, hashed, status]);
+    // users.email is NOT NULL UNIQUE; CSV rows may omit it. Derive a stable
+    // login from the (already checked unique) student number.
+    if (!email) email = String(student_number).replace(/[^A-Za-z0-9]/g, '').toLowerCase() + '@school.local';
+
+    const r = await run('INSERT INTO users (role, email, password, status) VALUES (\'student\', ?, ?, ?)', [email, hashed, status]);
     const user_id = Number(r.lastId);
 
     await run('INSERT INTO students (user_id, student_number, full_name, section) VALUES (?, ?, ?, ?)',
         [user_id, student_number, full_name, section]);
 
-    return { user_id, password: pwd, status };
+    return { user_id, password: pwd, status, email };
 }
 
 // Create teacher account (user + teacher profile)
