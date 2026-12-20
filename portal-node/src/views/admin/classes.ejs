@@ -43,7 +43,6 @@
                                     <th>Subject</th>
                                     <th>Sections (comma-separated)</th>
                                     <th>Teacher</th>
-                                    <th>Grading Policy</th>
                                     <th style="width:50px;"></th>
                                 </tr>
                             </thead>
@@ -60,14 +59,6 @@
                                             <% } %>
                                         </select>
                                     </td>
-                                    <td>
-                                        <select name="policy_name[]" class="form-select form-select-sm">
-                                            <option value="">(Auto from policy)</option>
-                                            <% for (const p of policies) { %>
-                                                <option value="<%= p.name %>"><%= p.name %></option>
-                                            <% } %>
-                                        </select>
-                                    </td>
                                     <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger remove-row" title="Remove"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></td>
                                 </tr>
                             </tbody>
@@ -77,7 +68,7 @@
                         <button type="button" id="addBuilderRow" class="btn btn-sm btn-outline-primary">+ Add Row</button>
                         <button type="submit" class="btn btn-sm btn-brand ms-auto">Create Classes</button>
                     </div>
-                    <div class="form-text mt-2">Creates one class per section. Auto-creates grade categories from policy. Auto-enrolls all students in that section.</div>
+                    <div class="form-text mt-2">Creates one class per section. Auto-enrolls all students in that section.</div>
                 </form>
             </div>
         </div>
@@ -93,7 +84,7 @@
                         <div class="col"><label class="small fw-semibold">CSV File</label><input type="file" name="csv_file" accept=".csv" class="form-control form-control-sm" required></div>
                         <div class="col-auto"><button type="submit" class="btn btn-sm btn-brand">Upload & Create</button></div>
                     </div>
-                    <div class="form-text">Columns: <code>subject,sections,teacher_email,policy_name</code> — sections comma-separated (e.g. "G11-A,G11-B"). Policy name must match exactly.</div>
+                    <div class="form-text">Columns: <code>subject,sections,teacher_email</code> — sections comma-separated (e.g. "G11-A,G11-B").</div>
                 </form>
             </div>
         </div>
@@ -107,14 +98,13 @@
                 <% } else { %>
                     <div class="table-responsive">
                         <table class="table table-sm table-hover mb-0">
-                            <thead><tr><th>Subject</th><th>Section</th><th>Teacher</th><th>Policy</th><th>Join Code</th><th>Students</th><th></th></tr></thead>
+                            <thead><tr><th>Subject</th><th>Section</th><th>Teacher</th><th>Join Code</th><th>Students</th><th></th></tr></thead>
                             <tbody>
                             <% for (const c of existing) { %>
                                 <tr>
                                     <td><%= c.subject %></td>
                                     <td><%= c.section %></td>
                                     <td><%= c.teacher_name ?? '—' %></td>
-                                    <td><%= c.policy_name ?? 'Standard' %></td>
                                     <td><code><%= c.join_code ?? '-' %></code></td>
                                     <td><%= c.student_count ?? 0 %></td>
                                     <td class="text-nowrap">

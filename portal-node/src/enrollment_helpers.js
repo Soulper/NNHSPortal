@@ -193,10 +193,16 @@ async function get_active_year_id(db) {
     return row ? Number(row.id) : 0;
 }
 
-// Find policy ID by name
+// Find policy ID by name. The legacy grading_policies table is removed by the
+// current schema migration, so this is kept only for backwards compatibility
+// and never throws when the table is gone.
 async function find_policy_id(db, policy_name) {
-    const row = await get('SELECT id FROM grading_policies WHERE name=? AND is_active=1', [policy_name]);
-    return row ? Number(row.id) : 0;
+    try {
+        const row = await get('SELECT id FROM grading_policies WHERE name=? AND is_active=1', [policy_name]);
+        return row ? Number(row.id) : 0;
+    } catch (_) {
+        return 0;
+    }
 }
 
 // Find teacher ID by email
@@ -239,7 +245,7 @@ function build_teacher_csv_template() {
 }
 
 function build_class_csv_template() {
-    return 'subject,sections,teacher_email,policy_name\nGeneral Mathematics,"G11-A,G11-B",ana.reyes@school.edu,"DO 015 SHS Academic Core"\nFilipino,"G11-A,G11-B",carlo.s@school.edu,"DO 015 SHS Academic Core"\n';
+    return 'subject,sections,teacher_email\nGeneral Mathematics,"G11-A,G11-B",ana.reyes@school.edu\nFilipino,"G11-A,G11-B",carlo.s@school.edu\n';
 }
 
 module.exports = {

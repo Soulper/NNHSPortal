@@ -20,7 +20,7 @@ const { PASSING_MARK, TERM_GRADE_MIN, TERM_GRADE_MAX } = require('../grade-engin
 const { save_upload } = require('../storage');
 const { parse_enrollment_csv, validate_student_row, validate_teacher_row,
     create_student_account, create_teacher_account, enroll_student_in_section,
-    get_active_year_id, find_policy_id, find_teacher_id_by_email,
+    get_active_year_id, find_teacher_id_by_email,
     get_classes_for_section, get_unenrolled_students_in_section,
     build_student_csv_template, build_teacher_csv_template, build_class_csv_template } = require('../enrollment_helpers');
 
@@ -555,7 +555,6 @@ async function handle_admin_post(req, res) {
             const subject = String(row.subject ?? '').trim();
             const sections = (row.sections ?? '').split(',').map(s => s.trim()).filter(Boolean);
             const teacher_email = String(row.teacher_email ?? '').trim();
-            const policy_name = String(row.policy_name ?? '').trim();
 
             if (!subject || !sections.length || !teacher_email) {
                 errors.push('Line ' + (i + 1) + ': Missing required fields');
@@ -565,9 +564,6 @@ async function handle_admin_post(req, res) {
             const teacher_id = await find_teacher_id_by_email(client, teacher_email);
             if (!teacher_id) { errors.push('Line ' + (i + 1) + ': Teacher \'' + teacher_email + '\' not found'); continue; }
 
-            const policy_id = policy_name ? await find_policy_id(client, policy_name) : null;
-            if (policy_name && !policy_id) { errors.push('Line ' + (i + 1) + ': Policy \'' + policy_name + '\' not found'); continue; }
-
             // Get first term for the year
             const first_term_row = await get('SELECT id FROM terms WHERE academic_year_id=? ORDER BY number LIMIT 1', [active_year_id]);
             const first_term = first_term_row ? Number(first_term_row.id) : 0;
@@ -575,19 +571,9 @@ async function handle_admin_post(req, res) {
             for (const section of sections) {
                 if (!section) continue;
                 const join_code = require('crypto').randomBytes(4).toString('hex').toUpperCase().slice(0, 8);
-                const r = await run('INSERT INTO classes (teacher_id, subject, section, school_year, join_code, grading_policy_id, academic_year_id, current_term_id, status) VALUES (?,?,?,?,?,?,?,?,\'active\')',
-                    [teacher_id, subject, section, String(active_year_id), join_code, policy_id ?? null, active_year_id, (first_term !== 0 ? first_term : null)]);
-                const class_id = Number(r.lastId);
+                const r = await run('INSERT INTO classes (teacher_id, subject, section, school_year, join_code, academic_year_id, current_term_id, status) VALUES (?,?,?,?,?,?,?,\'active\')',
+                    [teacher_id, subject, section, String(active_year_id), join_code, active_year_id, (first_term !== 0 ? first_term : null)]);
                 created++;
-
-                // Auto-create categories from policy
-                if (policy_id) {
-                    const comps = await all('SELECT * FROM grading_components WHERE policy_id=? ORDER BY sort_order', [policy_id]);
-                    for (const comp of comps) {
-                        await run('INSERT INTO grade_categories (class_id, name, weight, term_id) VALUES (?,?,?,?)',
-                            [class_id, comp.name, comp.weight, first_term]);
-                    }
-                }
 
                 // Auto-enroll all students in this section
                 enrolled_total += await enroll_student_in_section(client, null, section, active_year_id); // will enroll all students with this section
@@ -619,7 +605,6 @@ async function handle_admin_post(req, res) {
             const subject = String(row.subject ?? '').trim();
             const sections = (row.sections ?? '').split(',').map(s => s.trim()).filter(Boolean);
             const teacher_email = String(row.teacher_email ?? '').trim();
-            const policy_name = String(row.policy_name ?? '').trim();
 
             if (!subject || !sections.length || !teacher_email) {
                 errors.push('Row ' + i + ': Missing required fields');
@@ -629,24 +614,12 @@ async function handle_admin_post(req, res) {
             const teacher_id = await find_teacher_id_by_email(client, teacher_email);
             if (!teacher_id) { errors.push('Row ' + i + ': Teacher \'' + teacher_email + '\' not found'); continue; }
 
-            const policy_id = policy_name ? await find_policy_id(client, policy_name) : null;
-            if (policy_name && !policy_id) { errors.push('Row ' + i + ': Policy \'' + policy_name + '\' not found'); continue; }
-
             for (const section of sections) {
                 if (!section) continue;
                 const join_code = require('crypto').randomBytes(4).toString('hex').toUpperCase().slice(0, 8);
-                const r = await run('INSERT INTO classes (teacher_id, subject, section, school_year, join_code, grading_policy_id, academic_year_id, current_term_id, status) VALUES (?,?,?,?,?,?,?,?,\'active\')',
-                    [teacher_id, subject, section, String(active_year_id), join_code, policy_id ?? null, active_year_id, (first_term !== 0 ? first_term : null)]);
-                const class_id = Number(r.lastId);
+                const r = await run('INSERT INTO classes (teacher_id, subject, section, school_year, join_code, academic_year_id, current_term_id, status) VALUES (?,?,?,?,?,?,?,\'active\')',
+                    [teacher_id, subject, section, String(active_year_id), join_code, active_year_id, (first_term !== 0 ? first_term : null)]);
                 created++;
-
-                if (policy_id) {
-                    const comps = await all('SELECT * FROM grading_components WHERE policy_id=? ORDER BY sort_order', [policy_id]);
-                    for (const comp of comps) {
-                        await run('INSERT INTO grade_categories (class_id, name, weight, term_id) VALUES (?,?,?,?)',
-                            [class_id, comp.name, comp.weight, first_term]);
-                    }
-                }
 
                 enrolled_total += await enroll_student_in_section(client, null, section, active_year_id);
             }
@@ -865,16 +838,12 @@ async function admin_classes(req, res, ctx) {
     // Teachers for dropdown
     const teachers = await all('SELECT t.user_id, t.full_name, t.department, u.email FROM teachers t JOIN users u ON u.id=t.user_id WHERE u.status=\'active\' ORDER BY t.full_name');
 
-    // Policies for dropdown
-    const policies = await all('SELECT id, name FROM grading_policies WHERE is_active=1 ORDER BY name');
-
     // Existing classes for active year
     const existing = active_year_id ? await all(
-        `SELECT c.*, t.full_name AS teacher_name, gp.name AS policy_name,
+        `SELECT c.*, t.full_name AS teacher_name,
                 (SELECT COUNT(*) FROM class_members WHERE class_id=c.id) AS student_count
          FROM classes c
          LEFT JOIN teachers t ON t.user_id=c.teacher_id
-         LEFT JOIN grading_policies gp ON gp.id=c.grading_policy_id
          WHERE c.academic_year_id=? AND c.status='active'
          ORDER BY c.section, c.subject`,
         [active_year_id]) : [];
@@ -882,7 +851,7 @@ async function admin_classes(req, res, ctx) {
     // Sections with student counts
     const sections = active_year_id ? await all('SELECT section, COUNT(DISTINCT s.user_id) AS student_count FROM students s JOIN users u ON u.id=s.user_id WHERE u.status=\'active\' AND s.section IS NOT NULL AND s.section != \'\' GROUP BY section ORDER BY section', []) : [];
 
-    res.render('admin/classes.ejs', page_ctx(ctx, 'classes', { active_year_id, active_year, teachers, policies, existing, sections }));
+    res.render('admin/classes.ejs', page_ctx(ctx, 'classes', { active_year_id, active_year, teachers, existing, sections }));
 }
 
 module.exports = router;
