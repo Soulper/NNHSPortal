@@ -114,7 +114,7 @@ router.post('/register.php', async (req, res) => {
                 if (Number(dupNum.n) > 0) {
                     error = 'That student number is already registered.';
                 } else {
-                    const hashed = bcrypt.hashSync(password, 10);
+                    const hashed = bcrypt.hashSync(password, 6);
                     const status = registration_mode === 'approval' ? 'pending' : 'active';
                     const ins = await run("INSERT INTO users (role, email, password, status) VALUES ('student', ?, ?, ?)",
                         [email, hashed, status]);
@@ -147,3 +147,4 @@ router.get('/logout.php', (req, res) => {
 });
 
 module.exports = router;
+

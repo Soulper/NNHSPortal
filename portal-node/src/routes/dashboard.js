@@ -71,7 +71,7 @@ async function change_password(req, res) {
     } else if (String(nw).length < 8) {
         flash(req, 'Password must be at least 8 characters.', 'danger');
     } else {
-        await run('UPDATE users SET password=? WHERE id=?', [bcrypt.hashSync(nw, 10), uid]);
+        await run('UPDATE users SET password=? WHERE id=?', [bcrypt.hashSync(nw, 6), uid]);
         await audit(client, req, 'change_password', 'users', uid);
         flash(req, 'Password changed.');
     }
@@ -144,3 +144,4 @@ router.post('/dashboard.php', require_login, upload.any(), async (req, res, next
 });
 
 module.exports = router;
+

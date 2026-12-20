@@ -124,7 +124,7 @@ async function handle_admin_post(req, res) {
         if (newpass.length < 8) {
             flash(req, 'Password must be at least 8 characters.', 'danger');
         } else {
-            await run('UPDATE users SET password=? WHERE id=?', [bcrypt.hashSync(newpass, 10), uid]);
+            await run('UPDATE users SET password=? WHERE id=?', [bcrypt.hashSync(newpass, 6), uid]);
             await audit(client, req, 'reset_password', 'users', uid, null, 'password reset');
             flash(req, 'Password reset.');
         }
@@ -855,3 +855,4 @@ async function admin_classes(req, res, ctx) {
 }
 
 module.exports = router;
+

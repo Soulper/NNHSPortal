@@ -138,7 +138,7 @@ async function validate_teacher_row(db, row, seen_numbers, seen_emails) {
 // Create student account (user + student profile)
 async function create_student_account(db, student_number, full_name, email, section, password = '') {
     const pwd = password || generate_password();
-    const hashed = await require('bcryptjs').hash(pwd, 10);
+    const hashed = await require('bcryptjs').hash(pwd, 6);
     const regMode = await setting(client, 'registration_mode', 'open');
     const status = regMode === 'approval' ? 'pending' : 'active';
 
@@ -158,7 +158,7 @@ async function create_student_account(db, student_number, full_name, email, sect
 // Create teacher account (user + teacher profile)
 async function create_teacher_account(db, employee_number, full_name, email, department, password = '') {
     const pwd = password || generate_password();
-    const hashed = await require('bcryptjs').hash(pwd, 10);
+    const hashed = await require('bcryptjs').hash(pwd, 6);
 
     const r = await run('INSERT INTO users (role, email, password, status) VALUES (\'teacher\', ?, ?, \'active\')', [email, hashed]);
     const user_id = Number(r.lastId);

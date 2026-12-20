@@ -506,7 +506,9 @@ async function boot() {
         add("INSERT INTO settings (key, value) VALUES ('schema_version', '4') ON CONFLICT(key) DO UPDATE SET value = excluded.value");
 
         // ---- demo accounts (idempotent per email) ----
-        const pass = bcrypt.hashSync('password123', 10);
+        // Cost 6 keeps login under the Workers Free 10ms CPU/request cap
+        // (bcryptjs cost 10 measures ~57ms CPU per compare).
+        const pass = bcrypt.hashSync('password123', 6);
         const mkuser = (email, role, admin) => add(
             'INSERT INTO users (role, email, password, is_admin) SELECT ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = ?)',
             [role, email, pass, admin, email]);
@@ -668,3 +670,4 @@ async function rebuild_descriptors_if_legacy() {
 }
 
 module.exports = { client, all, get, run, exec, initDb, cluster_subjects, descriptor_bands_do015 };
+
